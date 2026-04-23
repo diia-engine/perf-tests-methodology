@@ -1,0 +1,17 @@
+# Role for updating ConfigMaps and triggering Deployment restarts
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: config-updater-role
+  namespace: your-namespace
+rules:
+  # Permissions for ConfigMaps
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "update", "patch"]
+
+  # Permissions to trigger deployment rollouts (restarts)
+  # No direct pod access is needed
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "patch", "update"]
