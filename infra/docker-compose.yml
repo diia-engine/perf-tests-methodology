@@ -18,7 +18,7 @@ services:
 
   # --- Jenkins ---
   jenkins:
-    image: jenkins/jenkins:2.506-jdk21
+    image: jenkins/jenkins:2.561
     container_name: jenkins
     volumes:
       - ./jenkins/jenkins_home:/var/jenkins_home
