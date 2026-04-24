@@ -100,7 +100,7 @@ jobs:
           scm {
               git {
                   remote {
-                      url('git@github.com:vyevdokymenko/perf-testing-local.git')
+                      url("${GIT_REPO_URL}")
                       credentials('github-ssh-key')
                   }
                   branches('main')

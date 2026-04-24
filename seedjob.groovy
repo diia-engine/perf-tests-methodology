@@ -1,7 +1,10 @@
 import hudson.model.Executor
 import hudson.FilePath
 
-def repoUrl = 'git@github.com:vyevdokymenko/perf-testing-local.git'
+def repoUrl = System.getenv('GIT_REPO_URL')
+if (!repoUrl) {
+    throw new RuntimeException("CRITICAL ERROR: Variable GIT_REPO_URL not found in environment!")
+}
 
 FilePath workspace = Executor.currentExecutor().getCurrentWorkspace()
 
