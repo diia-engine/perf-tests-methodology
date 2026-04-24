@@ -13,7 +13,7 @@ pipeline {
                 script {
                     if (!params.CM_TOKEN || params.CM_TOKEN.trim() == "") {
                         error "ERROR: Parameter CM_TOKEN required and cannot be empty!"
-                        throw new IllegalArgumentException("ERROR: Parameter CM_TOKEN required and cannot be empty!")
+                        throw new hudson.AbortException("ERROR: Parameter CM_TOKEN required and cannot be empty!")
                     }
                 }
             }
