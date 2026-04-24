@@ -1,5 +1,6 @@
 import hudson.model.Executor
 import hudson.FilePath
+import groovy.json.JsonSlurper
 
 def repoUrl = System.getenv('GIT_REPO_URL')
 if (!repoUrl) {
