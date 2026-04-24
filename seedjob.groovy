@@ -26,9 +26,23 @@ if (testDirs == null || testDirs.size() == 0) {
     testDirs.each { testDir ->
         def testName = testDir.getName()
         def pipelineFile = testDir.child('pipeline.groovy')
+        def paramsFile = testDir.child('params.json')
+        def parsedParams = []
+        if (paramsFile.exists()) {
+            def jsonContent = paramsFile.readToString()
+            parsedParams = new JsonSlurper().parseText(jsonContent)
+        }
         if (pipelineFile.exists()) {
             pipelineJob("perf-test-${testName}") {
                 description("Automatically generated pipeline for performance testing: ${testName}")
+
+                if (parsedParams.size() > 0) {
+                    parameters {
+                        parsedParams.each { p ->
+                            stringParam(p.name, p.defaultValue, p.description)
+                        }
+                    }
+                }
 
                 definition {
                     cpsScm {
