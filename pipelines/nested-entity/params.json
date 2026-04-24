@@ -1,5 +1,10 @@
 [
   {
+    "name": "CM_TOKEN",
+    "defaultValue": "",
+    "description": "Токен для ServiceAccount 'sa-perf-tests-jenkins-jmeter'"
+  },
+  {
     "name": "RECORDS_COUNT",
     "defaultValue": "100",
     "description": "Кількість записів для генерації"

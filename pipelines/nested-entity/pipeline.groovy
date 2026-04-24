@@ -5,11 +5,19 @@ def generateMockUsers
 pipeline {
     agent any
 
-    parameters {
-        string(name: 'RECORDS_COUNT', defaultValue: '3000', description: 'Кількість записів')
-    }
+    // Params has been specified in params.json file
 
     stages {
+        stage('Validation') {
+            steps {
+                script {
+                    if (!params.CM_TOKEN || params.CM_TOKEN.trim() == "") {
+                        error "ERROR: Parameter CM_TOKEN required and cannot be empty!"
+                    }
+                }
+            }
+        }
+
         stage('Init Scripts') {
             steps {
                 script {
