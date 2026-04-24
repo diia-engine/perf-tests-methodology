@@ -3,11 +3,11 @@ plugins {
     id 'java'
 }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
-}
+//java {
+//    toolchain {
+//        languageVersion = JavaLanguageVersion.of(17)
+//    }
+//}
 
 group = 'ua.gov.diia.engine.perf'
 version = '1.0-SNAPSHOT'
