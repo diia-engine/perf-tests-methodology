@@ -17,6 +17,13 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
 
         echo "Applying ConfigMap ${env.CM_NAME}..."
 
+        sh '''
+    echo "Current dir:"
+    pwd
+    echo "Files:"
+    ls -lah
+'''
+
         sh """
             oc create configmap ${env.CM_NAME} \
               --from-file=mock-users.tar.gz=mock-users.tar.gz \
