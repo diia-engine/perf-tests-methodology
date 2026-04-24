@@ -91,6 +91,10 @@ credentials:
               privateKeySource:
                 directEntry:
                   privateKey: "${readFile:/tmp/github_ssh_key}"
+          - string:
+              id: "kube-token"
+              description: "Kubernetes API Token"
+              secret: "${readFile:/tmp/kube_token}"
 
 jobs:
   - script: >

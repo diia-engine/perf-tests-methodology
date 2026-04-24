@@ -1,15 +1,26 @@
+static def validateParam(String param) {
+    if (!param || param.trim() == "") {
+        error "ERROR: Parameter $param required and cannot be empty!"
+    }
+}
+
 pipeline {
     agent any
 
     // Params has been specified in params.json file
 
+    environment {
+        CM_NAME = 'sign-widget-mock-users-archive'
+        SERVICE = 'sign-widget-mock'
+    }
+
     stages {
         stage('Validation') {
             steps {
                 script {
-                    if (!params.CM_TOKEN || params.CM_TOKEN.trim() == "") {
-                        error "ERROR: Parameter CM_TOKEN required and cannot be empty!"
-                    }
+                    validateParam(params.KUBE_URL)
+                    validateParam(params.NAMESPACE)
+                    validateParam(params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
         }
@@ -19,6 +30,15 @@ pipeline {
                 script {
                     def generateMockUsers = load "pipelines/nested-entity/stages/GenerateMockUsers.groovy"
                     generateMockUsers.execute(params.RECORDS_COUNT)
+                }
+            }
+        }
+
+        stage('Patch mock-service') {
+            steps {
+                script {
+                    def generateMockUsers = load "pipelines/nested-entity/stages/PatchMockService.groovy"
+                    generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
         }

@@ -41,7 +41,8 @@ html-report/
 
 *.tar.gz
 *.log
-infra/jenkins/github_ssh_key
+/infra/jenkins/github_ssh_key
+/infra/jenkins/kube_token
 /gradle/wrapper/
 
 # OKD files

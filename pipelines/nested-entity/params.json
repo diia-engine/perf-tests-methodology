@@ -1,8 +1,18 @@
 [
   {
-    "name": "CM_TOKEN",
+    "name": "KUBE_URL",
     "defaultValue": "",
-    "description": "Токен для ServiceAccount 'sa-perf-tests-jenkins-jmeter'"
+    "description": "URL API-сервера Kubernetes/Openshift кластера (наприклад: https://api.cluster.example:6443"
+  },
+  {
+    "name": "NAMESPACE",
+    "defaultValue": "ck-198",
+    "description": "Namespace реєстра (наприклад: ck-198)"
+  },
+  {
+    "name": "MOCK_SERVICE_ROUTE_URL",
+    "defaultValue": "",
+    "description": "Route URL для mock-service (наприклад: https://sign-widget-mock-namespace.apps.krrt-two.ncr.gov.ua)"
   },
   {
     "name": "RECORDS_COUNT",
