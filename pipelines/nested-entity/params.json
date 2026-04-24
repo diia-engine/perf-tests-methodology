@@ -1,0 +1,12 @@
+[
+  {
+    "name": "RECORDS_COUNT",
+    "defaultValue": "100",
+    "description": "Кількість записів для генерації"
+  },
+  {
+    "name": "THREADS",
+    "defaultValue": "10",
+    "description": "Кількість потоків JMeter"
+  }
+]

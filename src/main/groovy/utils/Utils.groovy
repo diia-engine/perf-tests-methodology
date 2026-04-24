@@ -52,6 +52,7 @@ class Utils {
         ) {
             taos.setLongFileMode(TarArchiveOutputStream.LONGFILE_POSIX)
             addFilesToTarGz(source, "", taos)
+            println("Successfully generated file: ${output.toAbsolutePath()}")
         }
     }
 
