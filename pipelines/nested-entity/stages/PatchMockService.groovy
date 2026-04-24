@@ -26,7 +26,7 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
 
         sh """
             oc create configmap ${env.CM_NAME} \
-              --from-file=./infra/deploy-templtes/mock-users.tar.gz=mock-users.tar.gz \
+              --from-file=./infra/deploy-templates/mock-users.tar.gz=mock-users.tar.gz \
               -n ${namespace} \
               --dry-run=client -o yaml | oc apply -f -
         """
