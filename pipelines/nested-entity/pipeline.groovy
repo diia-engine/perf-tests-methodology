@@ -1,5 +1,6 @@
 def prepLogic
 def testLogic
+def generateMockUsers
 
 pipeline {
     agent any
@@ -12,9 +13,18 @@ pipeline {
         stage('Init Scripts') {
             steps {
                 script {
-                    // Команда load зчитує файл і кладе його в змінну як об'єкт
+                    generateMockUsers = load "pipelines/nested-entity/stages/GenerateMockUsers.groovy"
                     prepLogic = load "pipelines/nested-entity/stages/Preparation.groovy"
                     testLogic = load "pipelines/nested-entity/stages/LoadTest.groovy"
+                }
+            }
+        }
+
+        stage('Generate mock users') {
+            steps {
+                script {
+                    def instance = generateMockUsers.newInstance(this, params.RECORDS_COUNT)
+                    instance.run()
                 }
             }
         }

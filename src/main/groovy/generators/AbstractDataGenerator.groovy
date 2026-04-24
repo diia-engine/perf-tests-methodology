@@ -4,16 +4,13 @@ import config.PerfConfig
 import utils.Constants
 import utils.Utils
 
-import static utils.Constants.*
-
 abstract class AbstractDataGenerator {
     abstract String getFileName()
     abstract String getCsvHeader()
     abstract String generateRow(int index)
     void postGenerateTask() {}
 
-    void generate() {
-        int recordsCount = PerfConfig.getProperty(Constants.RECORDS_COUNT, Integer)
+    void generate(Integer recordsCount = PerfConfig.getProperty(Constants.RECORDS_COUNT, Integer)) {
         def outputDir = PerfConfig.getProperty(Constants.TEST_DATA_DIR, String)
         def outputFile = Utils.getOutputFile(outputDir, getFileName())
         println "Starting generation of ${recordsCount} records..."
