@@ -23,8 +23,7 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    def instance = generateMockUsers.newInstance(this, params.RECORDS_COUNT)
-                    instance.run()
+                    generateMockUsers.execute(params.RECORDS_COUNT)
                 }
             }
         }
