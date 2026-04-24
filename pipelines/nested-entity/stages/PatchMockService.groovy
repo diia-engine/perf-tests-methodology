@@ -17,13 +17,6 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
 
         echo "Applying ConfigMap ${env.CM_NAME}..."
 
-        sh '''
-    echo "Current dir:"
-    pwd
-    echo "Files:"
-    ls -lah
-        '''
-
         sh """
             oc create configmap ${env.CM_NAME} \
               --from-file=mock-users.tar.gz=./infra/deploy-templates/mock-users.tar.gz \
@@ -35,7 +28,6 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
 
         sh """
             oc rollout restart deployment/${env.SERVICE} -n ${namespace}
-            oc rollout status deployment/sign-widget-mock -n ${namespace} --timeout=10m
         """
 
 
