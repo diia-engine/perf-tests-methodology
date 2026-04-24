@@ -2,10 +2,17 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
 
     echo "Patching mock-service in namespace=${namespace}"
 
-    withCredentials([string(credentialsId: 'kube-token', variable: 'TOKEN')]) {
+    withCredentials([
+            string(credentialsId: 'kube-token', variable: 'TOKEN'),
+            file(credentialsId: 'kube-ca-cert', variable: 'CA_CERT')
+    ]) {
 
         sh """
-            oc login --token="\$TOKEN" --server="${kubeUrl}" >/dev/null
+            oc login \
+                    --token="\$TOKEN" \
+                    --server="${kubeUrl}" \
+                    --certificate-authority="\$CA_CERT" \
+                    >/dev/null
         """
 
         echo "Applying ConfigMap ${env.CM_NAME}..."
