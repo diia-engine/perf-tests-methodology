@@ -1,6 +1,11 @@
 FROM eclipse-temurin:21-jdk-jammy
 
-RUN apt-get update && apt-get install -y git curl unzip nano && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y git curl unzip nano tar && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.12/openshift-client-linux.tar.gz && \
+    tar -xvzf openshift-client-linux.tar.gz -C /usr/local/bin/ oc && \
+    rm openshift-client-linux.tar.gz && \
+    chmod +x /usr/local/bin/oc
 
 RUN useradd --create-home jmeter_agent --shell /bin/bash
 RUN mkdir /home/jmeter_agent/jenkins_workspace && chmod 777 /home/jmeter_agent/jenkins_workspace
