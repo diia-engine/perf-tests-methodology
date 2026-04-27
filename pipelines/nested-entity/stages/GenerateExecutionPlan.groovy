@@ -1,6 +1,6 @@
-def execute(String recordsCount) {
+def execute() {
     echo "Generating mock users..."
-    sh "./gradlew groovyGenerateExecutionPlan -Pperf.recordsCount=${recordsCount}"
+    sh "./gradlew groovyGenerateExecutionPlan"
 }
 
 return this
