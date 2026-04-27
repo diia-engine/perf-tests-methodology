@@ -10,6 +10,9 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
             file(credentialsId: 'kube-ca-cert', variable: 'CA_CERT')
     ]) {
 
+        if (!TOKEN) {
+            error "Credentials 'kube-token' invalid: '{$TOKEN}'"
+        }
         sh """
             oc login \
               --token="\$TOKEN" \
