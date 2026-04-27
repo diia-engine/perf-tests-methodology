@@ -15,6 +15,12 @@ curl https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.zip -o apache-
 unzip apache-jmeter-5.6.3.zip && \
 rm apache-jmeter-5.6.3.zip
 
+RUN curl -L https://repo1.maven.org/maven2/kg/apc/jmeter-plugins-manager/1.9/jmeter-plugins-manager-1.9.jar -o /home/jmeter_agent/apache-jmeter-5.6.3/lib/ext/jmeter-plugins-manager-1.9.jar && \
+    curl -L https://repo1.maven.org/maven2/kg/apc/cmdrunner/2.3/cmdrunner-2.3.jar -o /home/jmeter_agent/apache-jmeter-5.6.3/lib/cmdrunner-2.3.jar
+
+RUN java -cp /home/jmeter_agent/apache-jmeter-5.6.3/lib/ext/jmeter-plugins-manager-1.9.jar org.jmeterplugins.repository.PluginManagerCMDInstaller
+RUN /home/jmeter_agent/apache-jmeter-5.6.3/bin/PluginsManagerCMD.sh install jpgc-standard,jpgc-casutg,jpgc-dummy
+
 COPY eu-sign-1.3.184.jar /home/jmeter_agent/apache-jmeter-5.6.3/lib/
 COPY eu-sign-1.3.184.jar /home/jmeter_agent/apache-jmeter-5.6.3/lib/ext/
 
