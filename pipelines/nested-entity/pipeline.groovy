@@ -46,6 +46,7 @@ pipeline {
         stage('DeleteKeycloakUsers') {
             steps {
                 script {
+                    sh 'echo "Jenkins JAVA_HOME is: $JAVA_HOME"'
                     def prepLogic = load "pipelines/nested-entity/stages/DeleteKeycloakUsers.groovy"
                     prepLogic.execute()
                 }
