@@ -7,7 +7,7 @@ static def validateParam(String param) {
 pipeline {
     agent any
 
-    // Params has been specified in params.json file
+    // Params has been specified in pipelines/nested-entity/params.json file
 
     environment {
         CM_NAME = 'sign-widget-mock-users-archive'
@@ -43,10 +43,10 @@ pipeline {
             }
         }
 
-        stage('Preparation') {
+        stage('DeleteKeycloakUsers') {
             steps {
                 script {
-                    def prepLogic = load "pipelines/nested-entity/stages/Preparation.groovy"
+                    def prepLogic = load "pipelines/nested-entity/stages/DeleteKeycloakUsers.groovy"
                     prepLogic.execute()
                 }
             }

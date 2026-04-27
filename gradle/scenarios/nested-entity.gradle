@@ -1,5 +1,8 @@
+def scenarioName = 'nested-entity'
+
 tasks.register('groovyGenerateMockUsers', JavaExec) {
-    description = 'Генерує mock-users для тесту Nested Entity'
+    group scenarioName
+    description = 'Generate mock-users'
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'generators.mockusers.MockUsersGenerator'
 }
@@ -7,8 +10,23 @@ tasks.register('groovyGenerateMockUsers', JavaExec) {
 tasks.register('groovyGenerateExecutionPlan', JavaExec) {
     dependsOn 'groovyGenerateMockUsers'
 
-    group 'prepopulation'
-    description = 'Генерує execution-plan.csv для тесту Nested Entity'
+    group scenarioName
+    description = 'Generate execution-plan.csv'
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'generators.datafactory.NestedEntityDataGenerator'
+}
+
+tasks.register('groovyDeleteKeycloakUsers', JavaExec) {
+    dependsOn 'jmxCleanup'
+
+    group scenarioName
+    description = 'Delete Keycloak users'
+    executable = project.properties.get('perf.jmeterExecFile')
+
+    def outputDir = project.file("build/results/${scenarioName}")
+    args = [
+            '-n', '-t', project.file("src/test/jmeter/${config.jmxFile}").absolutePath,
+            "-JtestDataDir=${project.file(project.properties.get('perf.testDataDir')).absolutePath}",
+            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
+    ]
 }
