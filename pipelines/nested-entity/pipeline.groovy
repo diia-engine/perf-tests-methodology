@@ -61,11 +61,20 @@ pipeline {
             }
         }
 
+        stage('Generate Execution Plan') {
+            steps {
+                script {
+                    def prepLogic = load "pipelines/nested-entity/stages/GenerateExecutionPlan.groovy"
+                    prepLogic.execute()
+                }
+            }
+        }
+
         stage('Run Main Performance Test') {
             steps {
                 script {
                     def testLogic = load "pipelines/nested-entity/stages/MainTest.groovy"
-//                    testLogic.execute(params.RECORDS_COUNT)
+                    testLogic.execute()
                 }
             }
 
