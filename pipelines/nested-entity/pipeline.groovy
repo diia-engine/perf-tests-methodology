@@ -61,11 +61,10 @@ pipeline {
             }
         }
 
-        stage('Run Load Test Pipeline') {
+        stage('Run Main Performance Test') {
             steps {
                 script {
-                    error "This stage does not implemented yet"
-                    def testLogic = load "pipelines/nested-entity/stages/LoadTest.groovy"
+                    def testLogic = load "pipelines/nested-entity/stages/MainTest.groovy"
 //                    testLogic.execute(params.RECORDS_COUNT)
                 }
             }

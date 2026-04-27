@@ -45,3 +45,27 @@ tasks.register('groovyCreateKeycloakUsers', Exec) {
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
 }
+
+tasks.register("runFeatureNestedEntityTestProcess", Exec) {
+    dependsOn 'groovyCreateKeycloakUsers'
+
+    group scenarioName
+    description = "Main Test"
+
+    def outputDir = project.file("build/results/${scenarioName}")
+    def htmlDir = project.file("html-report/${scenarioName}")
+
+    doFirst {
+        mkdir outputDir.absolutePath
+        mkdir project.file("html-report").absolutePath
+    }
+
+    executable = project.properties.get('perf.jmeterExecFile')
+    args = [
+            '-n', '-t', project.file("src/test/jmeter/feature-nested-entity-test-process.jmx").absolutePath,
+            '-l', new File(outputDir, "results.csv").absolutePath,
+            '-e', '-o', htmlDir.absolutePath,
+            "-JtestDataDir=${project.file(project.properties.get('perf.testDataDir')).absolutePath}",
+            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
+    ]
+}

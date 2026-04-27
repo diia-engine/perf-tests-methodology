@@ -1,5 +1,5 @@
 def execute(String recordsCount) {
-    echo "Running the Gradle pipeline for load testing..."
+    echo "Running Main performance test..."
     sh "./gradlew run_nested-entity -Pperf.recordsCount=${recordsCount}"
 }
 
