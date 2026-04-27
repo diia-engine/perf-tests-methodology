@@ -43,7 +43,7 @@ pipeline {
             }
         }
 
-        stage('DeleteKeycloakUsers') {
+        stage('Delete Keycloak Users') {
             steps {
                 script {
                     sh 'echo "Jenkins JAVA_HOME is: $JAVA_HOME"'
