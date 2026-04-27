@@ -16,7 +16,7 @@ tasks.register('groovyGenerateExecutionPlan', JavaExec) {
     mainClass = 'generators.datafactory.NestedEntityDataGenerator'
 }
 
-tasks.register('groovyDeleteKeycloakUsers', JavaExec) {
+tasks.register('groovyDeleteKeycloakUsers', Exec) {
     dependsOn 'jmxCleanup'
 
     group scenarioName
