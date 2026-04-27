@@ -1,6 +1,6 @@
 def execute() {
-    echo "Setting access rights..."
-    sh 'chmod +x ./gradlew'
+    echo "Deleting Keycloak users users..."
+    sh "./gradlew groovyDeleteKeycloakUsers"
 }
 
 return this
