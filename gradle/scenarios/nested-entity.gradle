@@ -47,8 +47,6 @@ tasks.register('groovyCreateKeycloakUsers', Exec) {
 }
 
 tasks.register("runFeatureNestedEntityTestProcess", Exec) {
-    dependsOn 'groovyCreateKeycloakUsers'
-
     group scenarioName
     description = "Main Test"
 
