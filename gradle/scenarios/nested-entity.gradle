@@ -25,7 +25,7 @@ tasks.register('groovyDeleteKeycloakUsers', JavaExec) {
 
     def outputDir = project.file("build/results/${scenarioName}")
     args = [
-            '-n', '-t', project.file("src/test/jmeter/${config.jmxFile}").absolutePath,
+            '-n', '-t', project.file("src/test/jmeter/delete-keycloak-users.jmx").absolutePath,
             "-JtestDataDir=${project.file(project.properties.get('perf.testDataDir')).absolutePath}",
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
