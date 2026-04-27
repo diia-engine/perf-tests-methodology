@@ -30,3 +30,18 @@ tasks.register('groovyDeleteKeycloakUsers', Exec) {
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
 }
+
+tasks.register('groovyCreateKeycloakUsers', Exec) {
+    dependsOn 'groovyDeleteKeycloakUsers'
+
+    group scenarioName
+    description = 'Create Keycloak users'
+    executable = project.properties.get('perf.jmeterExecFile')
+
+    def outputDir = project.file("build/results/${scenarioName}")
+    args = [
+            '-n', '-t', project.file("src/test/jmeter/create-keycloak-users.jmx").absolutePath,
+            "-JtestDataDir=${project.file(project.properties.get('perf.testDataDir')).absolutePath}",
+            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
+    ]
+}

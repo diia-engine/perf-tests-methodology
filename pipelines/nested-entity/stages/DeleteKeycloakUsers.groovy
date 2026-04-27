@@ -1,5 +1,5 @@
 def execute() {
-    echo "Deleting Keycloak users users..."
+    echo "Deleting Keycloak users..."
     sh "./gradlew groovyDeleteKeycloakUsers"
 }
 
