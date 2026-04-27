@@ -55,7 +55,7 @@ pipeline {
         stage('Create Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "pipelines/nested-entity/stages/DeleteKeycloakUsers.groovy"
+                    def prepLogic = load "pipelines/nested-entity/stages/CreateKeycloakUsers.groovy"
                     prepLogic.execute()
                 }
             }
