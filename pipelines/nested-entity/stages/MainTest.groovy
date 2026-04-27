@@ -1,6 +1,6 @@
-def execute(String recordsCount) {
+def execute() {
     echo "Running Main performance test..."
-    sh "./gradlew runFeatureNestedEntityTestProcess -Pperf.recordsCount=${recordsCount}"
+    sh "./gradlew runFeatureNestedEntityTestProcess"
 }
 
 return this
