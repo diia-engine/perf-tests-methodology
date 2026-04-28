@@ -13,17 +13,18 @@ pipeline {
             steps {
                 script {
                     echo('Before read properties')
-//                    try {
-//                        sh 'ls -la'
-//                        if (!fileExists('gradle.properties')) {
-//                            error "gradle.properties not found in workspace"
-//                        }
-//                        def props = readProperties file: 'gradle.properties'
-//                        echo('After read properties')
-//                    } catch (e) {
-//                        echo "ERROR: ${e}"
-//                        throw e
-//                    }
+                    def props
+                    try {
+                        sh 'ls -la'
+                        if (!fileExists('gradle.properties')) {
+                            error "gradle.properties not found in workspace"
+                        }
+                        props = readProperties file: 'gradle.properties'
+                        echo('After read properties')
+                    } catch (e) {
+                        echo "ERROR: ${e}"
+                        throw e
+                    }
                     echo ('props=')
                     echo(props)
 
