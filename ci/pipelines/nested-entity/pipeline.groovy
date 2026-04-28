@@ -33,14 +33,14 @@ pipeline {
             }
         }
 
-//        stage('Generate mock users') {
-//            steps {
-//                script {
-//                    def generateMockUsers = load "$stagesPath/GenerateMockUsers.groovy"
-//                    generateMockUsers.execute(params.RECORDS_COUNT)
-//                }
-//            }
-//        }
+        stage('Generate mock users') {
+            steps {
+                script {
+                    def generateMockUsers = load "$stagesPath/GenerateMockUsers.groovy"
+                    generateMockUsers.execute(params.RECORDS_COUNT)
+                }
+            }
+        }
 //
 //        stage('Patch mock-service') {
 //            steps {
