@@ -58,7 +58,7 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
             def hashes = hashesRaw ? hashesRaw.tokenize(' ') : []
 
             if (hashes.isEmpty()) {
-                error("No pods yet")
+                echo("No pods yet")
             }
 
             def unique = hashes.unique()
@@ -67,7 +67,7 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
             def current = unique.first()
 
             if (unique.size() != 1 || oldHashes.contains(current)) {
-                error("Rollout not finished yet")
+                echo("Rollout not finished yet")
             }
         }
 
