@@ -23,6 +23,7 @@ pipeline {
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
+                    echo('Init step finished')
                 }
             }
         }
@@ -30,7 +31,7 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    echo(${env.PIPELINES_PATH})
+                    echo(env.PIPELINES_PATH)
                     def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
                     echo(generateMockUsers.getClass())
                     generateMockUsers.execute(params.RECORDS_COUNT)
