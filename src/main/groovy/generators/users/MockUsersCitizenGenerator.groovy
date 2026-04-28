@@ -1,5 +1,4 @@
-package generators.mockusers
-
+package generators.users
 
 import generators.AbstractDataGenerator
 import utils.Person
@@ -16,7 +15,7 @@ class MockUsersCitizenGenerator extends AbstractDataGenerator {
 
     @Override
     String getFileName() {
-        return 'mock-users-citizen.csv'
+        return Utils.getProperty('mockUsersCsvFileName', String)
     }
 
     @Override

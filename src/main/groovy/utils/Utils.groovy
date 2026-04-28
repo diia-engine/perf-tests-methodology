@@ -11,6 +11,15 @@ import java.nio.file.Path
 import java.nio.file.Paths
 
 class Utils {
+
+    static <T>T getProperty(String propName, Class<T> className) {
+        String rawValue = System.getProperty(propName)
+        if (rawValue == null || rawValue.trim().isEmpty()) {
+            return null
+        }
+        return rawValue.asType(className) as T
+    }
+
     static getOutputFile(String dir, String fileName) {
         def outputDir = Paths.get(dir)
         if (!Files.exists(outputDir)) Files.createDirectory(outputDir)

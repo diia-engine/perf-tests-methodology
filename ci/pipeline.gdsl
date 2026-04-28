@@ -1,0 +1,18 @@
+def ctx = context(scope: scriptScope())
+
+contributor(ctx) {
+    method(name: 'pipeline', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'agent', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'environment', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'stages', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'stage', type: 'Object', params: [name: 'java.lang.String', body: 'groovy.lang.Closure'])
+    method(name: 'steps', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'script', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'post', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'always', type: 'Object', params: [body: 'groovy.lang.Closure'])
+    method(name: 'sh', type: 'Object', params: [script: 'java.lang.String'])
+    method(name: 'echo', type: 'Object', params: [message: 'java.lang.String'])
+    method(name: 'error', type: 'Object', params: [message: 'java.lang.String'])
+    method(name: 'load', type: 'java.lang.Object', params: [path: 'java.lang.String'])
+    property(name: 'params', type: 'java.util.Map')
+}

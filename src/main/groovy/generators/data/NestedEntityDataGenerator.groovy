@@ -1,4 +1,4 @@
-package generators.datafactory
+package generators.data
 
 import generators.AbstractDataGenerator
 import utils.Person

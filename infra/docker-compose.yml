@@ -26,6 +26,7 @@ services:
       - ./jenkins/jenkins_setup.sh:/var/jenkins_home/jenkins_setup.sh:ro
       - ./jenkins/github_ssh_key:/tmp/github_ssh_key:ro # Required file github_ssh_key
       - ./jenkins/kube_token:/tmp/kube_token:ro # Required file kube_token
+      - ./jenkins/kube-ca-cert:/tmp/kube-ca-cert:ro # Required file kube-ca-sert
       - ./jenkins/trigger_seed.groovy:/var/jenkins_home/init.groovy.d/trigger_seed.groovy:ro
     env_file:
       - ./jenkins/.env_jenkins

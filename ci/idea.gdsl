@@ -1,0 +1,5 @@
+def ctx = context(scope: scriptScope())
+
+contributor(ctx) {
+    delegatesTo(findClass('javaposse.jobdsl.dsl.DslFactory'))
+}

@@ -1,24 +1,19 @@
-package generators.mockusers
+package generators.users
 
-import config.PerfConfig
 import generators.AbstractDataGenerator
-import utils.Constants
 import utils.Person
 import utils.Utils
 
 import java.util.concurrent.ThreadLocalRandom
 
-import static utils.Constants.getDEPLOY_TEMPLATES_DIR
-import static utils.Constants.getTEST_DATA_DIR
-
-class MockUsersGenerator extends AbstractDataGenerator {
+class MockUsersOfficerGenerator extends AbstractDataGenerator {
     static void main(String[] args) {
-        new MockUsersGenerator().generate()
+        new MockUsersOfficerGenerator().generate()
     }
 
     @Override
     String getFileName() {
-        return 'mock-users.csv'
+        return Utils.getProperty('mockUsersCsvFileName', String)
     }
 
     @Override
@@ -43,10 +38,11 @@ class MockUsersGenerator extends AbstractDataGenerator {
 
     @Override
     void postGenerateTask() {
-        def srcDir = PerfConfig.getProperty(Constants.TEST_DATA_DIR, String)
+        def srcDir = Utils.getProperty('testDataDir', String)
         def source = Utils.getOutputFile(srcDir, getFileName()).toPath()
-        def outDir = PerfConfig.getProperty(Constants.DEPLOY_TEMPLATES_DIR, String)
-        def output = Utils.getOutputFile(outDir, 'mock-users.tar.gz').toPath()
+        def outDir = Utils.getProperty('deployTemplatesDir', String)
+        def mockUsersTarGzFileName = Utils.getProperty('mockUsersTarGzFileName', String)
+        def output = Utils.getOutputFile(outDir, mockUsersTarGzFileName).toPath()
         Utils.createTarGz(source, output)
     }
 }

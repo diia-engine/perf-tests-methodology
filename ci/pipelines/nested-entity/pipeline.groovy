@@ -1,9 +1,3 @@
-static def validateParam(String param) {
-    if (!param || param.trim() == "") {
-        error "ERROR: Parameter $param required and cannot be empty!"
-    }
-}
-
 pipeline {
     agent any
 
@@ -15,9 +9,16 @@ pipeline {
     }
 
     stages {
-        stage('Validation') {
+        stage('Init') {
             steps {
                 script {
+                    def props = readProperties file: 'gradle.properties'
+
+                    env.GIT_REPO_URL = props['gitRepoUrl']
+                    env.JMETER_EXEC = props['jmeterExecFile']
+                    env.TEST_DATA_DIR = props['testDataDir']
+                    env.PIPELINES_PATH = props['pipelinesDirPath']
+
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
@@ -28,7 +29,7 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    def generateMockUsers = load "pipelines/nested-entity/stages/GenerateMockUsers.groovy"
+                    def generateMockUsers = load "${env.PIPELINES_PATH}/GenerateMockUsers.groovy"
                     generateMockUsers.execute(params.RECORDS_COUNT)
                 }
             }
@@ -37,7 +38,7 @@ pipeline {
         stage('Patch mock-service') {
             steps {
                 script {
-                    def generateMockUsers = load "pipelines/nested-entity/stages/PatchMockService.groovy"
+                    def generateMockUsers = load "${env.PIPELINES_PATH}/PatchMockService.groovy"
                     generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
@@ -46,7 +47,7 @@ pipeline {
         stage('Delete Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "pipelines/nested-entity/stages/DeleteKeycloakUsers.groovy"
+                    def prepLogic = load "${env.PIPELINES_PATH}/DeleteKeycloakUsers.groovy"
                     prepLogic.execute()
                 }
             }
@@ -55,7 +56,7 @@ pipeline {
         stage('Create Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "pipelines/nested-entity/stages/CreateKeycloakUsers.groovy"
+                    def prepLogic = load "${env.PIPELINES_PATH}/CreateKeycloakUsers.groovy"
                     prepLogic.execute()
                 }
             }
@@ -64,7 +65,7 @@ pipeline {
         stage('Generate Execution Plan') {
             steps {
                 script {
-                    def prepLogic = load "pipelines/nested-entity/stages/GenerateExecutionPlan.groovy"
+                    def prepLogic = load "${env.PIPELINES_PATH}/GenerateExecutionPlan.groovy"
                     prepLogic.execute()
                 }
             }
@@ -73,7 +74,7 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
-                    def testLogic = load "pipelines/nested-entity/stages/MainTest.groovy"
+                    def testLogic = load "${env.PIPELINES_PATH}/MainTest.groovy"
                     testLogic.execute()
                 }
             }
@@ -93,5 +94,11 @@ pipeline {
                 }
             }
         }
+    }
+}
+
+static def validateParam(String param) {
+    if (!param || param.trim() == "") {
+        error "ERROR: Parameter $param required and cannot be empty!"
     }
 }

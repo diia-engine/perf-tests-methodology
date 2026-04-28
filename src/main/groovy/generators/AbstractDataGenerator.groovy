@@ -1,7 +1,5 @@
 package generators
 
-import config.PerfConfig
-import utils.Constants
 import utils.Utils
 
 abstract class AbstractDataGenerator {
@@ -10,8 +8,8 @@ abstract class AbstractDataGenerator {
     abstract String generateRow(int index)
     void postGenerateTask() {}
 
-    void generate(Integer recordsCount = PerfConfig.getProperty(Constants.RECORDS_COUNT, Integer)) {
-        def outputDir = PerfConfig.getProperty(Constants.TEST_DATA_DIR, String)
+    void generate(Integer recordsCount = 10) {
+        def outputDir = Utils.getProperty('testDataDir', String)
         def outputFile = Utils.getOutputFile(outputDir, getFileName())
         println "Starting generation of ${recordsCount} records..."
 

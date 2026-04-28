@@ -2,7 +2,7 @@ import hudson.model.Executor
 import hudson.FilePath
 import groovy.json.JsonSlurper
 
-def repoUrl = System.getenv('GIT_REPO_URL')
+def repoUrl = getProp('gitRepoUrl')
 if (!repoUrl) {
     throw new RuntimeException("CRITICAL ERROR: Variable GIT_REPO_URL not found in environment!")
 }
@@ -13,25 +13,28 @@ if (workspace == null) {
     throw new RuntimeException("CRITICAL ERROR: Unable to access the current agent's workspace!")
 }
 
-def pipelinesDirPath = 'pipelines'
+def pipelinesDirPath = getProp('pipelinesDirPath')
 def pipelinesDir = workspace.child(pipelinesDirPath)
 
 if (!pipelinesDir.exists()) {
     throw new RuntimeException("ERROR: Directory '${pipelinesDirPath}' not found in repository! Workspace: ${workspace.getRemote()}")
 }
 
+def pipelineFileName = getProp('pipelineFileName')
+def paramsFileName = getProp('paramsFileName')
+
 def testDirs = pipelinesDir.listDirectories()
 if (testDirs == null || testDirs.size() == 0) {
-    println("Warning: Directory '${pipelinesDirPath}' found, but it is empty or does not contain .jenkinsfile files")
+    println("Warning: Directory '${pipelinesDirPath}' found, but it is empty")
 } else {
     testDirs.each { testDir ->
         def testName = testDir.getName()
-        def pipelineFile = testDir.child('pipeline.groovy')
-        def paramsFile = testDir.child('params.json')
-        def parsedParams = []
+        def pipelineFile = testDir.child(pipelineFileName)
+        def paramsFile = testDir.child(paramsFileName)
+        List parsedParams = []
         if (paramsFile.exists()) {
             def jsonContent = paramsFile.readToString()
-            parsedParams = new JsonSlurper().parseText(jsonContent)
+            parsedParams = new JsonSlurper().parseText(jsonContent) as List
         }
         if (pipelineFile.exists()) {
             pipelineJob("perf-test-${testName}") {
@@ -39,8 +42,8 @@ if (testDirs == null || testDirs.size() == 0) {
 
                 if (parsedParams.size() > 0) {
                     parameters {
-                        parsedParams.each { p ->
-                            stringParam(p.name, p.defaultValue, p.description)
+                        parsedParams.each { param ->
+                            stringParam(param.name, param.defaultValue, param.description)
                         }
                     }
                 }
@@ -56,13 +59,21 @@ if (testDirs == null || testDirs.size() == 0) {
                                 branches('main')
                             }
                         }
-                        scriptPath("${pipelinesDirPath}/${testName}/pipeline.groovy")
+                        scriptPath("$pipelinesDirPath/$testName/$pipelineFileName")
                     }
                 }
             }
             println("Job successfully created/updated: perf-test-${testName}")
         } else {
-            println("Skipped folder '${testName}': file 'pipeline.groovy' not found inside")
+            println("Skipped folder '${testName}': file '$pipelineFileName' not found inside")
         }
     }
+}
+
+String getProp(String propName) {
+    def value = getProperty(propName)
+    if (!value) {
+        throw new RuntimeException("CRITICAL ERROR: Variable $propName not found in config!")
+    }
+    return value
 }

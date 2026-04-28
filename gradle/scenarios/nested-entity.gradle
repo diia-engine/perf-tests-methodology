@@ -1,32 +1,33 @@
 def scenarioName = 'nested-entity'
+def testDataDir = getProperty('testDataDir')
+def jmxFilePath = getProperty('jmxFilePath')
+def jmeterExecFile = getProperty('jmeterExecFile')
 
 tasks.register('groovyGenerateMockUsers', JavaExec) {
-    group scenarioName
+    group = scenarioName
     description = 'Generate mock-users'
     classpath = sourceSets.main.runtimeClasspath
-    mainClass = 'generators.mockusers.MockUsersGenerator'
+    mainClass = 'generators.users.MockUsersOfficerGenerator'
 }
 
 tasks.register('groovyGenerateExecutionPlan', JavaExec) {
-    dependsOn 'groovyGenerateMockUsers'
-
-    group scenarioName
+    group = scenarioName
     description = 'Generate execution-plan.csv'
     classpath = sourceSets.main.runtimeClasspath
-    mainClass = 'generators.datafactory.NestedEntityDataGenerator'
+    mainClass = 'generators.data.NestedEntityDataGenerator'
 }
 
 tasks.register('groovyDeleteKeycloakUsers', Exec) {
     dependsOn 'jmxCleanup'
 
-    group scenarioName
+    group = scenarioName
     description = 'Delete Keycloak users'
-    executable = project.properties.get('perf.jmeterExecFile')
+    executable = jmeterExecFile
 
     def outputDir = project.file("build/results/${scenarioName}")
     args = [
-            '-n', '-t', project.file("src/test/jmeter/delete-keycloak-users.jmx").absolutePath,
-            "-JtestDataDir=${project.file(project.properties.get('perf.testDataDir')).absolutePath}",
+            '-n', '-t', project.file("$jmxFilePath/delete-keycloak-users.jmx").absolutePath,
+            "-JtestDataDir=$testDataDir",
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
 }
@@ -34,20 +35,20 @@ tasks.register('groovyDeleteKeycloakUsers', Exec) {
 tasks.register('groovyCreateKeycloakUsers', Exec) {
     dependsOn 'groovyDeleteKeycloakUsers'
 
-    group scenarioName
+    group = scenarioName
     description = 'Create Keycloak users'
-    executable = project.properties.get('perf.jmeterExecFile')
+    executable = jmeterExecFile
 
     def outputDir = project.file("build/results/${scenarioName}")
     args = [
-            '-n', '-t', project.file("src/test/jmeter/create-keycloak-users.jmx").absolutePath,
-            "-JtestDataDir=${project.file(project.properties.get('perf.testDataDir')).absolutePath}",
+            '-n', '-t', project.file("$jmxFilePath/create-keycloak-users.jmx").absolutePath,
+            "-JtestDataDir=${project.file(project.properties.get('testDataDir')).testDataDir}",
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
 }
 
 tasks.register("runFeatureNestedEntityTestProcess", Exec) {
-    group scenarioName
+    group = scenarioName
     description = "Main Test"
 
     def outputDir = project.file("build/results/${scenarioName}")
@@ -58,12 +59,12 @@ tasks.register("runFeatureNestedEntityTestProcess", Exec) {
         mkdir project.file("html-report").absolutePath
     }
 
-    executable = project.properties.get('perf.jmeterExecFile')
+    executable = jmeterExecFile
     args = [
-            '-n', '-t', project.file("src/test/jmeter/feature-nested-entity-test-process.jmx").absolutePath,
+            '-n', '-t', project.file("$jmxFilePath/feature-nested-entity-test-process.jmx").absolutePath,
             '-l', new File(outputDir, "results.csv").absolutePath,
             '-e', '-o', htmlDir.absolutePath,
-            "-JtestDataDir=${project.file(project.properties.get('perf.testDataDir')).absolutePath}",
+            "-JtestDataDir=${project.file(project.properties.get('testDataDir')).testDataDir}",
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
 }
