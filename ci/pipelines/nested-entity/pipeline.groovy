@@ -13,12 +13,11 @@ pipeline {
             steps {
                 script {
                     echo('Before read properties')
-                    sh 'ls -la'
-                    if (!fileExists('gradle.properties')) {
-                        error "gradle.properties not found in workspace"
-                    }
-
                     try {
+                        sh 'ls -la'
+                        if (!fileExists('gradle.properties')) {
+                            error "gradle.properties not found in workspace"
+                        }
                         def props = readProperties file: 'gradle.properties'
                         echo('After read properties')
                     } catch (e) {
@@ -98,12 +97,12 @@ pipeline {
                 always {
                     echo "Artifact collection and graph generation..."
                     publishHTML([
-                            allowMissing: true,
+                            allowMissing         : true,
                             alwaysLinkToLastBuild: true,
-                            keepAll: true,
-                            reportDir: 'html-report/nested-entity',
-                            reportFiles: 'index.html',
-                            reportName: 'HTML Report'
+                            keepAll              : true,
+                            reportDir            : 'html-report/nested-entity',
+                            reportFiles          : 'index.html',
+                            reportName           : 'HTML Report'
                     ])
                     archiveArtifacts artifacts: 'build/results/nested-entity/**/*.*', allowEmptyArchive: true
                 }
