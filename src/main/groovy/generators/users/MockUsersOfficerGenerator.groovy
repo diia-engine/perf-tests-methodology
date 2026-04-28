@@ -8,7 +8,9 @@ import java.util.concurrent.ThreadLocalRandom
 
 class MockUsersOfficerGenerator extends AbstractDataGenerator {
     static void main(String[] args) {
-        new MockUsersOfficerGenerator().generate()
+        def recordsProp = System.getProperty('perf.recordsCount')
+        int recordsToGenerate = recordsProp ? recordsProp.toInteger() : 10
+        new MockUsersOfficerGenerator().generate(recordsToGenerate)
     }
 
     @Override
