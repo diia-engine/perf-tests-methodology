@@ -29,7 +29,6 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    echo(env.PIPELINES_PATH)
                     def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
                     echo(generateMockUsers.getClass())
                     generateMockUsers.execute(params.RECORDS_COUNT)
