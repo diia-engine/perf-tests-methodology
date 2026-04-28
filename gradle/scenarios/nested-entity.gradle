@@ -42,7 +42,7 @@ tasks.register('groovyCreateKeycloakUsers', Exec) {
     def outputDir = project.file("build/results/${scenarioName}")
     args = [
             '-n', '-t', project.file("$jmxFilePath/create-keycloak-users.jmx").absolutePath,
-            "-JtestDataDir=${project.file(project.properties.get('testDataDir')).testDataDir}",
+            "-JtestDataDir=${testDataDir}",
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
 }
