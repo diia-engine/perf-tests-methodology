@@ -12,6 +12,7 @@ pipeline {
         stage('Init') {
             steps {
                 script {
+                    echo('Init step')
                     def props = readProperties file: 'gradle.properties'
 
                     env.GIT_REPO_URL = props['gitRepoUrl']
