@@ -13,17 +13,8 @@ pipeline {
             steps {
                 script {
                     echo('Before read properties')
-                    def configContent = readFile('gradle.properties')
-                    def props = [:]
-                    configContent.split('\n').each { line ->
-                        def trimmedLine = line.trim()
-                        if (trimmedLine && !trimmedLine.startsWith('#') && !trimmedLine.startsWith('//')) {
-                            def parts = trimmedLine.split('=', 2)
-                            if (parts.size() == 2) {
-                                props[parts[0].trim()] = parts[1].trim()
-                            }
-                        }
-                    }
+
+                    def props = readProperties file: 'gradle.properties'
                     echo('After read properties')
 
                     env.GIT_REPO_URL = props['gitRepoUrl']

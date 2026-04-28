@@ -12,6 +12,7 @@ workflow-aggregator \
 role-strategy \
 pipeline-stage-view \
 htmlpublisher \
+pipeline-utility-steps \
 job-dsl
 
 mkdir -p ~/.ssh && ssh-keyscan github.com > ~/.ssh/known_hosts
