@@ -118,7 +118,7 @@ jobs:
       
           steps {
               jobDsl {
-                  targets('seedjob.groovy')
+                  targets('ci/seedjob.groovy')
       
                   // MAGIC: If you delete a file from Git, Jenkins will automatically delete the job!
                   removedJobAction('DELETE')
