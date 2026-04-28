@@ -16,6 +16,8 @@ pipeline {
                     def props
                     try {
                         sh 'ls -la'
+                        def raw = readFile('gradle.properties')
+                        echo "RAW FILE:\n${raw}"
                         if (!fileExists('gradle.properties')) {
                             error "gradle.properties not found in workspace"
                         }
