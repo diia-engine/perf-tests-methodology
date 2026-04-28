@@ -18,8 +18,13 @@ pipeline {
                         error "gradle.properties not found in workspace"
                     }
 
-                    def props = readProperties file: 'gradle.properties'
-                    echo('After read properties')
+                    try {
+                        def props = readProperties file: 'gradle.properties'
+                        echo('After read properties')
+                    } catch (e) {
+                        echo "ERROR: ${e}"
+                        throw e
+                    }
 
                     env.GIT_REPO_URL = props['gitRepoUrl']
                     env.JMETER_EXEC = props['jmeterExecFile']
