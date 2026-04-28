@@ -11,6 +11,8 @@ pipeline {
     stages {
         stage('Init') {
             steps {
+                def temp = readProperties file: 'gradle.properties'
+                echo "After read properties"
                 script {
                     echo('Before read properties')
                     def props
