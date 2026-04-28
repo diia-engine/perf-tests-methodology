@@ -35,7 +35,7 @@ pipeline {
                     def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
                     echo(generateMockUsers.getClass().toString())
                     echo("Script class has been initiated. Running execution on ${params.RECORDS_COUNT} records")
-                    generateMockUsers.call(params.RECORDS_COUNT)
+                    generateMockUsers.execute(params.RECORDS_COUNT)
                 }
             }
         }
