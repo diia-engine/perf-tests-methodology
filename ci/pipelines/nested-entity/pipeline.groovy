@@ -29,7 +29,7 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    def generateMockUsers = load "${env.PIPELINES_PATH}/GenerateMockUsers.groovy"
+                    def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
                     generateMockUsers.execute(params.RECORDS_COUNT)
                 }
             }
@@ -97,7 +97,7 @@ pipeline {
     }
 }
 
-static def validateParam(String param) {
+def validateParam(String param) {
     if (!param || param.trim() == "") {
         error "ERROR: Parameter $param required and cannot be empty!"
     }
