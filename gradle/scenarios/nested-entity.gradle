@@ -50,8 +50,6 @@ tasks.register('jmxCleanup', Delete) {
 }
 
 tasks.register("runFeatureNestedEntityTestProcess", Exec) {
-    dependsOn 'jmxCleanup'
-
     group = scenarioName
     description = "Main Test"
 
