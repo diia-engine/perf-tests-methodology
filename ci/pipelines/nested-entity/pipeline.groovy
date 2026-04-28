@@ -41,66 +41,66 @@ pipeline {
                 }
             }
         }
-//
-//        stage('Patch mock-service') {
-//            steps {
-//                script {
-//                    def generateMockUsers = load "$stagesPath/PatchMockService.groovy"
-//                    generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
-//                }
-//            }
-//        }
-//
-//        stage('Delete Keycloak Users') {
-//            steps {
-//                script {
-//                    def prepLogic = load "$stagesPath/DeleteKeycloakUsers.groovy"
-//                    prepLogic.execute()
-//                }
-//            }
-//        }
-//
-//        stage('Create Keycloak Users') {
-//            steps {
-//                script {
-//                    def prepLogic = load "$stagesPath/CreateKeycloakUsers.groovy"
-//                    prepLogic.execute()
-//                }
-//            }
-//        }
-//
-//        stage('Generate Execution Plan') {
-//            steps {
-//                script {
-//                    def prepLogic = load "$stagesPath/GenerateExecutionPlan.groovy"
-//                    prepLogic.execute()
-//                }
-//            }
-//        }
-//
-//        stage('Run Main Performance Test') {
-//            steps {
-//                script {
-//                    def testLogic = load "$stagesPath/MainTest.groovy"
-//                    testLogic.execute()
-//                }
-//            }
-//
-//            post {
-//                always {
-//                    echo "Artifact collection and graph generation..."
-//                    publishHTML([
-//                            allowMissing         : true,
-//                            alwaysLinkToLastBuild: true,
-//                            keepAll              : true,
-//                            reportDir            : "${env.TEST_DATA_DIR}/nested-entity/out/html",
-//                            reportFiles          : 'index.html',
-//                            reportName           : 'HTML Report'
-//                    ])
-//                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/nested-entity/out/*.*", allowEmptyArchive: true
-//                }
-//            }
-//        }
+
+        stage('Patch mock-service') {
+            steps {
+                script {
+                    def generateMockUsers = load "$stagesPath/PatchMockService.groovy"
+                    generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
+                }
+            }
+        }
+
+        stage('Delete Keycloak Users') {
+            steps {
+                script {
+                    def prepLogic = load "$stagesPath/DeleteKeycloakUsers.groovy"
+                    prepLogic.execute()
+                }
+            }
+        }
+
+        stage('Create Keycloak Users') {
+            steps {
+                script {
+                    def prepLogic = load "$stagesPath/CreateKeycloakUsers.groovy"
+                    prepLogic.execute()
+                }
+            }
+        }
+
+        stage('Generate Execution Plan') {
+            steps {
+                script {
+                    def prepLogic = load "$stagesPath/GenerateExecutionPlan.groovy"
+                    prepLogic.execute()
+                }
+            }
+        }
+
+        stage('Run Main Performance Test') {
+            steps {
+                script {
+                    def testLogic = load "$stagesPath/MainTest.groovy"
+                    testLogic.execute()
+                }
+            }
+
+            post {
+                always {
+                    echo "Artifact collection and graph generation..."
+                    publishHTML([
+                            allowMissing         : true,
+                            alwaysLinkToLastBuild: true,
+                            keepAll              : true,
+                            reportDir            : "${env.TEST_DATA_DIR}/nested-entity/out/html",
+                            reportFiles          : 'index.html',
+                            reportName           : 'HTML Report'
+                    ])
+                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/nested-entity/out/*.*", allowEmptyArchive: true
+                }
+            }
+        }
     }
 }
 
