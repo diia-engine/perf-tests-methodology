@@ -2,7 +2,11 @@ import hudson.model.Executor
 import hudson.FilePath
 import groovy.json.JsonSlurper
 
-def repoUrl = getProp('gitRepoUrl')
+def configContent = readFileFromWorkspace('gradle.properties')
+def properties = new Properties()
+properties.load(new StringReader(configContent))
+
+def repoUrl = getProp(properties, 'gitRepoUrl')
 if (!repoUrl) {
     throw new RuntimeException("CRITICAL ERROR: Variable GIT_REPO_URL not found in environment!")
 }
@@ -13,15 +17,15 @@ if (workspace == null) {
     throw new RuntimeException("CRITICAL ERROR: Unable to access the current agent's workspace!")
 }
 
-def pipelinesDirPath = getProp('pipelinesDirPath')
+def pipelinesDirPath = getProp(properties, 'pipelinesDirPath')
 def pipelinesDir = workspace.child(pipelinesDirPath)
 
 if (!pipelinesDir.exists()) {
     throw new RuntimeException("ERROR: Directory '${pipelinesDirPath}' not found in repository! Workspace: ${workspace.getRemote()}")
 }
 
-def pipelineFileName = getProp('pipelineFileName')
-def paramsFileName = getProp('paramsFileName')
+def pipelineFileName = getProp(properties, 'pipelineFileName')
+def paramsFileName = getProp(properties, 'paramsFileName')
 
 def testDirs = pipelinesDir.listDirectories()
 if (testDirs == null || testDirs.size() == 0) {
@@ -70,8 +74,8 @@ if (testDirs == null || testDirs.size() == 0) {
     }
 }
 
-String getProp(String propName) {
-    def value = getProperty(propName)
+static String getProp(Properties props, String propName) {
+    def value = props.getProperty(propName)
     if (!value) {
         throw new RuntimeException("CRITICAL ERROR: Variable $propName not found in config!")
     }
