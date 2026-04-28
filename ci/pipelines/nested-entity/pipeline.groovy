@@ -11,24 +11,15 @@ pipeline {
     stages {
         stage('Init') {
             steps {
-                def temp = readProperties file: 'gradle.properties'
-                echo "After read properties"
                 script {
-                    echo('Before read properties')
-                    def props
-                    try {
-                        sh 'ls -la'
-                        def raw = readFile('gradle.properties')
-                        echo "RAW FILE:\n${raw}"
-                        if (!fileExists('gradle.properties')) {
-                            error "gradle.properties not found in workspace"
-                        }
-                        props = readProperties file: 'gradle.properties'
-                        echo('After read properties')
-                    } catch (e) {
-                        echo "ERROR: ${e}"
-                        throw e
-                    }
+                    def props = [:]
+                    readFile('gradle.properties')
+                            .split('\n')
+                            .findAll { it && !it.startsWith('#') }
+                            .each {
+                                def (k,v) = it.split('=',2)
+                                props[k.trim()] = v.trim()
+                            }
                     echo ('props=')
                     echo(props)
 
