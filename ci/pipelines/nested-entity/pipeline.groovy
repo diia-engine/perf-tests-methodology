@@ -26,15 +26,13 @@ pipeline {
             }
         }
 
+        def stagesPath = "${env.PIPELINES_PATH}/nested-entity/stages"
+
         stage('Generate mock users') {
             steps {
                 script {
-                    echo('Init GenerateMockUsers.groovy')
-                    sh 'ls -la'
-                    echo("Call load ${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy")
-                    def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
-                    echo(generateMockUsers.getClass().toString())
-                    echo("Script class has been initiated. Running execution on ${params.RECORDS_COUNT} records")
+//                    def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
+                    def generateMockUsers = load "$stagesPath/GenerateMockUsers.groovy"
                     generateMockUsers.execute(params.RECORDS_COUNT)
                 }
             }
