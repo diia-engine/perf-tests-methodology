@@ -33,7 +33,6 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-//                    def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
                     def generateMockUsers = load "$stagesPath/GenerateMockUsers.groovy"
                     generateMockUsers.execute(params.RECORDS_COUNT)
                 }
@@ -43,7 +42,7 @@ pipeline {
         stage('Patch mock-service') {
             steps {
                 script {
-                    def generateMockUsers = load "${env.PIPELINES_PATH}/PatchMockService.groovy"
+                    def generateMockUsers = load "$stagesPath/PatchMockService.groovy"
                     generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
@@ -52,7 +51,7 @@ pipeline {
         stage('Delete Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "${env.PIPELINES_PATH}/DeleteKeycloakUsers.groovy"
+                    def prepLogic = load "$stagesPath/DeleteKeycloakUsers.groovy"
                     prepLogic.execute()
                 }
             }
@@ -61,7 +60,7 @@ pipeline {
         stage('Create Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "${env.PIPELINES_PATH}/CreateKeycloakUsers.groovy"
+                    def prepLogic = load "$stagesPath/CreateKeycloakUsers.groovy"
                     prepLogic.execute()
                 }
             }
@@ -70,7 +69,7 @@ pipeline {
         stage('Generate Execution Plan') {
             steps {
                 script {
-                    def prepLogic = load "${env.PIPELINES_PATH}/GenerateExecutionPlan.groovy"
+                    def prepLogic = load "$stagesPath/GenerateExecutionPlan.groovy"
                     prepLogic.execute()
                 }
             }
@@ -79,7 +78,7 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
-                    def testLogic = load "${env.PIPELINES_PATH}/MainTest.groovy"
+                    def testLogic = load "$stagesPath/MainTest.groovy"
                     testLogic.execute()
                 }
             }
