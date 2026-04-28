@@ -30,6 +30,7 @@ pipeline {
             steps {
                 script {
                     echo('Init GenerateMockUsers.groovy')
+                    sh 'ls -la'
                     def generateMockUsers = load "nested-entity/stages/GenerateMockUsers.groovy"
                     echo(generateMockUsers.getClass().toString())
                     generateMockUsers.execute(params.RECORDS_COUNT)
