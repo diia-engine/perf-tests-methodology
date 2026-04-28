@@ -73,7 +73,7 @@ pipeline {
             steps {
                 script {
                     def prepLogic = load "$stagesPath/GenerateExecutionPlan.groovy"
-                    prepLogic.execute()
+                    prepLogic.execute(params.RECORDS_COUNT)
                 }
             }
         }

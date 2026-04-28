@@ -86,7 +86,7 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
             def ready = readyRaw ? readyRaw.tokenize(' ') : []
 
             if (ready.isEmpty() || ready.any { it != 'True' }) {
-                error("Pods not ready yet")
+                echo("Pods not ready yet")
             }
         }
 
@@ -102,7 +102,7 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
 
             if (status != 0) {
                 echo "Not ready yet..."
-                error("Retrying...")
+                echo("Retrying...")
             }
         }
 

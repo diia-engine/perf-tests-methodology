@@ -14,7 +14,9 @@ class NestedEntityDataGenerator extends AbstractDataGenerator {
     private final List<String> orderTypes = ["ENROLLMENT", "TRANSFER", "DISMISSAL"]
 
     static void main(String[] args) {
-        new NestedEntityDataGenerator().generate()
+        def recordsProp = System.getProperty('perf.recordsCount')
+        int recordsToGenerate = recordsProp ? recordsProp.toInteger() : 10
+        new NestedEntityDataGenerator().generate(recordsToGenerate)
     }
 
     @Override
