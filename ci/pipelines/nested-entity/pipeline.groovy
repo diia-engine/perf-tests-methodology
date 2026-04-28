@@ -21,7 +21,7 @@ pipeline {
                                 props[k.trim()] = v.trim()
                             }
                     echo ('props=')
-                    echo(props)
+                    echo(props.toString())
 
                     env.GIT_REPO_URL = props['gitRepoUrl']
                     env.JMETER_EXEC = props['jmeterExecFile']
