@@ -39,7 +39,3 @@ def scenariosPath = getProperty('scenariosPath')
 
 apply from: "$scenariosPath/nested-entity.gradle"
 
-tasks.register('jmxCleanup', Delete) {
-    description = 'Remove old logs and HTML reports before new start'
-    delete 'html-report', 'build/results'
-}
