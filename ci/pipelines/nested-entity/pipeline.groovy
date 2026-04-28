@@ -13,6 +13,10 @@ pipeline {
             steps {
                 script {
                     echo('Before read properties')
+                    sh 'ls -la'
+                    if (!fileExists('gradle.properties')) {
+                        error "gradle.properties not found in workspace"
+                    }
 
                     def props = readProperties file: 'gradle.properties'
                     echo('After read properties')
