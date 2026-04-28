@@ -26,6 +26,9 @@ pipeline {
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
+
+                    echo "Cleaning up old results..."
+                    sh "./gradlew jmxCleanup"
                 }
             }
         }
@@ -90,7 +93,7 @@ pipeline {
                             allowMissing         : true,
                             alwaysLinkToLastBuild: true,
                             keepAll              : true,
-                            reportDir            : 'html-report/nested-entity',
+                            reportDir            : "${env.TEST_DATA_DIR}/nested-entity/out/html",
                             reportFiles          : 'index.html',
                             reportName           : 'HTML Report'
                     ])
