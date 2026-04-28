@@ -1,3 +1,5 @@
+def stagesPath
+
 pipeline {
     agent any
 
@@ -19,14 +21,14 @@ pipeline {
                     env.TEST_DATA_DIR = config['testDataDir']
                     env.PIPELINES_PATH = config['pipelinesDirPath']
 
+                    stagesPath = "${env.PIPELINES_PATH}/nested-entity/stages"
+
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
         }
-
-        def stagesPath = "${env.PIPELINES_PATH}/nested-entity/stages"
 
         stage('Generate mock users') {
             steps {
