@@ -64,7 +64,7 @@ tasks.register("runFeatureNestedEntityTestProcess", Exec) {
             '-n', '-t', project.file("$jmxFilePath/feature-nested-entity-test-process.jmx").absolutePath,
             '-l', new File(outputDir, "results.csv").absolutePath,
             '-e', '-o', htmlDir.absolutePath,
-            "-JtestDataDir=${project.file(project.properties.get('testDataDir')).testDataDir}",
+            "-JtestDataDir=${testDataDir}",
             "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
     ]
 }
