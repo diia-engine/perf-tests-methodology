@@ -3,7 +3,7 @@ def testDataDir = getProperty('testDataDir')
 def jmxFilePath = getProperty('jmxFilePath')
 def jmeterExecFile = getProperty('jmeterExecFile')
 
-tasks.register('groovyGenerateMockUsers', JavaExec) {
+tasks.register('groovyGenerateOfficerMockUsers', JavaExec) {
     group = scenarioName
     description = 'Generate mock-users'
     classpath = sourceSets.main.runtimeClasspath
