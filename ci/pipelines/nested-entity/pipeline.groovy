@@ -13,9 +13,11 @@ pipeline {
             steps {
                 script {
                     echo('Before read properties')
-                    def props = readProperties file: 'gradle.properties'
-
+                    def configContent = readFile('gradle.properties')
+                    def props = new Properties()
+                    props.load(new StringReader(configContent))
                     echo('After read properties')
+
                     env.GIT_REPO_URL = props['gitRepoUrl']
                     env.JMETER_EXEC = props['jmeterExecFile']
                     env.TEST_DATA_DIR = props['testDataDir']
