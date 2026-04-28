@@ -1,4 +1,4 @@
-def execute = { recordsCount ->
+def call = { recordsCount ->
     echo "Generating mock users with recordsCount=${recordsCount}..."
     sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${recordsCount}"
 }
