@@ -12,26 +12,16 @@ pipeline {
         stage('Init') {
             steps {
                 script {
-                    def props = [:]
-                    readFile('gradle.properties')
-                            .split('\n')
-                            .findAll { it && !it.startsWith('#') }
-                            .each {
-                                def (k,v) = it.split('=',2)
-                                props[k.trim()] = v.trim()
-                            }
-                    echo ('props=')
-                    echo(props.toString())
+                    def config = getConfig()
 
-                    env.GIT_REPO_URL = props['gitRepoUrl']
-                    env.JMETER_EXEC = props['jmeterExecFile']
-                    env.TEST_DATA_DIR = props['testDataDir']
-                    env.PIPELINES_PATH = props['pipelinesDirPath']
+                    env.GIT_REPO_URL = config['gitRepoUrl']
+                    env.JMETER_EXEC = config['jmeterExecFile']
+                    env.TEST_DATA_DIR = config['testDataDir']
+                    env.PIPELINES_PATH = config['pipelinesDirPath']
 
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
-                    echo('Init step finished')
                 }
             }
         }
@@ -113,4 +103,16 @@ def validateParam(String param) {
     if (!param || param.trim() == "") {
         error "ERROR: Parameter $param required and cannot be empty!"
     }
+}
+
+def getConfig() {
+    def props = [:]
+    readFile('gradle.properties')
+            .split('\n')
+            .findAll { it && !it.startsWith('#') }
+            .each {
+                def (k,v) = it.split('=',2)
+                props[k.trim()] = v.trim()
+            }
+    return props
 }
