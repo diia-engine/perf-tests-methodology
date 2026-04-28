@@ -31,8 +31,8 @@ pipeline {
                 script {
                     echo('Init GenerateMockUsers.groovy')
                     sh 'ls -la'
-                    echo("Call load ${env.PIPELINES_PATH}nested-entity/stages/GenerateMockUsers.groovy")
-                    def generateMockUsers = load "${env.PIPELINES_PATH}nested-entity/stages/GenerateMockUsers.groovy"
+                    echo("Call load ${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy")
+                    def generateMockUsers = load "${env.PIPELINES_PATH}/nested-entity/stages/GenerateMockUsers.groovy"
                     echo(generateMockUsers.getClass().toString())
                     generateMockUsers.execute(params.RECORDS_COUNT)
                 }
