@@ -26,18 +26,36 @@ services:
       - ./jenkins/jenkins_setup.sh:/var/jenkins_home/jenkins_setup.sh:ro
       - ./jenkins/github_ssh_key:/tmp/github_ssh_key:ro # Required file github_ssh_key
       - ./jenkins/kube_token:/tmp/kube_token:ro # Required file kube_token
-      - ./jenkins/kube-ca-cert:/tmp/kube-ca-cert:ro # Required file kube-ca-sert
+      - ./jenkins/kube_ca_cert:/tmp/kube_ca_cert:ro # Required file kube-ca-sert
       - ./jenkins/trigger_seed.groovy:/var/jenkins_home/init.groovy.d/trigger_seed.groovy:ro
     env_file:
       - ./jenkins/.env_jenkins
     entrypoint:
-      [
-        "/bin/bash",
-        "-c",
-        "if [ ! -f /var/jenkins_home/.initialized ]; then /var/jenkins_home/jenkins_setup.sh && touch /var/jenkins_home/.initialized; fi && exec /usr/bin/tini -- /usr/local/bin/jenkins.sh"
-      ]
+      - /bin/bash
+      - -c
+      - |
+        set -ex
+        echo "Checking required secret files"
+        for f in /tmp/github_ssh_key /tmp/kube_token /tmp/kube_ca_cert; do
+          if [ ! -f "$$f" ]; then
+            echo "CRITICAL ERROR: File $$f is missing or mounted as a directory!"
+            echo "Please create it in the ./jenkins/ folder before starting."
+            exit 1
+          fi
+        done
+        
+        echo "Converting CA Cert to Base64"
+        base64 -w 0 /tmp/kube_ca_cert > /tmp/kube_ca_cert.b64
+        
+        echo "Checking Jenkins initialization"
+        if [ ! -f /var/jenkins_home/.initialized ]; then
+          /var/jenkins_home/jenkins_setup.sh && touch /var/jenkins_home/.initialized
+        fi
+        
+        echo "=== Starting Jenkins ==="
+        exec /usr/bin/tini -- /usr/local/bin/jenkins.sh
     environment:
-      - JAVA_OPTS=-Djava.net.preferIPv4Stack=true -Dhudson.model.DirectoryBrowserSupport.CSP=
+      - JAVA_OPTS=-Djava.net.preferIPv4Stack=true -Dhudson.model.DirectoryBrowserSupport.CSP= -Djenkins.install.runSetupWizard=false
     restart: unless-stopped
     userns_mode: "keep-id"
 

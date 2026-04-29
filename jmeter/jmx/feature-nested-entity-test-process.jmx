@@ -227,7 +227,7 @@ SampleResult.setIgnore()</stringProp>
               </elementProp>
               <elementProp name="application" elementType="Argument">
                 <stringProp name="Argument.name">application</stringProp>
-                <stringProp name="Argument.value">jmeter-nested-entity-test</stringProp>
+                <stringProp name="Argument.value">nested-entity</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
               </elementProp>
               <elementProp name="measurement" elementType="Argument">
@@ -252,12 +252,12 @@ SampleResult.setIgnore()</stringProp>
               </elementProp>
               <elementProp name="testTitle" elementType="Argument">
                 <stringProp name="Argument.name">testTitle</stringProp>
-                <stringProp name="Argument.value">nested-entity-build_${__P(BUILD_ID,unknown)}</stringProp>
+                <stringProp name="Argument.value">nested-entity-main-build_${__P(BUILD_ID,unknown)}</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
               </elementProp>
               <elementProp name="eventTags" elementType="Argument">
                 <stringProp name="Argument.name">eventTags</stringProp>
-                <stringProp name="Argument.value">nested-entity-perf</stringProp>
+                <stringProp name="Argument.value">nested-entity, main-test</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
               </elementProp>
             </collectionProp>

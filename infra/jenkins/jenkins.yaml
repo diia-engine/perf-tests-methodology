@@ -97,9 +97,9 @@ credentials:
               secret: "${readFile:/tmp/kube_token}"
           - file:
               id: "kube-ca-cert"
-              description: "Kubernetes CA Sert"
+              description: "Kubernetes CA Certificate"
               fileName: "ca.crt"
-              secretBytes: "${readFile:/tmp/kube-ca-cert}"
+              secretBytes: "${readFile:/tmp/kube_ca_cert.b64}"
 
 jobs:
   - script: >
