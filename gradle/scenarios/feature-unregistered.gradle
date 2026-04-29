@@ -22,7 +22,7 @@ tasks.register("runFeatureUnregistered", Exec) {
     }
 
     executable = jmeterExecFile
-    def usersCount = System.getenv('USERS_COUNT')
+    def usersCount = System.getenv('USERS_COUNT') as Integer
     def targetUsersPerSecond = 10
     def calculatedRampUp = Math.max(1, (usersCount / targetUsersPerSecond).toInteger())
 
