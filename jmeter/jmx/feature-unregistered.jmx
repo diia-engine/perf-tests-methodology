@@ -2,6 +2,7 @@
 <jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
   <hashTree>
     <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <boolProp name="TestPlan.serialize_threadgroups">true</boolProp>
       <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
         <collectionProp name="Arguments.arguments"/>
@@ -13,11 +14,6 @@
           <elementProp name="keycloack_url" elementType="Argument">
             <stringProp name="Argument.name">keycloack_url</stringProp>
             <stringProp name="Argument.value">${__P(KEYCLOAK_URL,platform-keycloak.apps.krrt-two.ncr.gov.ua)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="officer_user_name" elementType="Argument">
-            <stringProp name="Argument.name">officer_user_name</stringProp>
-            <stringProp name="Argument.value">${__P(REALMS_LIST,perf-test-officer-)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="citizen_user_name" elementType="Argument">
@@ -35,57 +31,24 @@
             <stringProp name="Argument.value">${__P(PORT,443)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="officer_client_id" elementType="Argument">
-            <stringProp name="Argument.name">officer_client_id</stringProp>
-            <stringProp name="Argument.value">${__P(LOGIN,bpms-user-management)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-            <stringProp name="Argument.desc"></stringProp>
-          </elementProp>
-          <elementProp name="officer_client_secret" elementType="Argument">
-            <stringProp name="Argument.name">officer_client_secret</stringProp>
-            <stringProp name="Argument.value">${__P(PASSWORD,7360b33f-0f53-426e-8d91-757d76dbf315)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-            <stringProp name="Argument.desc"></stringProp>
-          </elementProp>
-          <elementProp name="users_count" elementType="Argument">
-            <stringProp name="Argument.name">users_count</stringProp>
-            <stringProp name="Argument.value">${__P(KEYCLOAK_USERS_COUNT_PER_REALM,1)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="officer_realm" elementType="Argument">
-            <stringProp name="Argument.name">officer_realm</stringProp>
-            <stringProp name="Argument.value">${__P(OFFICER_REALM,ck-198-officer-portal)}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="citizen_realm" elementType="Argument">
-            <stringProp name="Argument.name">citizen_realm</stringProp>
+          <elementProp name="realm" elementType="Argument">
+            <stringProp name="Argument.name">realm</stringProp>
             <stringProp name="Argument.value">${__P(CITIZEN_REALM,ck-198-citizen-portal)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="user_index" elementType="Argument">
-            <stringProp name="Argument.name">user_index</stringProp>
-            <stringProp name="Argument.value">0</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-          </elementProp>
-          <elementProp name="BaseDir" elementType="Argument">
-            <stringProp name="Argument.name">BaseDir</stringProp>
-            <stringProp name="Argument.value">${__groovy(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir())}</stringProp>
-            <stringProp name="Argument.metadata">=</stringProp>
-            <stringProp name="Argument.desc"></stringProp>
-          </elementProp>
           <elementProp name="testDataDir" elementType="Argument">
             <stringProp name="Argument.name">testDataDir</stringProp>
-            <stringProp name="Argument.value">${__P(csvPath, ../../../test-data)}</stringProp>
+            <stringProp name="Argument.value">${__P(TEST_DATA_DIR, ../test-data)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="citizen_client_id" elementType="Argument">
-            <stringProp name="Argument.name">citizen_client_id</stringProp>
-            <stringProp name="Argument.value">${__P(LOGIN,bpms-user-management)}</stringProp>
+          <elementProp name="client_id" elementType="Argument">
+            <stringProp name="Argument.name">client_id</stringProp>
+            <stringProp name="Argument.value">${__P(CLIENT_ID,bpms-user-management)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
-          <elementProp name="citizen_client_secret" elementType="Argument">
-            <stringProp name="Argument.name">citizen_client_secret</stringProp>
-            <stringProp name="Argument.value">${__P(PASSWORD,45e36a7c-7925-4330-8b05-8290b10ac4be)}</stringProp>
+          <elementProp name="client_secret" elementType="Argument">
+            <stringProp name="Argument.name">client_secret</stringProp>
+            <stringProp name="Argument.value">${__P(CLIENT_SECRET,45e36a7c-7925-4330-8b05-8290b10ac4be)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="host" elementType="Argument">
@@ -103,6 +66,21 @@
             <stringProp name="Argument.value">/api/user-process-management</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
+          <elementProp name="usersCount" elementType="Argument">
+            <stringProp name="Argument.name">usersCount</stringProp>
+            <stringProp name="Argument.value">${__P(USERS_COUNT, 10)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="rampUp" elementType="Argument">
+            <stringProp name="Argument.name">rampUp</stringProp>
+            <stringProp name="Argument.value">${__P(RAMP_UP, 5)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="errorLogPath" elementType="Argument">
+            <stringProp name="Argument.name">errorLogPath</stringProp>
+            <stringProp name="Argument.value">${__P(ERROR_LOG_PATH, ${__groovy(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir())}/../test-data/feature-unregistered/out/errors.xml)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
         </collectionProp>
       </Arguments>
       <hashTree/>
@@ -116,7 +94,7 @@
         <stringProp name="HTTPSampler.implementation"></stringProp>
       </ConfigTestElement>
       <hashTree/>
-      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="Delete keycloak users">
+      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="Init Delete queue">
         <intProp name="ThreadGroup.num_threads">1</intProp>
         <intProp name="ThreadGroup.ramp_time">1</intProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
@@ -126,119 +104,108 @@
           <boolProp name="LoopController.continue_forever">false</boolProp>
         </elementProp>
       </SetupThreadGroup>
-      <hashTree/>
-      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="setUp Thread Group">
-        <intProp name="ThreadGroup.num_threads">20</intProp>
-        <intProp name="ThreadGroup.ramp_time">10</intProp>
-        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
-        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
-        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
-          <intProp name="LoopController.loops">-1</intProp>
-          <boolProp name="LoopController.continue_forever">false</boolProp>
-        </elementProp>
-      </SetupThreadGroup>
       <hashTree>
-        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Keycloak users">
-          <stringProp name="delimiter">,</stringProp>
-          <stringProp name="fileEncoding">UTF-8</stringProp>
-          <stringProp name="filename">${testDataDir}/mock-users-citizen.csv</stringProp>
-          <boolProp name="ignoreFirstLine">true</boolProp>
-          <boolProp name="quotedData">false</boolProp>
-          <boolProp name="recycle">false</boolProp>
-          <stringProp name="shareMode">shareMode.all</stringProp>
-          <boolProp name="stopThread">true</boolProp>
-          <stringProp name="variableNames">userName,fullName,edrpou,drfo,representative,subjectType,role</stringProp>
-        </CSVDataSet>
-        <hashTree/>
-        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Set isUserCreated">
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Init queue">
           <stringProp name="scriptLanguage">groovy</stringProp>
           <stringProp name="parameters"></stringProp>
           <stringProp name="filename"></stringProp>
           <stringProp name="cacheKey">true</stringProp>
-          <stringProp name="script">vars.put(&quot;isUserCreated&quot;, &quot;false&quot;)</stringProp>
+          <stringProp name="script">import java.util.concurrent.ConcurrentLinkedQueue
+props.put(&quot;usersQueue&quot;, new ConcurrentLinkedQueue&lt;String&gt;())
+vars.put(&quot;keepFetching&quot;, &quot;true&quot;)
+SampleResult.setIgnore()</stringProp>
         </JSR223Sampler>
         <hashTree/>
-        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If Controller">
-          <stringProp name="IfController.condition">${__groovy(vars.get(&apos;tokenExpiry&apos;) == null || System.currentTimeMillis() &gt; (vars.get(&apos;tokenExpiry&apos;) as long))}</stringProp>
-          <boolProp name="IfController.evaluateAll">false</boolProp>
-          <boolProp name="IfController.useExpression">true</boolProp>
-        </IfController>
-        <hashTree>
-          <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Get token" enabled="true">
-            <collectionProp name="ModuleController.node_path">
-              <stringProp name="764597751">Test Plan</stringProp>
-              <stringProp name="764597751">Test Plan</stringProp>
-              <stringProp name="1347822735">Get token</stringProp>
-            </collectionProp>
-          </ModuleController>
-          <hashTree/>
-        </hashTree>
+        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Get token">
+          <collectionProp name="ModuleController.node_path">
+            <stringProp name="764597751">Test Plan</stringProp>
+            <stringProp name="764597751">Test Plan</stringProp>
+            <stringProp name="1347822735">Get token</stringProp>
+          </collectionProp>
+        </ModuleController>
+        <hashTree/>
         <WhileController guiclass="WhileControllerGui" testclass="WhileController" testname="While Controller">
-          <stringProp name="WhileController.condition">${__groovy(vars.get(&quot;isUserCreated&quot;) == &quot;false&quot;)}</stringProp>
+          <stringProp name="WhileController.condition">${__groovy(vars.get(&apos;keepFetching&apos;) == &apos;true&apos;)}</stringProp>
         </WhileController>
         <hashTree>
-          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Create user name">
-            <stringProp name="scriptLanguage">groovy</stringProp>
-            <stringProp name="parameters"></stringProp>
-            <stringProp name="filename"></stringProp>
-            <stringProp name="cacheKey">true</stringProp>
-            <stringProp name="script">def fullName = vars.get(&apos;fullName&apos;)
-def splitted = fullName.split(&apos; &apos;)
-vars.put(&apos;lastName&apos;, splitted[0])
-vars.put(&apos;firstName&apos;, splitted[1])</stringProp>
-          </JSR223Sampler>
+          <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Counter">
+            <stringProp name="CounterConfig.start">0</stringProp>
+            <stringProp name="CounterConfig.end"></stringProp>
+            <stringProp name="CounterConfig.incr">1000</stringProp>
+            <stringProp name="CounterConfig.name">offset</stringProp>
+            <stringProp name="CounterConfig.format"></stringProp>
+            <boolProp name="CounterConfig.per_user">false</boolProp>
+          </CounterConfig>
           <hashTree/>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Create user">
-            <intProp name="HTTPSampler.concurrentPool">6</intProp>
-            <stringProp name="HTTPSampler.path">/auth/admin/realms/${citizen_realm}/users</stringProp>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Search users">
+            <stringProp name="HTTPSampler.path">/auth/admin/realms/${realm}/users</stringProp>
             <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
-            <stringProp name="HTTPSampler.method">POST</stringProp>
+            <stringProp name="HTTPSampler.method">GET</stringProp>
             <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
-            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
               <collectionProp name="Arguments.arguments">
-                <elementProp name="" elementType="HTTPArgument">
+                <elementProp name="search" elementType="HTTPArgument">
                   <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                  <stringProp name="Argument.value">{&#xd;
-  &quot;createdTimestamp&quot;: &quot;${__time()}&quot;,&#xd;
-  &quot;username&quot;: &quot;${userName}&quot;,&#xd;
-  &quot;enabled&quot;: true,&#xd;
-  &quot;totp&quot;: false,&#xd;
-  &quot;emailVerified&quot;: false,&#xd;
-  &quot;firstName&quot;: &quot;${firstName}&quot;,&#xd;
-  &quot;lastName&quot;: &quot;${lastName}&quot;,&#xd;
-  &quot;disableableCredentialTypes&quot;: [],&#xd;
-  &quot;requiredActions&quot;: [],&#xd;
-  &quot;notBefore&quot;: 0,&#xd;
-  &quot;access&quot;: {&#xd;
-    &quot;manageGroupMembership&quot;: true,&#xd;
-    &quot;view&quot;: true,&#xd;
-    &quot;mapRoles&quot;: true,&#xd;
-    &quot;impersonate&quot;: true,&#xd;
-    &quot;manage&quot;: true&#xd;
-  },&#xd;
-  &quot;attributes&quot;: {&#xd;
-    &quot;drfo&quot;: [&quot;${drfo}&quot;],&#xd;
-    &quot;edrpou&quot;: [&quot;${edrpou}&quot;],&#xd;
-    &quot;fullName&quot;: [&quot;${fullName}&quot;],&#xd;
-    &quot;representative&quot;: [&quot;${representative}&quot;],&#xd;
-    &quot;subjectType&quot;: [&quot;${subjectType}&quot;]&#xd;
-  },&#xd;
-  &quot;realmRoles&quot;: [&quot;citizen&quot;],&#xd;
-  &quot;credentials&quot;: [&#xd;
-    {&#xd;
-      &quot;type&quot;: &quot;password&quot;,&#xd;
-      &quot;value&quot;: &quot;123&quot;,&#xd;
-      &quot;temporary&quot;: false&#xd;
-    }&#xd;
-  ]&#xd;
-}</stringProp>
+                  <stringProp name="Argument.value">perf-test-citizen-</stringProp>
                   <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">search</stringProp>
+                </elementProp>
+                <elementProp name="first" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">${offset}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">first</stringProp>
+                </elementProp>
+                <elementProp name="max" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">1000</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">max</stringProp>
+                </elementProp>
+                <elementProp name="briefRepresentation" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">true</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
+                  <stringProp name="Argument.name">briefRepresentation</stringProp>
                 </elementProp>
               </collectionProp>
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree>
+            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor">
+              <stringProp name="JSONPostProcessor.referenceNames">fetchedIds</stringProp>
+              <stringProp name="JSONPostProcessor.jsonPathExprs">$[*].id</stringProp>
+              <stringProp name="JSONPostProcessor.match_numbers">-1</stringProp>
+            </JSONPostProcessor>
+            <hashTree/>
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script">def countStr = vars.get(&quot;fetchedIds_matchNr&quot;)
+int count = countStr != null ? countStr.toInteger() : 0
+def queue = props.get(&quot;usersQueue&quot;)
+
+if (count &gt; 0) {
+    for (int i = 1; i &lt;= count; i++) {
+        queue.add(vars.get(&quot;fetchedIds_&quot; + i))
+    }
+    log.info(&quot;Added to queue: &quot; + count + &quot; users. Total in queue: &quot; + queue.size())
+}
+
+// If Keycloak returns &lt; 1000 юзерів (or 0) — this is finish, stop While Controller
+if (count &lt; 1000) {
+    vars.put(&quot;keepFetching&quot;, &quot;false&quot;)
+    log.info(&quot;Collect finished. Total count for deleting: &quot; + queue.size())
+}</stringProp>
+            </JSR223PostProcessor>
+            <hashTree/>
             <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
               <collectionProp name="HeaderManager.headers">
                 <elementProp name="" elementType="Header">
@@ -252,129 +219,108 @@ vars.put(&apos;firstName&apos;, splitted[1])</stringProp>
               </collectionProp>
             </HeaderManager>
             <hashTree/>
-            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor">
-              <stringProp name="scriptLanguage">groovy</stringProp>
-              <stringProp name="parameters"></stringProp>
-              <stringProp name="filename"></stringProp>
-              <stringProp name="cacheKey">true</stringProp>
-              <stringProp name="script">if (prev.getResponseCode() == &apos;201&apos;) {
-    vars.put(&quot;isUserCreated&quot;, &quot;true&quot;)
-    def userName = vars.get(&quot;userName&quot;) 
-    log.info(&quot;User {} has been created&quot;, userName)
-} else if (prev.getResponseCode() == &apos;409&apos;) {
-	vars.put(&quot;isUserCreated&quot;, &quot;true&quot;)
-	log.info(&quot;Conflict: {}&quot;, prev.getResponseDataAsString())
-	ctx.setRestartNextLoop(true)
-} else {
-    log.warn(&quot;Помилка створення юзера. Чекаємо 3 сек і пробуємо знову...&quot;)
-    Thread.sleep(3000) 
-}</stringProp>
-            </JSR223PostProcessor>
-            <hashTree/>
-            <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Get user id">
-              <stringProp name="RegexExtractor.useHeaders">true</stringProp>
-              <stringProp name="RegexExtractor.refname">created_user_id</stringProp>
-              <stringProp name="RegexExtractor.regex">(?i)location:\s*.+?\/users\/([a-zA-Z0-9\-]+)</stringProp>
-              <stringProp name="RegexExtractor.template">$1$</stringProp>
-              <stringProp name="RegexExtractor.default">not_found</stringProp>
-              <stringProp name="RegexExtractor.match_number">1</stringProp>
-              <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
-            </RegexExtractor>
-            <hashTree/>
-            <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Response Assertion">
-              <collectionProp name="Asserion.test_strings">
-                <stringProp name="-1446258828">201|409</stringProp>
-              </collectionProp>
-              <stringProp name="Assertion.custom_message"></stringProp>
-              <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
-              <boolProp name="Assertion.assume_success">true</boolProp>
-              <intProp name="Assertion.test_type">1</intProp>
-            </ResponseAssertion>
-            <hashTree/>
           </hashTree>
         </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Available roles">
-          <intProp name="HTTPSampler.concurrentPool">6</intProp>
-          <stringProp name="HTTPSampler.path">/auth/admin/realms/${citizen_realm}/users/${created_user_id}/role-mappings/realm/available</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
-          <stringProp name="HTTPSampler.method">GET</stringProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
-            <collectionProp name="Arguments.arguments"/>
-          </elementProp>
-        </HTTPSamplerProxy>
+        <DebugSampler guiclass="TestBeanGUI" testclass="DebugSampler" testname="Debug Sampler">
+          <boolProp name="displayJMeterProperties">false</boolProp>
+          <boolProp name="displayJMeterVariables">true</boolProp>
+          <boolProp name="displaySystemProperties">false</boolProp>
+        </DebugSampler>
+        <hashTree/>
+      </hashTree>
+      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="Delete Keycloak users">
+        <intProp name="ThreadGroup.num_threads">50</intProp>
+        <intProp name="ThreadGroup.ramp_time">10</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </SetupThreadGroup>
+      <hashTree>
+        <WhileController guiclass="WhileControllerGui" testclass="WhileController" testname="While Controller">
+          <stringProp name="WhileController.condition">${__groovy(props.get(&apos;usersQueue&apos;) != null &amp;&amp; !props.get(&apos;usersQueue&apos;).isEmpty())}</stringProp>
+        </WhileController>
         <hashTree>
-          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
-            <collectionProp name="HeaderManager.headers">
-              <elementProp name="" elementType="Header">
-                <stringProp name="Header.name">Content-Type</stringProp>
-                <stringProp name="Header.value">application/json</stringProp>
-              </elementProp>
-              <elementProp name="" elementType="Header">
-                <stringProp name="Header.name">Authorization</stringProp>
-                <stringProp name="Header.value">Bearer ${access_token}</stringProp>
-              </elementProp>
-            </collectionProp>
-          </HeaderManager>
-          <hashTree/>
-          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Put roles">
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Extract id to delete">
             <stringProp name="scriptLanguage">groovy</stringProp>
             <stringProp name="parameters"></stringProp>
             <stringProp name="filename"></stringProp>
             <stringProp name="cacheKey">true</stringProp>
-            <stringProp name="script">import groovy.json.*
+            <stringProp name="script">def queue = props.get(&quot;usersQueue&quot;)
+if (queue != null) {
+    def id = queue.poll() // Thread-safe removing
+    if (id != null) {
+        vars.put(&quot;idToDelete&quot;, id)
+    } else {
+        vars.put(&quot;idToDelete&quot;, &quot;EMPTY&quot;)
+    }
+}
 
-def roles = prev.getResponseDataAsString()
-def data = new JsonSlurper().parseText(roles.replaceAll(&quot;\\\\n&quot;, &quot;&quot;))
-def role = vars.get(&apos;role&apos;)
-
-def user_roles = data.findAll { it.name == role || it.name == &apos;citizen&apos; }
-
-if (user_roles) {
-    vars.put(&quot;user_roles&quot;, JsonOutput.toJson(user_roles))
-} else {
-    log.info(&quot;user_roles not found&quot;)
-}</stringProp>
-          </JSR223PostProcessor>
+SampleResult.setIgnore()</stringProp>
+          </JSR223Sampler>
           <hashTree/>
-        </hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Add role">
-          <intProp name="HTTPSampler.concurrentPool">6</intProp>
-          <stringProp name="HTTPSampler.path">/auth/admin/realms/${citizen_realm}/users/${created_user_id}/role-mappings/realm</stringProp>
-          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
-          <stringProp name="HTTPSampler.method">POST</stringProp>
-          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
-          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
-            <collectionProp name="Arguments.arguments">
-              <elementProp name="" elementType="HTTPArgument">
-                <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">${user_roles}</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
+          <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If idToDelete is not empty">
+            <stringProp name="IfController.condition">${__groovy(vars.get(&apos;idToDelete&apos;) != &apos;EMPTY&apos;)}</stringProp>
+            <boolProp name="IfController.evaluateAll">false</boolProp>
+            <boolProp name="IfController.useExpression">true</boolProp>
+          </IfController>
+          <hashTree>
+            <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If Controller">
+              <stringProp name="IfController.condition">${__groovy(vars.get(&apos;tokenExpiry&apos;) == null || System.currentTimeMillis() &gt; (vars.get(&apos;tokenExpiry&apos;) as long))}</stringProp>
+              <boolProp name="IfController.evaluateAll">false</boolProp>
+              <boolProp name="IfController.useExpression">true</boolProp>
+            </IfController>
+            <hashTree>
+              <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Get token">
+                <collectionProp name="ModuleController.node_path">
+                  <stringProp name="764597751">Test Plan</stringProp>
+                  <stringProp name="764597751">Test Plan</stringProp>
+                  <stringProp name="1347822735">Get token</stringProp>
+                </collectionProp>
+              </ModuleController>
+              <hashTree/>
+            </hashTree>
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Delete user">
+              <stringProp name="HTTPSampler.path">/auth/admin/realms/${realm}/users/${idToDelete}</stringProp>
+              <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+              <stringProp name="HTTPSampler.method">DELETE</stringProp>
+              <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+              <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+                <collectionProp name="Arguments.arguments"/>
               </elementProp>
-            </collectionProp>
-          </elementProp>
-        </HTTPSamplerProxy>
-        <hashTree>
-          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
-            <collectionProp name="HeaderManager.headers">
-              <elementProp name="" elementType="Header">
-                <stringProp name="Header.name">Content-Type</stringProp>
-                <stringProp name="Header.value">application/json</stringProp>
-              </elementProp>
-              <elementProp name="" elementType="Header">
-                <stringProp name="Header.name">Authorization</stringProp>
-                <stringProp name="Header.value">Bearer ${access_token}</stringProp>
-              </elementProp>
-            </collectionProp>
-          </HeaderManager>
-          <hashTree/>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+                <collectionProp name="HeaderManager.headers">
+                  <elementProp name="" elementType="Header">
+                    <stringProp name="Header.name">Content-Type</stringProp>
+                    <stringProp name="Header.value">application/json</stringProp>
+                  </elementProp>
+                  <elementProp name="" elementType="Header">
+                    <stringProp name="Header.name">Authorization</stringProp>
+                    <stringProp name="Header.value">Bearer ${access_token}</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </HeaderManager>
+              <hashTree/>
+              <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="JSR223 PreProcessor">
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="filename"></stringProp>
+                <stringProp name="parameters"></stringProp>
+                <stringProp name="script">log.info(&quot;Deleting user ID: &apos;{}&apos;&quot;, vars.get(&apos;idToDelete&apos;))</stringProp>
+                <stringProp name="scriptLanguage">groovy</stringProp>
+              </JSR223PreProcessor>
+              <hashTree/>
+            </hashTree>
+          </hashTree>
         </hashTree>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
-        <intProp name="ThreadGroup.num_threads">100</intProp>
-        <intProp name="ThreadGroup.ramp_time">10</intProp>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Main test">
+        <stringProp name="ThreadGroup.num_threads">${usersCount}</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">${rampUp}</stringProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
         <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
@@ -386,7 +332,7 @@ if (user_roles) {
         <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Keycloak users">
           <stringProp name="delimiter">,</stringProp>
           <stringProp name="fileEncoding">UTF-8</stringProp>
-          <stringProp name="filename">${testDataDir}/mock-users-citizen.csv</stringProp>
+          <stringProp name="filename">${testDataDir}/mock-users.csv</stringProp>
           <boolProp name="ignoreFirstLine">true</boolProp>
           <boolProp name="quotedData">false</boolProp>
           <boolProp name="recycle">false</boolProp>
@@ -394,6 +340,14 @@ if (user_roles) {
           <boolProp name="stopThread">true</boolProp>
           <stringProp name="variableNames">userName,fullName,edrpou,drfo,representative,subjectType,role</stringProp>
         </CSVDataSet>
+        <hashTree/>
+        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Create user">
+          <collectionProp name="ModuleController.node_path">
+            <stringProp name="764597751">Test Plan</stringProp>
+            <stringProp name="764597751">Test Plan</stringProp>
+            <stringProp name="163915396">TF Create Keycloak user</stringProp>
+          </collectionProp>
+        </ModuleController>
         <hashTree/>
         <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Auth">
           <collectionProp name="ModuleController.node_path">
@@ -421,7 +375,7 @@ if (user_roles) {
         <hashTree/>
       </hashTree>
       <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree">
-        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <boolProp name="ResultCollector.error_logging">true</boolProp>
         <objProp>
           <name>saveConfig</name>
           <value class="SampleSaveConfiguration">
@@ -437,12 +391,12 @@ if (user_roles) {
             <encoding>false</encoding>
             <assertions>true</assertions>
             <subresults>true</subresults>
-            <responseData>false</responseData>
-            <samplerData>false</samplerData>
-            <xml>false</xml>
+            <responseData>true</responseData>
+            <samplerData>true</samplerData>
+            <xml>true</xml>
             <fieldNames>true</fieldNames>
             <responseHeaders>false</responseHeaders>
-            <requestHeaders>false</requestHeaders>
+            <requestHeaders>true</requestHeaders>
             <responseDataOnError>false</responseDataOnError>
             <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
             <assertionsResultsToSave>0</assertionsResultsToSave>
@@ -454,7 +408,7 @@ if (user_roles) {
             <connectTime>true</connectTime>
           </value>
         </objProp>
-        <stringProp name="filename"></stringProp>
+        <stringProp name="filename">${errorLogPath}</stringProp>
       </ResultCollector>
       <hashTree/>
       <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report">
@@ -494,11 +448,64 @@ if (user_roles) {
         <stringProp name="filename"></stringProp>
       </ResultCollector>
       <hashTree/>
+      <BackendListener guiclass="BackendListenerGui" testclass="BackendListener" testname="Backend Listener">
+        <elementProp name="arguments" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments">
+          <collectionProp name="Arguments.arguments">
+            <elementProp name="influxdbMetricsSender" elementType="Argument">
+              <stringProp name="Argument.name">influxdbMetricsSender</stringProp>
+              <stringProp name="Argument.value">org.apache.jmeter.visualizers.backend.influxdb.HttpMetricsSender</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="influxdbUrl" elementType="Argument">
+              <stringProp name="Argument.name">influxdbUrl</stringProp>
+              <stringProp name="Argument.value">http://influxdb:8086/write?db=jmeter</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="application" elementType="Argument">
+              <stringProp name="Argument.name">application</stringProp>
+              <stringProp name="Argument.value">feature-unregistered</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="measurement" elementType="Argument">
+              <stringProp name="Argument.name">measurement</stringProp>
+              <stringProp name="Argument.value">jmeter</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="summaryOnly" elementType="Argument">
+              <stringProp name="Argument.name">summaryOnly</stringProp>
+              <stringProp name="Argument.value">false</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="samplersRegex" elementType="Argument">
+              <stringProp name="Argument.name">samplersRegex</stringProp>
+              <stringProp name="Argument.value">.*</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="percentiles" elementType="Argument">
+              <stringProp name="Argument.name">percentiles</stringProp>
+              <stringProp name="Argument.value">90;95;99</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="testTitle" elementType="Argument">
+              <stringProp name="Argument.name">testTitle</stringProp>
+              <stringProp name="Argument.value">feature-unregistered-main-build_${__P(BUILD_ID,unknown)}</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+            <elementProp name="eventTags" elementType="Argument">
+              <stringProp name="Argument.name">eventTags</stringProp>
+              <stringProp name="Argument.value">feature-unregistered, main-test</stringProp>
+              <stringProp name="Argument.metadata">=</stringProp>
+            </elementProp>
+          </collectionProp>
+        </elementProp>
+        <stringProp name="classname">org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient</stringProp>
+      </BackendListener>
+      <hashTree/>
       <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Get token"/>
       <hashTree>
         <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get token">
           <intProp name="HTTPSampler.concurrentPool">6</intProp>
-          <stringProp name="HTTPSampler.path">/auth/realms/${citizen_realm}/protocol/openid-connect/token</stringProp>
+          <stringProp name="HTTPSampler.path">/auth/realms/${realm}/protocol/openid-connect/token</stringProp>
           <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
           <stringProp name="HTTPSampler.method">POST</stringProp>
           <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
@@ -514,14 +521,14 @@ if (user_roles) {
               </elementProp>
               <elementProp name="client_id" elementType="HTTPArgument">
                 <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">${citizen_client_id}</stringProp>
+                <stringProp name="Argument.value">${client_id}</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
                 <boolProp name="HTTPArgument.use_equals">true</boolProp>
                 <stringProp name="Argument.name">client_id</stringProp>
               </elementProp>
               <elementProp name="client_secret" elementType="HTTPArgument">
                 <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                <stringProp name="Argument.value">${citizen_client_secret}</stringProp>
+                <stringProp name="Argument.value">${client_secret}</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
                 <boolProp name="HTTPArgument.use_equals">true</boolProp>
                 <stringProp name="Argument.name">client_secret</stringProp>
@@ -540,25 +547,24 @@ if (user_roles) {
             <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
           </RegexExtractor>
           <hashTree/>
-          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor">
             <stringProp name="JSONPostProcessor.referenceNames">expiresIn</stringProp>
             <stringProp name="JSONPostProcessor.jsonPathExprs">$.expires_in</stringProp>
             <stringProp name="JSONPostProcessor.match_numbers"></stringProp>
             <stringProp name="JSONPostProcessor.defaultValues">300</stringProp>
           </JSONPostProcessor>
           <hashTree/>
-          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor" enabled="true">
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor">
             <stringProp name="scriptLanguage">groovy</stringProp>
             <stringProp name="parameters"></stringProp>
             <stringProp name="filename"></stringProp>
             <stringProp name="cacheKey">true</stringProp>
-            <stringProp name="script">// Беремо секунди життя токена (з JSON Extractor)
+            <stringProp name="script">// Get seconds of token lifitime (from JSON Extractor)
 long expiresInSec = vars.get(&quot;expiresIn&quot;).toLong()
 
-// Розраховуємо час смерті токена (Поточний час + час життя мінус 30 секунд буфера)
+// Calculate token death time (minus 30 sec buffer)
 long expiryTimestamp = System.currentTimeMillis() + (expiresInSec * 1000) - 30000
 
-// Зберігаємо цей час у змінну для If Controller
 vars.put(&quot;tokenExpiry&quot;, String.valueOf(expiryTimestamp))</stringProp>
           </JSR223PostProcessor>
           <hashTree/>
@@ -580,7 +586,7 @@ vars.put(&quot;tokenExpiry&quot;, String.valueOf(expiryTimestamp))</stringProp>
           <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="RegEx - Location Header (Auth URL)">
             <stringProp name="RegexExtractor.useHeaders">true</stringProp>
             <stringProp name="RegexExtractor.refname">authUrl</stringProp>
-            <stringProp name="RegexExtractor.regex">location: (.*)</stringProp>
+            <stringProp name="RegexExtractor.regex">(?i)location: (.*)</stringProp>
             <stringProp name="RegexExtractor.template">$1$</stringProp>
             <stringProp name="RegexExtractor.default">NO_AUTH_URL</stringProp>
             <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
@@ -721,7 +727,7 @@ if (cookieList.size() &gt; 0) {
           </RegexExtractor>
           <hashTree/>
         </hashTree>
-        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause">
+        <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause" enabled="true">
           <intProp name="ActionProcessor.action">1</intProp>
           <intProp name="ActionProcessor.target">0</intProp>
           <stringProp name="ActionProcessor.duration">0</stringProp>
@@ -765,7 +771,7 @@ if (cookieList.size() &gt; 0) {
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="RegEx - Auth Code">
+          <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="RegEx - Auth Code" enabled="true">
             <stringProp name="RegexExtractor.useHeaders">true</stringProp>
             <stringProp name="RegexExtractor.refname">authCode</stringProp>
             <stringProp name="RegexExtractor.regex">code=([^&amp;\r\n]+)</stringProp>
@@ -811,7 +817,7 @@ if (cookieList.size() &gt; 0) {
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
             <collectionProp name="HeaderManager.headers">
               <elementProp name="" elementType="Header">
                 <stringProp name="Header.name">Cookie</stringProp>
@@ -820,7 +826,7 @@ if (cookieList.size() &gt; 0) {
             </collectionProp>
           </HeaderManager>
           <hashTree/>
-          <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Extract authSession">
+          <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Extract authSession" enabled="true">
             <stringProp name="RegexExtractor.useHeaders">true</stringProp>
             <stringProp name="RegexExtractor.refname">authSession</stringProp>
             <stringProp name="RegexExtractor.regex">(?i)set-cookie:\s*session=([^;\r\n]+)</stringProp>
@@ -844,7 +850,7 @@ if (cookieList.size() &gt; 0) {
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
             <collectionProp name="HeaderManager.headers">
               <elementProp name="" elementType="Header">
                 <stringProp name="Header.name">Cookie</stringProp>
@@ -878,7 +884,7 @@ if (cookieList.size() &gt; 0) {
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Process list">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Process list" enabled="true">
           <stringProp name="HTTPSampler.domain">${host}</stringProp>
           <stringProp name="HTTPSampler.path">/process-list</stringProp>
           <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
@@ -890,7 +896,7 @@ if (cookieList.size() &gt; 0) {
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Get XSRF Token">
+          <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Get XSRF Token" enabled="true">
             <stringProp name="RegexExtractor.useHeaders">true</stringProp>
             <stringProp name="RegexExtractor.refname">xsrfToken</stringProp>
             <stringProp name="RegexExtractor.regex">XSRF-TOKEN=([^;]+)</stringProp>
@@ -902,7 +908,7 @@ if (cookieList.size() &gt; 0) {
           </RegexExtractor>
           <hashTree/>
         </hashTree>
-        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Get user info">
+        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Get user info" enabled="true">
           <collectionProp name="ModuleController.node_path">
             <stringProp name="764597751">Test Plan</stringProp>
             <stringProp name="764597751">Test Plan</stringProp>
@@ -911,9 +917,9 @@ if (cookieList.size() &gt; 0) {
         </ModuleController>
         <hashTree/>
       </hashTree>
-      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="User info"/>
+      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="User info" enabled="true"/>
       <hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Userinfo">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Userinfo" enabled="true">
           <stringProp name="HTTPSampler.domain">${host}</stringProp>
           <stringProp name="HTTPSampler.path">/api/userinfo</stringProp>
           <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
@@ -936,7 +942,7 @@ if (cookieList.size() &gt; 0) {
       </hashTree>
       <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="TF Main Process"/>
       <hashTree>
-        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+        <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
           <collectionProp name="HeaderManager.headers">
             <elementProp name="" elementType="Header">
               <stringProp name="Header.name">X-XSRF-TOKEN</stringProp>
@@ -961,7 +967,7 @@ if (cookieList.size() &gt; 0) {
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Exctract bpId">
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Exctract bpId" enabled="true">
             <stringProp name="JSONPostProcessor.referenceNames">bpId</stringProp>
             <stringProp name="JSONPostProcessor.jsonPathExprs">$[0].key</stringProp>
             <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
@@ -1003,7 +1009,7 @@ if (cookieList.size() &gt; 0) {
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor">
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor" enabled="true">
             <stringProp name="scriptLanguage">groovy</stringProp>
             <stringProp name="parameters"></stringProp>
             <stringProp name="filename"></stringProp>
@@ -1038,7 +1044,7 @@ vars.put(&apos;isAutoStart&apos;, isAutoStart as String)</stringProp>
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree>
-            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract process instance id">
+            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract process instance id" enabled="true">
               <stringProp name="JSONPostProcessor.referenceNames">processInstanceId</stringProp>
               <stringProp name="JSONPostProcessor.jsonPathExprs">$.id</stringProp>
               <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
@@ -1055,7 +1061,7 @@ vars.put(&apos;isAutoStart&apos;, isAutoStart as String)</stringProp>
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="lightweight">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="lightweight" enabled="true">
             <stringProp name="HTTPSampler.domain">${host}</stringProp>
             <stringProp name="HTTPSampler.path">${userTaskManagementPath}/task/lightweight</stringProp>
             <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
@@ -1103,7 +1109,7 @@ vars.put(&apos;isAutoStart&apos;, isAutoStart as String)</stringProp>
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree>
-            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="taskId">
+            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="taskId" enabled="true">
               <stringProp name="JSONPostProcessor.referenceNames">taskId</stringProp>
               <stringProp name="JSONPostProcessor.jsonPathExprs">$[0].id</stringProp>
               <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
@@ -1111,7 +1117,7 @@ vars.put(&apos;isAutoStart&apos;, isAutoStart as String)</stringProp>
             </JSONPostProcessor>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="taskId">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="taskId" enabled="true">
             <stringProp name="HTTPSampler.domain">${host}</stringProp>
             <stringProp name="HTTPSampler.path">${userTaskManagementPath}/task/${taskId}</stringProp>
             <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
@@ -1123,7 +1129,7 @@ vars.put(&apos;isAutoStart&apos;, isAutoStart as String)</stringProp>
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree>
-            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Get form key">
+            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Get form key" enabled="true">
               <stringProp name="JSONPostProcessor.referenceNames">formKey</stringProp>
               <stringProp name="JSONPostProcessor.jsonPathExprs">$.formKey</stringProp>
               <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
@@ -1131,7 +1137,7 @@ vars.put(&apos;isAutoStart&apos;, isAutoStart as String)</stringProp>
             </JSONPostProcessor>
             <hashTree/>
           </hashTree>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="formKey">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="formKey" enabled="true">
             <stringProp name="HTTPSampler.domain">${host}</stringProp>
             <stringProp name="HTTPSampler.path">/api/forms/${formKey}</stringProp>
             <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
@@ -1143,7 +1149,7 @@ vars.put(&apos;isAutoStart&apos;, isAutoStart as String)</stringProp>
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree/>
-          <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="userinfo">
+          <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="userinfo" enabled="true">
             <collectionProp name="ModuleController.node_path">
               <stringProp name="764597751">Test Plan</stringProp>
               <stringProp name="764597751">Test Plan</stringProp>
@@ -1213,7 +1219,7 @@ SampleResult.setIgnore()</stringProp>
             </HeaderManager>
             <hashTree/>
           </hashTree>
-          <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="userinfo">
+          <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="userinfo" enabled="true">
             <collectionProp name="ModuleController.node_path">
               <stringProp name="764597751">Test Plan</stringProp>
               <stringProp name="764597751">Test Plan</stringProp>
@@ -1225,7 +1231,7 @@ SampleResult.setIgnore()</stringProp>
       </hashTree>
       <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="TF_Logout"/>
       <hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Logout">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Logout" enabled="true">
           <stringProp name="HTTPSampler.domain">${host}</stringProp>
           <stringProp name="HTTPSampler.path">/logout</stringProp>
           <stringProp name="HTTPSampler.method">GET</stringProp>
@@ -1236,7 +1242,7 @@ SampleResult.setIgnore()</stringProp>
           </elementProp>
         </HTTPSamplerProxy>
         <hashTree>
-          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 - Clear Cookie">
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 - Clear Cookie" enabled="true">
             <stringProp name="scriptLanguage">groovy</stringProp>
             <stringProp name="parameters"></stringProp>
             <stringProp name="filename"></stringProp>
@@ -1269,108 +1275,99 @@ log.info(&quot;=== [SESSION CLEAR] Змінні авторизації вида�
           <hashTree/>
         </hashTree>
       </hashTree>
-      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Delete keycloak users"/>
+      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="TF Create Keycloak user"/>
       <hashTree>
-        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Init queue">
-          <stringProp name="cacheKey">true</stringProp>
-          <stringProp name="filename"></stringProp>
-          <stringProp name="parameters"></stringProp>
-          <stringProp name="script">import java.util.concurrent.ConcurrentLinkedQueue
-props.put(&quot;usersQueue&quot;, new ConcurrentLinkedQueue&lt;String&gt;())
-vars.put(&quot;keepFetching&quot;, &quot;true&quot;)</stringProp>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Set isUserCreated">
           <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters"></stringProp>
+          <stringProp name="filename"></stringProp>
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">vars.put(&quot;isUserCreated&quot;, &quot;false&quot;)
+SampleResult.setIgnore()</stringProp>
         </JSR223Sampler>
         <hashTree/>
-        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Get token">
-          <collectionProp name="ModuleController.node_path">
-            <stringProp name="764597751">Test Plan</stringProp>
-            <stringProp name="764597751">Test Plan</stringProp>
-            <stringProp name="1347822735">Get token</stringProp>
-          </collectionProp>
-        </ModuleController>
-        <hashTree/>
+        <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If Controller">
+          <stringProp name="IfController.condition">${__groovy(vars.get(&apos;tokenExpiry&apos;) == null || System.currentTimeMillis() &gt; (vars.get(&apos;tokenExpiry&apos;) as long))}</stringProp>
+          <boolProp name="IfController.evaluateAll">false</boolProp>
+          <boolProp name="IfController.useExpression">true</boolProp>
+        </IfController>
+        <hashTree>
+          <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Get token">
+            <collectionProp name="ModuleController.node_path">
+              <stringProp name="764597751">Test Plan</stringProp>
+              <stringProp name="764597751">Test Plan</stringProp>
+              <stringProp name="1347822735">Get token</stringProp>
+            </collectionProp>
+          </ModuleController>
+          <hashTree/>
+        </hashTree>
         <WhileController guiclass="WhileControllerGui" testclass="WhileController" testname="While Controller">
-          <stringProp name="WhileController.condition">${__groovy(vars.get(&apos;keepFetching&apos;) == &apos;true&apos;)}</stringProp>
+          <stringProp name="WhileController.condition">${__groovy(vars.get(&quot;isUserCreated&quot;) == &quot;false&quot;)}</stringProp>
         </WhileController>
         <hashTree>
-          <CounterConfig guiclass="CounterConfigGui" testclass="CounterConfig" testname="Counter">
-            <stringProp name="CounterConfig.start">0</stringProp>
-            <stringProp name="CounterConfig.end"></stringProp>
-            <stringProp name="CounterConfig.incr">1000</stringProp>
-            <stringProp name="CounterConfig.name">offset</stringProp>
-            <stringProp name="CounterConfig.format"></stringProp>
-            <boolProp name="CounterConfig.per_user">false</boolProp>
-          </CounterConfig>
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Create user name">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">def fullName = vars.get(&apos;fullName&apos;)
+def splitted = fullName.split(&apos; &apos;)
+vars.put(&apos;lastName&apos;, splitted[0])
+vars.put(&apos;firstName&apos;, splitted[1])
+SampleResult.setIgnore()</stringProp>
+          </JSR223Sampler>
           <hashTree/>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Search users">
-            <stringProp name="HTTPSampler.path">/auth/admin/realms/${sitizen_realm}/users</stringProp>
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Create user">
+            <intProp name="HTTPSampler.concurrentPool">6</intProp>
+            <stringProp name="HTTPSampler.path">/auth/admin/realms/${realm}/users</stringProp>
             <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
-            <stringProp name="HTTPSampler.method">GET</stringProp>
+            <stringProp name="HTTPSampler.method">POST</stringProp>
             <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
-            <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
-            <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
               <collectionProp name="Arguments.arguments">
-                <elementProp name="search" elementType="HTTPArgument">
+                <elementProp name="" elementType="HTTPArgument">
                   <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                  <stringProp name="Argument.value">perf-test-citizen-</stringProp>
+                  <stringProp name="Argument.value">{&#xd;
+  &quot;createdTimestamp&quot;: &quot;${__time()}&quot;,&#xd;
+  &quot;username&quot;: &quot;${userName}&quot;,&#xd;
+  &quot;enabled&quot;: true,&#xd;
+  &quot;totp&quot;: false,&#xd;
+  &quot;emailVerified&quot;: false,&#xd;
+  &quot;firstName&quot;: &quot;${firstName}&quot;,&#xd;
+  &quot;lastName&quot;: &quot;${lastName}&quot;,&#xd;
+  &quot;disableableCredentialTypes&quot;: [],&#xd;
+  &quot;requiredActions&quot;: [],&#xd;
+  &quot;notBefore&quot;: 0,&#xd;
+  &quot;access&quot;: {&#xd;
+    &quot;manageGroupMembership&quot;: true,&#xd;
+    &quot;view&quot;: true,&#xd;
+    &quot;mapRoles&quot;: true,&#xd;
+    &quot;impersonate&quot;: true,&#xd;
+    &quot;manage&quot;: true&#xd;
+  },&#xd;
+  &quot;attributes&quot;: {&#xd;
+    &quot;drfo&quot;: [&quot;${drfo}&quot;],&#xd;
+    &quot;edrpou&quot;: [&quot;${edrpou}&quot;],&#xd;
+    &quot;fullName&quot;: [&quot;${fullName}&quot;],&#xd;
+    &quot;representative&quot;: [&quot;${representative}&quot;],&#xd;
+    &quot;subjectType&quot;: [&quot;${subjectType}&quot;]&#xd;
+  },&#xd;
+  &quot;realmRoles&quot;: [&quot;citizen&quot;],&#xd;
+  &quot;credentials&quot;: [&#xd;
+    {&#xd;
+      &quot;type&quot;: &quot;password&quot;,&#xd;
+      &quot;value&quot;: &quot;123&quot;,&#xd;
+      &quot;temporary&quot;: false&#xd;
+    }&#xd;
+  ]&#xd;
+}</stringProp>
                   <stringProp name="Argument.metadata">=</stringProp>
-                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
-                  <stringProp name="Argument.name">search</stringProp>
-                </elementProp>
-                <elementProp name="first" elementType="HTTPArgument">
-                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                  <stringProp name="Argument.value">${offset}</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
-                  <stringProp name="Argument.name">first</stringProp>
-                </elementProp>
-                <elementProp name="max" elementType="HTTPArgument">
-                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                  <stringProp name="Argument.value">1000</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
-                  <stringProp name="Argument.name">max</stringProp>
-                </elementProp>
-                <elementProp name="briefRepresentation" elementType="HTTPArgument">
-                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                  <stringProp name="Argument.value">true</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                  <boolProp name="HTTPArgument.use_equals">true</boolProp>
-                  <stringProp name="Argument.name">briefRepresentation</stringProp>
                 </elementProp>
               </collectionProp>
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree>
-            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
-              <stringProp name="JSONPostProcessor.referenceNames">fetchedIds</stringProp>
-              <stringProp name="JSONPostProcessor.jsonPathExprs">$[*].id</stringProp>
-              <stringProp name="JSONPostProcessor.match_numbers">-1</stringProp>
-            </JSONPostProcessor>
-            <hashTree/>
-            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor" enabled="true">
-              <stringProp name="scriptLanguage">groovy</stringProp>
-              <stringProp name="parameters"></stringProp>
-              <stringProp name="filename"></stringProp>
-              <stringProp name="cacheKey">true</stringProp>
-              <stringProp name="script">def countStr = vars.get(&quot;fetchedIds_matchNr&quot;)
-int count = countStr != null ? countStr.toInteger() : 0
-def queue = props.get(&quot;usersQueue&quot;)
-
-if (count &gt; 0) {
-    for (int i = 1; i &lt;= count; i++) {
-        queue.add(vars.get(&quot;fetchedIds_&quot; + i))
-    }
-    log.info(&quot;=== Додано в чергу: &quot; + count + &quot; юзерів. Загалом у черзі: &quot; + queue.size())
-}
-
-// Якщо Keycloak повернув менше 1000 юзерів (або 0) — ми дійшли до кінця, зупиняємо While Controller
-if (count &lt; 1000) {
-    vars.put(&quot;keepFetching&quot;, &quot;false&quot;)
-    log.info(&quot;=== Збір завершено. Загальна кількість для видалення: &quot; + queue.size())
-}</stringProp>
-            </JSR223PostProcessor>
-            <hashTree/>
             <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
               <collectionProp name="HeaderManager.headers">
                 <elementProp name="" elementType="Header">
@@ -1384,7 +1381,124 @@ if (count &lt; 1000) {
               </collectionProp>
             </HeaderManager>
             <hashTree/>
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="parameters"></stringProp>
+              <stringProp name="filename"></stringProp>
+              <stringProp name="cacheKey">true</stringProp>
+              <stringProp name="script">if (prev.getResponseCode() == &apos;201&apos;) {
+    vars.put(&quot;isUserCreated&quot;, &quot;true&quot;)
+    def userName = vars.get(&quot;userName&quot;) 
+    log.info(&quot;User {} has been created&quot;, userName)
+} else if (prev.getResponseCode() == &apos;409&apos;) {
+	vars.put(&quot;isUserCreated&quot;, &quot;true&quot;)
+	log.info(&quot;Conflict: {}&quot;, prev.getResponseDataAsString())
+	ctx.setRestartNextLoop(true)
+} else {
+    log.warn(&quot;Помилка створення юзера. Чекаємо 3 сек і пробуємо знову...&quot;)
+    Thread.sleep(3000) 
+}</stringProp>
+            </JSR223PostProcessor>
+            <hashTree/>
+            <RegexExtractor guiclass="RegexExtractorGui" testclass="RegexExtractor" testname="Get user id">
+              <stringProp name="RegexExtractor.useHeaders">true</stringProp>
+              <stringProp name="RegexExtractor.refname">created_user_id</stringProp>
+              <stringProp name="RegexExtractor.regex">(?i)location:\s*.+?\/users\/([a-zA-Z0-9\-]+)</stringProp>
+              <stringProp name="RegexExtractor.template">$1$</stringProp>
+              <stringProp name="RegexExtractor.default">not_found</stringProp>
+              <stringProp name="RegexExtractor.match_number">1</stringProp>
+              <boolProp name="RegexExtractor.default_empty_value">false</boolProp>
+            </RegexExtractor>
+            <hashTree/>
+            <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Response Assertion">
+              <collectionProp name="Asserion.test_strings">
+                <stringProp name="-1446258828">201|409</stringProp>
+              </collectionProp>
+              <stringProp name="Assertion.custom_message"></stringProp>
+              <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+              <boolProp name="Assertion.assume_success">true</boolProp>
+              <intProp name="Assertion.test_type">1</intProp>
+            </ResponseAssertion>
+            <hashTree/>
           </hashTree>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Available roles">
+          <intProp name="HTTPSampler.concurrentPool">6</intProp>
+          <stringProp name="HTTPSampler.path">/auth/admin/realms/${realm}/users/${created_user_id}/role-mappings/realm/available</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer ${access_token}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Put roles">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters"></stringProp>
+            <stringProp name="filename"></stringProp>
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import groovy.json.*
+
+def roles = prev.getResponseDataAsString()
+def data = new JsonSlurper().parseText(roles.replaceAll(&quot;\\\\n&quot;, &quot;&quot;))
+def role = vars.get(&apos;role&apos;)
+
+def user_roles = data.findAll { it.name == role || it.name == &apos;citizen&apos; }
+
+if (user_roles) {
+    vars.put(&quot;user_roles&quot;, JsonOutput.toJson(user_roles))
+} else {
+    log.info(&quot;user_roles not found&quot;)
+}</stringProp>
+          </JSR223PostProcessor>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Add role">
+          <intProp name="HTTPSampler.concurrentPool">6</intProp>
+          <stringProp name="HTTPSampler.path">/auth/admin/realms/${realm}/users/${created_user_id}/role-mappings/realm</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">${user_roles}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer ${access_token}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
         </hashTree>
       </hashTree>
     </hashTree>

@@ -38,4 +38,5 @@ dependencies {
 def scenariosPath = getProperty('scenariosPath')
 
 apply from: "$scenariosPath/nested-entity.gradle"
+apply from: "$scenariosPath/feature-unregistered.gradle"
 

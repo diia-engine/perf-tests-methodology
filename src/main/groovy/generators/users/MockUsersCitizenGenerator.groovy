@@ -10,7 +10,9 @@ class MockUsersCitizenGenerator extends AbstractDataGenerator {
     private final subjectTypes = ['ENTREPRENEUR', 'LEGAL', 'INDIVIDUAL']
 
     static void main(String[] args) {
-        new MockUsersCitizenGenerator().generate()
+        def recordsProp = System.getProperty('perf.recordsCount')
+        int recordsToGenerate = recordsProp ? recordsProp.toInteger() : 10
+        new MockUsersCitizenGenerator().generate(recordsToGenerate)
     }
 
     @Override

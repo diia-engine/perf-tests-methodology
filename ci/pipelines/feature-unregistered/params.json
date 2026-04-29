@@ -1,0 +1,27 @@
+[
+  {
+    "name": "KEYCLOAK_URL",
+    "defaultValue": "platform-keycloak.apps.krrt-two.ncr.gov.ua",
+    "description": "Keycloak URL реєстра (наприклад: platform-keycloak.apps.krrt-two.ncr.gov.ua)"
+  },
+  {
+    "name": "CITIZEN_REALM",
+    "defaultValue": "ck-198-citizen-portal",
+    "description": "Назва Citizen реалма (наприклад: ck-198-citizen-portal)"
+  },
+  {
+    "name": "CLIENT_ID",
+    "defaultValue": "bpms-user-management",
+    "description": "Client ID для user-management (наприклад: bpms-user-management)"
+  },
+  {
+    "name": "CLIENT_SECRET",
+    "defaultValue": "45e36a7c-7925-4330-8b05-8290b10ac4be",
+    "description": "Client secret"
+  },
+  {
+    "name": "USERS_COUNT",
+    "defaultValue": "100",
+    "description": "Кількість користувачів (потоків)"
+  }
+]
