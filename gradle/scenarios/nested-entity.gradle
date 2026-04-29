@@ -27,7 +27,8 @@ tasks.register('groovyDeleteKeycloakUsers', Exec) {
     args = [
             '-n', '-t', project.file("$jmxFilePath/delete-keycloak-users.jmx").absolutePath,
             "-JtestDataDir=$testDataDir",
-            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
+            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}",
+            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
     ]
 }
 
@@ -39,7 +40,8 @@ tasks.register('groovyCreateKeycloakUsers', Exec) {
     args = [
             '-n', '-t', project.file("$jmxFilePath/create-keycloak-users.jmx").absolutePath,
             "-JtestDataDir=${testDataDir}",
-            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
+            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}",
+            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
     ]
 }
 
@@ -64,6 +66,7 @@ tasks.register("runFeatureNestedEntityTestProcess", Exec) {
             '-l', new File(outputDir, "results.csv").absolutePath,
             '-e', '-o', htmlDir.absolutePath,
             "-JtestDataDir=${testDataDir}",
-            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}"
+            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}",
+            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
     ]
 }
