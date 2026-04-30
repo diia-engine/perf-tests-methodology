@@ -70,15 +70,6 @@ pipeline {
             }
         }
 
-        stage('Generate Execution Plan') {
-            steps {
-                script {
-                    def prepLogic = load "$stagesPath/GenerateExecutionPlan.groovy"
-                    prepLogic.execute(params.RECORDS_COUNT)
-                }
-            }
-        }
-
         stage('Run Main Performance Test') {
             steps {
                 script {
