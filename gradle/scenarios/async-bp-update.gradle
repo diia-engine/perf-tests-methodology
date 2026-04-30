@@ -1,0 +1,27 @@
+def scenarioName = 'async-bp-update'
+def testDataDir = getProperty('testDataDir')
+def jmxFilePath = getProperty('jmxFilePath')
+def jmeterExecFile = getProperty('jmeterExecFile')
+def outputDir = project.file("$testDataDir/${scenarioName}/out")
+def htmlDir = project.file("$outputDir/html")
+
+tasks.register("runReferenceIbanUpdateProcess", Exec) {
+    group = scenarioName
+    description = "Main Test"
+
+    doFirst {
+        mkdir outputDir.absolutePath
+        mkdir htmlDir.absolutePath
+    }
+
+    executable = jmeterExecFile
+    args = [
+            '-n', '-t', project.file("$jmxFilePath/reference-iban-update-process.jmx").absolutePath,
+            '-l', new File(outputDir, "results.csv").absolutePath,
+            '-e', '-o', htmlDir.absolutePath,
+            "-JTEST_DATA_DIR=${testDataDir}",
+            "-JBP_ID=reference-iban-update-process",
+            "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
+            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
+    ]
+}
