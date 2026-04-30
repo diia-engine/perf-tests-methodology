@@ -1,10 +1,10 @@
 def stagesPath
-def pipelineName = 'async-bp-update'
+def pipelineName = 'reference-iban-update-process'
 
 pipeline {
     agent any
 
-    // Params has been specified in pipelines/async-bp-update/params.json file
+    // Params has been specified in pipelines/reference-iban-update-process/params.json file
 
     environment {
         CM_NAME = 'sign-widget-mock-users-archive'

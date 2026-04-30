@@ -39,5 +39,5 @@ def scenariosPath = getProperty('scenariosPath')
 
 apply from: "$scenariosPath/nested-entity.gradle"
 apply from: "$scenariosPath/feature-unregistered.gradle"
-apply from: "$scenariosPath/async-bp-update.gradle"
+apply from: "$scenariosPath/reference-iban-update-process.gradle"
 

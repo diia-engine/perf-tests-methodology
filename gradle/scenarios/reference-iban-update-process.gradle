@@ -1,4 +1,4 @@
-def scenarioName = 'async-bp-update'
+def scenarioName = 'reference-iban-update-process'
 def testDataDir = getProperty('testDataDir')
 def jmxFilePath = getProperty('jmxFilePath')
 def jmeterExecFile = getProperty('jmeterExecFile')
