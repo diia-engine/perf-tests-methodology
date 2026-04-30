@@ -755,7 +755,7 @@ if(xsrf != null &amp;&amp; xsrf != &quot;NO_TOKEN&quot; &amp;&amp; xsrf != &quot
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Step 1" enabled="true"/>
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Step 1"/>
         <hashTree>
           <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="userinfo" enabled="true">
             <collectionProp name="ModuleController.node_path">
@@ -765,7 +765,7 @@ if(xsrf != null &amp;&amp; xsrf != &quot;NO_TOKEN&quot; &amp;&amp; xsrf != &quot
             </collectionProp>
           </ModuleController>
           <hashTree/>
-          <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause" enabled="true">
+          <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause">
             <intProp name="ActionProcessor.action">1</intProp>
             <intProp name="ActionProcessor.target">0</intProp>
             <stringProp name="ActionProcessor.duration">0</stringProp>
@@ -917,30 +917,8 @@ if (manager != null) {
             </JSONPostProcessor>
             <hashTree/>
           </hashTree>
-          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Set loop start time" enabled="true">
-            <stringProp name="scriptLanguage">groovy</stringProp>
-            <stringProp name="parameters"></stringProp>
-            <stringProp name="filename"></stringProp>
-            <stringProp name="cacheKey">true</stringProp>
-            <stringProp name="script">vars.put(&quot;loopStartTime&quot;, String.valueOf(System.currentTimeMillis()))
-SampleResult.setIgnore()</stringProp>
-          </JSR223Sampler>
-          <hashTree/>
           <WhileController guiclass="WhileControllerGui" testclass="WhileController" testname="While Controller">
-            <stringProp name="WhileController.condition">${__groovy(
-    long startTime = (vars.get(&apos;loopStartTime&apos;) ?: 0).toLong();
-    
-    // 60 min
-    long timeoutMs = 60 * 60 * 1000; 
-    
-    long currentTime = System.currentTimeMillis();
-    String status = vars.get(&apos;status&apos;);
-
-    boolean timeOk = (currentTime - startTime) &lt; timeoutMs;
-    boolean statusOk = (status != &apos;EXTERNALLY_TERMINATED&apos; &amp;&amp; status != &apos;COMPLETED&apos;);
-
-    return timeOk &amp;&amp; statusOk;
-)}</stringProp>
+            <stringProp name="WhileController.condition">${__groovy(status != &apos;EXTERNALLY_TERMINATED&apos; &amp;&amp; status != &apos;COMPLETED&apos;))}</stringProp>
           </WhileController>
           <hashTree>
             <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="history-process-instances" enabled="true">
@@ -985,12 +963,18 @@ SampleResult.setIgnore()</stringProp>
               </JSONPostProcessor>
               <hashTree/>
             </hashTree>
-            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause 3 sec" enabled="true">
+            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause">
               <intProp name="ActionProcessor.action">1</intProp>
               <intProp name="ActionProcessor.target">0</intProp>
-              <stringProp name="ActionProcessor.duration">3000</stringProp>
+              <stringProp name="ActionProcessor.duration">0</stringProp>
             </TestAction>
-            <hashTree/>
+            <hashTree>
+              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Uniform Random Timer">
+                <stringProp name="ConstantTimer.delay">10000</stringProp>
+                <stringProp name="RandomTimer.range">3000</stringProp>
+              </UniformRandomTimer>
+              <hashTree/>
+            </hashTree>
           </hashTree>
         </hashTree>
       </hashTree>
