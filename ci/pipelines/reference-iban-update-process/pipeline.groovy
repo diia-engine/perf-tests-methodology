@@ -29,7 +29,7 @@ pipeline {
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
 
                     echo "Cleaning up old results..."
-                    sh "./gradlew jmxCleanup"
+                    sh "./gradlew jmxCleanupReferenceIbanUpdateProcess"
                 }
             }
         }
