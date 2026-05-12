@@ -1,4 +1,3 @@
-def stagesPath
 def scenarioName = 'nested-entity'
 
 pipeline {
@@ -22,8 +21,6 @@ pipeline {
                     env.TEST_DATA_DIR = config['testDataDir']
                     env.PIPELINES_PATH = config['pipelinesDirPath']
 
-                    stagesPath = "${env.PIPELINES_PATH}/$scenarioName/stages"
-
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.RECORDS_COUNT)
@@ -46,7 +43,7 @@ pipeline {
         stage('Patch mock-service') {
             steps {
                 script {
-                    def generateMockUsers = load "$stagesPath/PatchMockService.groovy"
+                    def generateMockUsers = load "ci/pipelines/nested-entity/PatchMockService.groovy"
                     generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
