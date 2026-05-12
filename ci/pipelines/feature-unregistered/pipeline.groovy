@@ -21,7 +21,7 @@ pipeline {
                     validateParam(params.USERS_COUNT)
 
                     echo "Cleaning up old results..."
-                    sh "./gradlew jmxCleanup"
+                    sh "./gradlew jmxCleanup -PSCENARIO_NAME=feature-unregistered"
                 }
             }
         }
