@@ -64,8 +64,8 @@ pipeline {
         stage('Create Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "$stagesPath/CreateKeycloakUsers.groovy"
-                    prepLogic.execute()
+                    echo "Creating Keycloak users..."
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCreateKeycloakOfficers"
                 }
             }
         }

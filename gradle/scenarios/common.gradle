@@ -21,7 +21,7 @@ tasks.register('jmxCreateKeycloakOfficers', Exec) {
     group = groupName
     description = 'Create Keycloak officer users'
     executable = jmeterExecFile
-    args = getJmxArguments('create-keycloak-users.jmx')
+    args(getJmxArguments('create-keycloak-users.jmx'))
 }
 
 List<String> getJmxArguments(String jmxFileName) {
