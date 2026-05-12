@@ -1,4 +1,5 @@
 def stagesPath
+def scenarioName = 'nested-entity'
 
 pipeline {
     agent any
@@ -21,14 +22,14 @@ pipeline {
                     env.TEST_DATA_DIR = config['testDataDir']
                     env.PIPELINES_PATH = config['pipelinesDirPath']
 
-                    stagesPath = "${env.PIPELINES_PATH}/nested-entity/stages"
+                    stagesPath = "${env.PIPELINES_PATH}/$scenarioName/stages"
 
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
 
                     echo "Cleaning up old results..."
-                    sh "./gradlew jmxCleanup"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCleanup"
                 }
             }
         }
@@ -93,11 +94,11 @@ pipeline {
                             allowMissing         : true,
                             alwaysLinkToLastBuild: true,
                             keepAll              : true,
-                            reportDir            : "${env.TEST_DATA_DIR}/nested-entity/out/html",
+                            reportDir            : "${env.TEST_DATA_DIR}/$scenarioName/out/html",
                             reportFiles          : 'index.html',
                             reportName           : 'HTML Report'
                     ])
-                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/nested-entity/out/*.*", allowEmptyArchive: true
+                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/$scenarioName/out/*.*", allowEmptyArchive: true
                 }
             }
         }
