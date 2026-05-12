@@ -26,7 +26,7 @@ pipeline {
 
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
-                    validateParam(params.MOCK_SERVICE_ROUTE_URL)
+                    validateParam(params.RECORDS_COUNT)
 
                     echo "Cleaning up old results..."
                     sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCleanup"
@@ -55,8 +55,8 @@ pipeline {
         stage('Delete Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "$stagesPath/DeleteKeycloakUsers.groovy"
-                    prepLogic.execute()
+                    echo "Deleting Keycloak users..."
+                    sh "./gradlew jmxDeleteKeycloakUsers"
                 }
             }
         }
