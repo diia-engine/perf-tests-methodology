@@ -29,7 +29,7 @@ List<String> getJmxArguments(String jmxFileName) {
     def outputDir = getOutputDir()
     def scenarioName = System.getenv('SCENARIO_NAME')
     return [
-            '-n', '-t', project.file("$outputDir/$jmxFileName").absolutePath,
+            '-n', '-t', project.file("jmeter/jmx/$jmxFileName").absolutePath,
             "-JTEST_DATA_DIR=$testDataDir",
             "-JAPPLICATION=$scenarioName",
             "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
