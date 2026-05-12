@@ -19,12 +19,6 @@ tasks.register('groovyGenerateExecutionPlan', JavaExec) {
     mainClass = 'generators.data.NestedEntityDataGenerator'
 }
 
-//tasks.register('jmxCleanup', Delete) {
-//    group = scenarioName
-//    description = 'Remove old logs and HTML reports before new start'
-//    delete outputDir, htmlDir
-//}
-
 tasks.register("runFeatureNestedEntityTestProcess", Exec) {
     group = scenarioName
     description = "Main Test"
