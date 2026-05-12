@@ -26,6 +26,9 @@ tasks.register("runReferenceIbanUpdateProcess", Exec) {
             '-l', new File(outputDir, "results.csv").absolutePath,
             '-e', '-o', htmlDir.absolutePath,
             "-JTEST_DATA_DIR=${testDataDir}",
+            "-JTHREADS=${project.property('THREADS')}",
+            "-JRAMP_UP=${project.property('RAMP_UP')}",
+            "-JAPPLICATION=${project.property('APPLICATION')}",
             "-JBP_ID=reference-iban-update-process",
             "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
             "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
