@@ -37,8 +37,8 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    def generateMockUsers = load "$stagesPath/GenerateMockUsers.groovy"
-                    generateMockUsers.execute(params.RECORDS_COUNT)
+                    echo "Generating mock users with recordsCount=${params.RECORDS_COUNT}..."
+                    sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.RECORDS_COUNT}"
                 }
             }
         }
