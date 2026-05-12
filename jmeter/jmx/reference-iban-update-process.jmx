@@ -50,6 +50,11 @@
             <stringProp name="Argument.value">${__P(ERROR_LOG_PATH, ${__groovy(org.apache.jmeter.services.FileServer.getFileServer().getBaseDir())}/../test-data/reference-iban-update-process/out/errors.xml)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
+          <elementProp name="application" elementType="Argument">
+            <stringProp name="Argument.name">application</stringProp>
+            <stringProp name="Argument.value">${__P(APPLICATION, reference-iban-update-process)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
         </collectionProp>
       </Arguments>
       <hashTree/>
@@ -92,7 +97,7 @@ SampleResult.setIgnore()</stringProp>
         </JSR223Sampler>
         <hashTree/>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="TG_Test" enabled="true">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="TG_Test">
         <intProp name="ThreadGroup.num_threads">1000</intProp>
         <intProp name="ThreadGroup.ramp_time">50</intProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
@@ -232,7 +237,7 @@ SampleResult.setIgnore()</stringProp>
               </elementProp>
               <elementProp name="application" elementType="Argument">
                 <stringProp name="Argument.name">application</stringProp>
-                <stringProp name="Argument.value">iban-update</stringProp>
+                <stringProp name="Argument.value">${application}</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
               </elementProp>
               <elementProp name="measurement" elementType="Argument">
@@ -257,12 +262,12 @@ SampleResult.setIgnore()</stringProp>
               </elementProp>
               <elementProp name="testTitle" elementType="Argument">
                 <stringProp name="Argument.name">testTitle</stringProp>
-                <stringProp name="Argument.value">iban-update-main-build_${__P(BUILD_ID,unknown)}</stringProp>
+                <stringProp name="Argument.value">${application}-main-build_${__P(BUILD_ID,unknown)}</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
               </elementProp>
               <elementProp name="eventTags" elementType="Argument">
                 <stringProp name="Argument.name">eventTags</stringProp>
-                <stringProp name="Argument.value">iban-update, main-test</stringProp>
+                <stringProp name="Argument.value">${application}, main-test</stringProp>
                 <stringProp name="Argument.metadata">=</stringProp>
               </elementProp>
             </collectionProp>
@@ -754,7 +759,7 @@ if(xsrf != null &amp;&amp; xsrf != &quot;NO_TOKEN&quot; &amp;&amp; xsrf != &quot
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Step 1" enabled="true"/>
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Step 1"/>
         <hashTree>
           <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="userinfo" enabled="true">
             <collectionProp name="ModuleController.node_path">
@@ -874,7 +879,7 @@ if (manager != null) {
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree/>
-          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="runtime-process-instances" enabled="true">
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="runtime-process-instances">
             <stringProp name="HTTPSampler.domain">${host}</stringProp>
             <stringProp name="HTTPSampler.path">/api/runtime/process-instances</stringProp>
             <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
@@ -908,7 +913,7 @@ if (manager != null) {
             </elementProp>
           </HTTPSamplerProxy>
           <hashTree>
-            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Get status" enabled="true">
+            <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Get status">
               <stringProp name="JSONPostProcessor.referenceNames">status</stringProp>
               <stringProp name="JSONPostProcessor.jsonPathExprs">$[?(@.processInstanceId == &apos;${processInstanceId}&apos;)].status.code</stringProp>
               <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
@@ -954,7 +959,7 @@ if (manager != null) {
               </elementProp>
             </HTTPSamplerProxy>
             <hashTree>
-              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Get status" enabled="true">
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Get status">
                 <stringProp name="JSONPostProcessor.referenceNames">status</stringProp>
                 <stringProp name="JSONPostProcessor.jsonPathExprs">$[?(@.processInstanceId == &apos;${processInstanceId}&apos;)].status.code</stringProp>
                 <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
@@ -962,7 +967,7 @@ if (manager != null) {
               </JSONPostProcessor>
               <hashTree/>
             </hashTree>
-            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause" enabled="true">
+            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause">
               <intProp name="ActionProcessor.action">1</intProp>
               <intProp name="ActionProcessor.target">0</intProp>
               <stringProp name="ActionProcessor.duration">0</stringProp>

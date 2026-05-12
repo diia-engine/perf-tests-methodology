@@ -71,7 +71,7 @@ pipeline {
             steps {
                 script {
                     echo "Running Main performance test..."
-                    sh "./gradlew runReferenceIbanUpdateProcess"
+                    sh "./gradlew runReferenceIbanUpdateProcess -PAPPLICATION=$scenarioName"
                 }
             }
 
