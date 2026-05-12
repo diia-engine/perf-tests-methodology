@@ -56,7 +56,7 @@ pipeline {
             steps {
                 script {
                     echo "Deleting Keycloak users..."
-                    sh "./gradlew jmxDeleteKeycloakOfficers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxDeleteKeycloakOfficers"
                 }
             }
         }
