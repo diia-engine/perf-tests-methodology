@@ -71,7 +71,7 @@ pipeline {
             steps {
                 script {
                     echo "Running Main performance test..."
-                    sh "./gradlew runReferenceIbanUpdateProcess -PAPPLICATION=$scenarioName"
+                    sh "./gradlew runReferenceIbanUpdateProcess -PAPPLICATION=$scenarioName -PTHREADS=${params.RECORDS_COUNT}"
                 }
             }
 
