@@ -73,8 +73,8 @@ pipeline {
         stage('Generate Execution Plan') {
             steps {
                 script {
-                    def prepLogic = load "$stagesPath/GenerateExecutionPlan.groovy"
-                    prepLogic.execute(params.RECORDS_COUNT)
+                    echo "Generating execution plan for ${params.RECORDS_COUNT} users..."
+                    sh "./gradlew groovyGenerateExecutionPlan -Pperf.recordsCount=${params.RECORDS_COUNT}"
                 }
             }
         }
@@ -82,8 +82,8 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
-                    def testLogic = load "$stagesPath/MainTest.groovy"
-                    testLogic.execute()
+                    echo "Running Main performance test..."
+                    sh "./gradlew runFeatureNestedEntityTestProcess"
                 }
             }
 
