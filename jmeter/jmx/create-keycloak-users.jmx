@@ -77,7 +77,7 @@
           </elementProp>
           <elementProp name="testDataDir" elementType="Argument">
             <stringProp name="Argument.name">testDataDir</stringProp>
-            <stringProp name="Argument.value">${__P(testDataDir, ../../../test-data)}</stringProp>
+            <stringProp name="Argument.value">${__P(TEST_DATA_DIR, ../../../test-data)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="application" elementType="Argument">
@@ -109,7 +109,7 @@
         </elementProp>
       </ThreadGroup>
       <hashTree>
-        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Keycloak users" enabled="true">
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Keycloak users">
           <stringProp name="delimiter">,</stringProp>
           <stringProp name="fileEncoding">UTF-8</stringProp>
           <stringProp name="filename">${testDataDir}/mock-users.csv</stringProp>
