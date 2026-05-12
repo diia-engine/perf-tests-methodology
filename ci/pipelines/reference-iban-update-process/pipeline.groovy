@@ -1,4 +1,3 @@
-def stagesPath
 def pipelineName = 'reference-iban-update-process'
 
 pipeline {
@@ -22,14 +21,12 @@ pipeline {
                     env.TEST_DATA_DIR = config['testDataDir']
                     env.PIPELINES_PATH = config['pipelinesDirPath']
 
-                    stagesPath = "${env.PIPELINES_PATH}/$pipelineName/stages"
-
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
 
                     echo "Cleaning up old results..."
-                    sh "./gradlew jmxCleanup -PSCENARIO_NAME=${pipelineName}"
+                    sh "SCENARIO_NAME=${pipelineName} ./gradlew jmxCleanup"
                 }
             }
         }
@@ -46,7 +43,7 @@ pipeline {
         stage('Patch mock-service') {
             steps {
                 script {
-                    def generateMockUsers = load "$stagesPath/PatchMockService.groovy"
+                    def generateMockUsers = load "ci/pipelines/$pipelineName/PatchMockService.groovy"
                     generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
