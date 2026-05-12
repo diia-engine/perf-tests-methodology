@@ -14,7 +14,7 @@ tasks.register('jmxDeleteKeycloakOfficers', Exec) {
     group = groupName
     description = 'Delete Keycloak officer users'
     executable = jmeterExecFile
-    args = getJmxArguments('delete-keycloak-users.jmx')
+    args(getJmxArguments('delete-keycloak-users.jmx'))
 }
 
 tasks.register('jmxCreateKeycloakOfficers', Exec) {
@@ -24,12 +24,14 @@ tasks.register('jmxCreateKeycloakOfficers', Exec) {
     args = getJmxArguments('create-keycloak-users.jmx')
 }
 
-String[] getJmxArguments(String jmxFileName) {
+List<String> getJmxArguments(String jmxFileName) {
     def testDataDir = getProperty('testDataDir')
     def outputDir = getOutputDir()
+    def scenarioName = System.getenv('SCENARIO_NAME')
     return [
             '-n', '-t', project.file("$outputDir/$jmxFileName").absolutePath,
             "-JTEST_DATA_DIR=$testDataDir",
+            "-JAPPLICATION=$scenarioName",
             "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
             "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
     ]
