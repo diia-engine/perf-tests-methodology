@@ -16,7 +16,7 @@
   },
   {
     "name": "RECORDS_COUNT",
-    "defaultValue": "500",
+    "defaultValue": "1000",
     "description": "Кількість записів для генерації"
   }
 ]
