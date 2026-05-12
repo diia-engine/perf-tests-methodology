@@ -213,7 +213,7 @@ if (count &lt; 1000) {
           <stringProp name="WhileController.condition">${__groovy(props.get(&apos;usersQueue&apos;) != null &amp;&amp; !props.get(&apos;usersQueue&apos;).isEmpty())}</stringProp>
         </WhileController>
         <hashTree>
-          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="JSR223 Sampler" enabled="true">
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Get from queue">
             <stringProp name="scriptLanguage">groovy</stringProp>
             <stringProp name="parameters"></stringProp>
             <stringProp name="filename"></stringProp>
@@ -226,7 +226,9 @@ if (queue != null) {
     } else {
         vars.put(&quot;idToDelete&quot;, &quot;EMPTY&quot;)
     }
-}</stringProp>
+}
+
+SampleResult.setIgnore()</stringProp>
           </JSR223Sampler>
           <hashTree/>
           <IfController guiclass="IfControllerPanel" testclass="IfController" testname="If idToDelete is not empty" enabled="true">
@@ -413,9 +415,9 @@ if (queue != null) {
         <stringProp name="classname">org.apache.jmeter.visualizers.backend.influxdb.InfluxdbBackendListenerClient</stringProp>
       </BackendListener>
       <hashTree/>
-      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Get token" enabled="true"/>
+      <TestFragmentController guiclass="TestFragmentControllerGui" testclass="TestFragmentController" testname="Get token"/>
       <hashTree>
-        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get token" enabled="true">
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Get token">
           <intProp name="HTTPSampler.concurrentPool">6</intProp>
           <stringProp name="HTTPSampler.path">/auth/realms/${officer_realm}/protocol/openid-connect/token</stringProp>
           <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
