@@ -62,7 +62,7 @@ pipeline {
             steps {
                 script {
                     echo "Creating Keycloak users..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.RECORDS_COUNT}"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCreateKeycloakOfficers"
                 }
             }
         }
