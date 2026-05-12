@@ -70,8 +70,10 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
+                    def threadsCount = params.RECORDS_COUNT
+                    def rampUp = threadsCount < 20 ? 10 : (threadsCount * 0.1) as Integer
                     echo "Running Main performance test..."
-                    sh "./gradlew runReferenceIbanUpdateProcess -PAPPLICATION=$scenarioName -PTHREADS=${params.RECORDS_COUNT}"
+                    sh "./gradlew runReferenceIbanUpdateProcess -PAPPLICATION=$scenarioName -PTHREADS=$threadsCount -PRAMP_UP=$rampUp"
                 }
             }
 
