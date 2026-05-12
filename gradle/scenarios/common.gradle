@@ -7,6 +7,7 @@ tasks.register('jmxCleanup', Delete) {
     def outputDir = getOutputDir()
     def htmlDir = project.file("$outputDir/html")
     delete outputDir, htmlDir
+    println("Deleted dirs: \n$outputDir\n$htmlDir")
 }
 
 tasks.register('jmxDeleteKeycloakOfficers', Exec) {
