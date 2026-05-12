@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jdk-jammy
+FROM docker.io/eclipse-temurin:21-jdk-jammy
 
 RUN apt-get update && apt-get install -y git curl unzip nano tar && apt-get clean && rm -rf /var/lib/apt/lists/*
 

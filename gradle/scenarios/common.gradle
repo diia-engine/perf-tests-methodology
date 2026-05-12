@@ -1,0 +1,41 @@
+def groupName = 'common'
+def jmeterExecFile = getProperty('jmeterExecFile')
+
+tasks.register('jmxCleanup', Delete) {
+    group = groupName
+    description = 'Remove old logs and HTML reports before new start'
+    def outputDir = getOutputDir()
+    def htmlDir = project.file("$outputDir/html")
+    delete outputDir, htmlDir
+}
+
+tasks.register('jmxDeleteKeycloakOfficers', Exec) {
+    group = groupName
+    description = 'Delete Keycloak officer users'
+    executable = jmeterExecFile
+    args = getJmxArguments('delete-keycloak-users.jmx')
+}
+
+tasks.register('jmxCreateKeycloakOfficers', Exec) {
+    group = groupName
+    description = 'Create Keycloak officer users'
+    executable = jmeterExecFile
+    args = getJmxArguments('create-keycloak-users.jmx')
+}
+
+String[] getJmxArguments(String jmxFileName) {
+    def testDataDir = getProperty('testDataDir')
+    def outputDir = getOutputDir()
+    return [
+            '-n', '-t', project.file("$outputDir/$jmxFileName").absolutePath,
+            "-JTEST_DATA_DIR=$testDataDir",
+            "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
+            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
+    ]
+}
+
+File getOutputDir() {
+    def testDataDir = getProperty('testDataDir')
+    def scenarioName = System.getenv('SCENARIO_NAME')
+    return project.file("$testDataDir/${scenarioName}/out")
+}

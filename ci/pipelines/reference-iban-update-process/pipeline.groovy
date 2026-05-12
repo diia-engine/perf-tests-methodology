@@ -29,7 +29,7 @@ pipeline {
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
 
                     echo "Cleaning up old results..."
-                    sh "./gradlew jmxCleanupReferenceIbanUpdateProcess"
+                    sh "./gradlew jmxCleanup -PSCENARIO_NAME=${pipelineName}"
                 }
             }
         }
@@ -37,8 +37,8 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    def generateMockUsers = load "$stagesPath/GenerateMockUsers.groovy"
-                    generateMockUsers.execute(params.RECORDS_COUNT)
+                    echo "Generating mock users with recordsCount=${params.RECORDS_COUNT}..."
+                    sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.RECORDS_COUNT}"
                 }
             }
         }
@@ -55,8 +55,8 @@ pipeline {
         stage('Delete Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "$stagesPath/DeleteKeycloakUsers.groovy"
-                    prepLogic.execute()
+                    echo "Deleting Keycloak users..."
+                    sh "./gradlew groovyDeleteKeycloakUsers"
                 }
             }
         }
@@ -64,8 +64,8 @@ pipeline {
         stage('Create Keycloak Users') {
             steps {
                 script {
-                    def prepLogic = load "$stagesPath/CreateKeycloakUsers.groovy"
-                    prepLogic.execute()
+                    echo "Creating Keycloak users..."
+                    sh "./gradlew groovyCreateKeycloakUsers"
                 }
             }
         }
@@ -73,8 +73,8 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
-                    def testLogic = load "$stagesPath/MainTest.groovy"
-                    testLogic.execute()
+                    echo "Running Main performance test..."
+                    sh "./gradlew runReferenceIbanUpdateProcess"
                 }
             }
 

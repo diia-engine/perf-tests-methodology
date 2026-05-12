@@ -19,37 +19,11 @@ tasks.register('groovyGenerateExecutionPlan', JavaExec) {
     mainClass = 'generators.data.NestedEntityDataGenerator'
 }
 
-tasks.register('groovyDeleteKeycloakUsers', Exec) {
-    group = scenarioName
-    description = 'Delete Keycloak users'
-    executable = jmeterExecFile
-
-    args = [
-            '-n', '-t', project.file("$jmxFilePath/delete-keycloak-users.jmx").absolutePath,
-            "-JtestDataDir=$testDataDir",
-            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}",
-            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
-    ]
-}
-
-tasks.register('groovyCreateKeycloakUsers', Exec) {
-    group = scenarioName
-    description = 'Create Keycloak users'
-    executable = jmeterExecFile
-
-    args = [
-            '-n', '-t', project.file("$jmxFilePath/create-keycloak-users.jmx").absolutePath,
-            "-JtestDataDir=${testDataDir}",
-            "-JerrorLogPath=${new File(outputDir, 'errors.xml').absolutePath}",
-            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
-    ]
-}
-
-tasks.register('jmxCleanup', Delete) {
-    group = scenarioName
-    description = 'Remove old logs and HTML reports before new start'
-    delete outputDir, htmlDir
-}
+//tasks.register('jmxCleanup', Delete) {
+//    group = scenarioName
+//    description = 'Remove old logs and HTML reports before new start'
+//    delete outputDir, htmlDir
+//}
 
 tasks.register("runFeatureNestedEntityTestProcess", Exec) {
     group = scenarioName

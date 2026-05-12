@@ -4,7 +4,7 @@ services:
 
   # --- Traefik (rootless friendly) ---
   traefik:
-    image: traefik:v3.3
+    image: docker.io/traefik:v3.3
     container_name: traefik
     volumes:
       - ./traefik/traefik.yaml:/etc/traefik/traefik.yaml:ro
@@ -18,7 +18,7 @@ services:
 
   # --- Jenkins ---
   jenkins:
-    image: jenkins/jenkins:2.561
+    image: docker.io/jenkins/jenkins:2.561
     container_name: jenkins
     volumes:
       - ./jenkins/jenkins_home:/var/jenkins_home
@@ -76,7 +76,7 @@ services:
 
   # --- InfluxDB ---
   influxdb:
-    image: influxdb:1.11
+    image: docker.io/influxdb:1.11
     container_name: influxdb
     volumes:
       - ./influxdb/influxdb_data:/var/lib/influxdb
@@ -87,7 +87,7 @@ services:
 
   # --- Grafana ---
   grafana:
-    image: grafana/grafana:11.5.2
+    image: docker.io/grafana/grafana:11.5.2
     container_name: grafana
     volumes:
       - ./grafana/grafana_data:/var/lib/grafana
