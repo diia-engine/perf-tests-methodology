@@ -1,4 +1,4 @@
-def pipelineName = 'reference-iban-update-process'
+def scenarioName = 'reference-iban-update-process'
 
 pipeline {
     agent any
@@ -26,7 +26,7 @@ pipeline {
                     validateParam(params.MOCK_SERVICE_ROUTE_URL)
 
                     echo "Cleaning up old results..."
-                    sh "SCENARIO_NAME=${pipelineName} ./gradlew jmxCleanup"
+                    sh "SCENARIO_NAME=${scenarioName} ./gradlew jmxCleanup"
                 }
             }
         }
@@ -43,7 +43,7 @@ pipeline {
         stage('Patch mock-service') {
             steps {
                 script {
-                    def generateMockUsers = load "ci/pipelines/$pipelineName/PatchMockService.groovy"
+                    def generateMockUsers = load "ci/pipelines/$scenarioName/PatchMockService.groovy"
                     generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
@@ -53,7 +53,7 @@ pipeline {
             steps {
                 script {
                     echo "Deleting Keycloak users..."
-                    sh "./gradlew groovyDeleteKeycloakUsers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxDeleteKeycloakOfficers"
                 }
             }
         }
@@ -62,7 +62,7 @@ pipeline {
             steps {
                 script {
                     echo "Creating Keycloak users..."
-                    sh "./gradlew groovyCreateKeycloakUsers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.RECORDS_COUNT}"
                 }
             }
         }
@@ -82,11 +82,11 @@ pipeline {
                             allowMissing         : true,
                             alwaysLinkToLastBuild: true,
                             keepAll              : true,
-                            reportDir            : "${env.TEST_DATA_DIR}/$pipelineName/out/html",
+                            reportDir            : "${env.TEST_DATA_DIR}/$scenarioName/out/html",
                             reportFiles          : 'index.html',
                             reportName           : 'HTML Report'
                     ])
-                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/$pipelineName/out/*.*", allowEmptyArchive: true
+                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/$scenarioName/out/*.*", allowEmptyArchive: true
                 }
             }
         }
