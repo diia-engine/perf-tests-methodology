@@ -6,7 +6,6 @@
       <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
         <collectionProp name="Arguments.arguments"/>
       </elementProp>
-      <boolProp name="TestPlan.functional_mode">false</boolProp>
     </TestPlan>
     <hashTree>
       <Arguments guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
@@ -54,7 +53,7 @@
         </collectionProp>
       </Arguments>
       <hashTree/>
-      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV - Users Data" enabled="true">
+      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV - Users Data">
         <stringProp name="delimiter">,</stringProp>
         <stringProp name="fileEncoding"></stringProp>
         <stringProp name="filename">${testDataDir}/mock-users.csv</stringProp>
@@ -66,7 +65,7 @@
         <stringProp name="variableNames">userName,fullname,edrpou,drfo</stringProp>
       </CSVDataSet>
       <hashTree/>
-      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="setUp Thread Group" enabled="true">
+      <SetupThreadGroup guiclass="SetupThreadGroupGui" testclass="SetupThreadGroup" testname="setUp Thread Group">
         <intProp name="ThreadGroup.num_threads">1</intProp>
         <intProp name="ThreadGroup.ramp_time">1</intProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
@@ -128,7 +127,7 @@ SampleResult.setIgnore()</stringProp>
           </collectionProp>
         </ModuleController>
         <hashTree/>
-        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Initiator Start BP" enabled="true">
+        <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="Initiator Start BP">
           <collectionProp name="ModuleController.node_path">
             <stringProp name="764597751">Test Plan</stringProp>
             <stringProp name="764597751">Test Plan</stringProp>
@@ -218,7 +217,7 @@ SampleResult.setIgnore()</stringProp>
           <stringProp name="filename"></stringProp>
         </ResultCollector>
         <hashTree/>
-        <BackendListener guiclass="BackendListenerGui" testclass="BackendListener" testname="Backend Listener" enabled="true">
+        <BackendListener guiclass="BackendListenerGui" testclass="BackendListener" testname="Backend Listener">
           <elementProp name="arguments" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments">
             <collectionProp name="Arguments.arguments">
               <elementProp name="influxdbMetricsSender" elementType="Argument">
@@ -755,7 +754,7 @@ if(xsrf != null &amp;&amp; xsrf != &quot;NO_TOKEN&quot; &amp;&amp; xsrf != &quot
           </collectionProp>
         </HeaderManager>
         <hashTree/>
-        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Step 1"/>
+        <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="Step 1" enabled="true"/>
         <hashTree>
           <ModuleController guiclass="ModuleControllerGui" testclass="ModuleController" testname="userinfo" enabled="true">
             <collectionProp name="ModuleController.node_path">
@@ -765,7 +764,7 @@ if(xsrf != null &amp;&amp; xsrf != &quot;NO_TOKEN&quot; &amp;&amp; xsrf != &quot
             </collectionProp>
           </ModuleController>
           <hashTree/>
-          <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause">
+          <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause" enabled="true">
             <intProp name="ActionProcessor.action">1</intProp>
             <intProp name="ActionProcessor.target">0</intProp>
             <stringProp name="ActionProcessor.duration">0</stringProp>
@@ -918,10 +917,10 @@ if (manager != null) {
             <hashTree/>
           </hashTree>
           <WhileController guiclass="WhileControllerGui" testclass="WhileController" testname="While Controller">
-            <stringProp name="WhileController.condition">${__groovy(status != &apos;EXTERNALLY_TERMINATED&apos; &amp;&amp; status != &apos;COMPLETED&apos;))}</stringProp>
+            <stringProp name="WhileController.condition">${__groovy(status != &apos;EXTERNALLY_TERMINATED&apos; &amp;&amp; status != &apos;COMPLETED&apos;)}</stringProp>
           </WhileController>
           <hashTree>
-            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="history-process-instances" enabled="true">
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="history-process-instances">
               <stringProp name="HTTPSampler.domain">${host}</stringProp>
               <stringProp name="HTTPSampler.path">/api/history/process-instances</stringProp>
               <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
@@ -963,13 +962,13 @@ if (manager != null) {
               </JSONPostProcessor>
               <hashTree/>
             </hashTree>
-            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause">
+            <TestAction guiclass="TestActionGui" testclass="TestAction" testname="Pause" enabled="true">
               <intProp name="ActionProcessor.action">1</intProp>
               <intProp name="ActionProcessor.target">0</intProp>
               <stringProp name="ActionProcessor.duration">0</stringProp>
             </TestAction>
             <hashTree>
-              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Uniform Random Timer">
+              <UniformRandomTimer guiclass="UniformRandomTimerGui" testclass="UniformRandomTimer" testname="Uniform Random Timer" enabled="true">
                 <stringProp name="ConstantTimer.delay">10000</stringProp>
                 <stringProp name="RandomTimer.range">3000</stringProp>
               </UniformRandomTimer>
