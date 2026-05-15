@@ -77,8 +77,7 @@ pipeline {
                     sh "./gradlew runFeatureMultipleFileSaving \
                                 -PAPPLICATION=$scenarioName \
                                 -PTHREADS=${params.THREADS} \
-                                -PRAMP_UP=$rampUp \
-                                -PRECORDS_COUNT=${params.RECORDS_COUNT}"
+                                -PRAMP_UP=$rampUp"
                 }
             }
 
