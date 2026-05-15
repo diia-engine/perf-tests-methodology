@@ -1,0 +1,22 @@
+[
+  {
+    "name": "KUBE_URL",
+    "defaultValue": "https://api.krrt-two.ncr.gov.ua:6443",
+    "description": "URL API-сервера Kubernetes/Openshift кластера (наприклад: https://api.cluster.example:6443)"
+  },
+  {
+    "name": "NAMESPACE",
+    "defaultValue": "ck-198",
+    "description": "Namespace реєстра (наприклад: ck-198)"
+  },
+  {
+    "name": "MOCK_SERVICE_ROUTE_URL",
+    "defaultValue": "https://sign-widget-mock-ck-198.apps.krrt-two.ncr.gov.ua",
+    "description": "Route URL для mock-service (наприклад: https://sign-widget-mock-namespace.apps.krrt-two.ncr.gov.ua)"
+  },
+  {
+    "name": "THREADS",
+    "defaultValue": "100",
+    "description": "Кількість користувачів для генерації"
+  }
+]

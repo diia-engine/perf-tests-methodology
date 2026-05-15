@@ -1,0 +1,30 @@
+def scenarioName = 'feature-multiple-file-saving'
+def testDataDir = getProperty('testDataDir')
+def jmxFilePath = getProperty('jmxFilePath')
+def jmeterExecFile = getProperty('jmeterExecFile')
+def outputDir = project.file("$testDataDir/${scenarioName}/out")
+def htmlDir = project.file("$outputDir/html")
+
+tasks.register("runFeatureMultipleFileSaving", Exec) {
+    group = scenarioName
+    description = "Main Test"
+
+    doFirst {
+        mkdir outputDir.absolutePath
+        mkdir htmlDir.absolutePath
+    }
+
+    executable = jmeterExecFile
+    args = [
+            '-n', '-t', project.file("$jmxFilePath/${scenarioName}.jmx").absolutePath,
+            '-l', new File(outputDir, "results.csv").absolutePath,
+            '-e', '-o', htmlDir.absolutePath,
+            "-JTEST_DATA_DIR=${testDataDir}",
+            "-JTHREADS=${project.findProperty('THREADS') ?: '1'}",
+            "-JRAMP_UP=${project.findProperty('RAMP_UP') ?: '1'}",
+            "-JAPPLICATION=${project.findProperty('APPLICATION') ?: scenarioName}",
+            "-JBP_ID=$scenarioName",
+            "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
+            "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
+    ]
+}

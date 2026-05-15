@@ -42,4 +42,5 @@ apply from: "$scenariosPath/nested-entity.gradle"
 apply from: "$scenariosPath/feature-unregistered.gradle"
 apply from: "$scenariosPath/reference-iban-update-process.gradle"
 apply from: "$scenariosPath/feature-test-read-all-grid.gradle"
+apply from: "$scenariosPath/feature-multiple-file-saving.gradle"
 
