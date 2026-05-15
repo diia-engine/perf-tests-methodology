@@ -1,3 +1,5 @@
+package pipelines
+
 def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
 
     def CM_NAME = 'sign-widget-mock-users-archive'

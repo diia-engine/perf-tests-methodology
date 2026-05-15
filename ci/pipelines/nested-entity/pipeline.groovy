@@ -43,7 +43,7 @@ pipeline {
         stage('Patch mock-service') {
             steps {
                 script {
-                    def generateMockUsers = load "ci/pipelines/nested-entity/PatchMockService.groovy"
+                    def generateMockUsers = load "ci/pipelines/PatchMockService.groovy"
                     generateMockUsers.execute(params.KUBE_URL, params.NAMESPACE, params.MOCK_SERVICE_ROUTE_URL)
                 }
             }
