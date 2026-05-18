@@ -18,7 +18,7 @@ pipeline {
                     validateParam(params.CITIZEN_REALM)
                     validateParam(params.CLIENT_ID)
                     validateParam(params.CLIENT_SECRET)
-                    validateParam(params.USERS_COUNT)
+                    validateParam(params.THREADS)
 
                     echo "Cleaning up old results..."
                     sh "SCENARIO_NAME=feature-unregistered ./gradlew jmxCleanup"
@@ -29,8 +29,8 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    echo "Generating mock users with recordsCount=${params.USERS_COUNT}..."
-                    sh "./gradlew groovyGenerateCitizenMockUsers -Pperf.recordsCount=${params.USERS_COUNT}"
+                    echo "Generating mock users with recordsCount=${params.THREADS}..."
+                    sh "./gradlew groovyGenerateCitizenMockUsers -Pperf.recordsCount=${params.THREADS}"
                 }
             }
         }
@@ -39,7 +39,7 @@ pipeline {
             steps {
                 script {
                     echo "Running Main performance test..."
-                    sh "./gradlew runFeatureUnregistered"
+                    sh "./gradlew runFeatureUnregisteredRole"
                 }
             }
 

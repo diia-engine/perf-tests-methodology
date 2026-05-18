@@ -20,7 +20,7 @@
     "description": "Client secret"
   },
   {
-    "name": "USERS_COUNT",
+    "name": "THREADS",
     "defaultValue": "100",
     "description": "Кількість користувачів (потоків)"
   }

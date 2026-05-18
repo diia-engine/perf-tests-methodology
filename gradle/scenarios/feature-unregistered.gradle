@@ -20,7 +20,7 @@ tasks.register("runFeatureUnregistered", Exec) {
     def calculatedRampUp = Math.max(1, (usersCount / targetUsersPerSecond).toInteger())
 
     args = [
-            '-n', '-t', project.file("$jmxFilePath/feature-unregistered.jmx").absolutePath,
+            '-n', '-t', project.file("$jmxFilePath/feature-unregistered-role.jmx").absolutePath,
             '-l', new File(outputDir, "results.csv").absolutePath,
             '-e', '-o', htmlDir.absolutePath,
             "-JTEST_DATA_DIR=${testDataDir}",

@@ -38,45 +38,36 @@ dependencies {
 def scenariosPath = 'gradle/scenarios'
 
 apply from: "$scenariosPath/common.gradle"
-apply from: "$scenariosPath/feature-unregistered.gradle"
 apply from: "$scenariosPath/reference-iban-update-process.gradle"
 
 def scenarios = [
         [
-                name     : 'feature-nested-entity-test-process',
-                extraArgs: [
-                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-nested-entity-test-process'}",
-                        "-JBP_ID=feature-nested-entity-test-process"
-                ]
+                name: 'feature-nested-entity-test-process'
         ],
         [
-                name     : 'feature-test-read-all-grid',
-                extraArgs: [
-                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-test-read-all-grid'}",
-                        "-JBP_ID=feature-test-read-all-grid"
-                ]
+                name: 'feature-unregistered-role'
         ],
         [
-                name     : 'feature-multiple-file-saving',
-                extraArgs: [
-                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-multiple-file-saving'}",
-                        "-JBP_ID=feature-multiple-file-saving"
-                ]
+                name: 'feature-test-read-all-grid'
         ],
         [
-                name     : 'feature-zvit-pdf-bp',
-                extraArgs: [
-                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-zvit-pdf-bp'}",
-                        "-JBP_ID=feature-zvit-pdf-bp"
-                ]
+                name: 'feature-multiple-file-saving'
+        ],
+        [
+                name: 'feature-zvit-pdf-bp'
         ]
 ]
 
 scenarios.each { scenario ->
     def scenarioName = scenario.name
     def specificParams = scenario.extraArgs ?: []
+    def baseSpecificParams = [
+            "-JAPPLICATION=${project.findProperty('APPLICATION') ?: scenarioName}",
+            "-JBP_ID=${scenarioName}"
+    ]
+    def finalParams = baseSpecificParams + specificParams
     def camelCaseName = scenarioName.split('-').collect { it.capitalize() }.join('')
     def taskName = "run${camelCaseName}"
 
-    registerJmeterTask(taskName, scenarioName, specificParams)
+    registerJmeterTask(taskName, scenarioName, finalParams)
 }
