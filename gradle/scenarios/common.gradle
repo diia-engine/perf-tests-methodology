@@ -63,7 +63,6 @@ ext {
 
             executable = jmeterExecFile
 
-            // 1. Формуємо базовий список аргументів, який потрібен ВСІМ тестам
             def baseArgs = [
                     '-n', '-t', project.file("$jmxFilePath/${scenarioName}.jmx").absolutePath,
                     '-l', new File(outputDir, "results.csv").absolutePath,
@@ -75,10 +74,7 @@ ext {
                     "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
             ]
 
-            // 2. Додаємо специфічні аргументи, які передали для конкретного сценарію
             baseArgs.addAll(extraArgs)
-
-            // 3. Передаємо фінальний список у таску
             args = baseArgs
         }
     }
