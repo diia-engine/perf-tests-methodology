@@ -36,24 +36,48 @@ dependencies {
 }
 
 def scenariosPath = 'gradle/scenarios'
-def specificParams
 
 apply from: "$scenariosPath/common.gradle"
-apply from: "$scenariosPath/nested-entity.gradle"
+//apply from: "$scenariosPath/nested-entity.gradle"
 apply from: "$scenariosPath/feature-unregistered.gradle"
 apply from: "$scenariosPath/reference-iban-update-process.gradle"
-apply from: "$scenariosPath/feature-test-read-all-grid.gradle"
 
-specificParams = [
-        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-multiple-file-saving'}",
-        "-JBP_ID=feature-multiple-file-saving"
+def scenarios = [
+        [
+                name     : 'feature-nested-entity-test-process',
+                extraArgs: [
+                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-nested-entity-test-process'}",
+                        "-JBP_ID=feature-nested-entity-test-process"
+                ]
+        ],
+        [
+                name     : 'feature-test-read-all-grid',
+                extraArgs: [
+                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-test-read-all-grid'}",
+                        "-JBP_ID=feature-test-read-all-grid"
+                ]
+        ],
+        [
+                name     : 'feature-multiple-file-saving',
+                extraArgs: [
+                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-multiple-file-saving'}",
+                        "-JBP_ID=feature-multiple-file-saving"
+                ]
+        ],
+        [
+                name     : 'feature-zvit-pdf-bp',
+                extraArgs: [
+                        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-zvit-pdf-bp'}",
+                        "-JBP_ID=feature-zvit-pdf-bp"
+                ]
+        ]
 ]
-registerJmeterTask('runFeatureMultipleFileSaving', 'feature-multiple-file-saving', specificParams)
 
-specificParams = [
-        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-zvit-pdf-bp'}",
-        "-JBP_ID=feature-zvit-pdf-bp"
-]
-registerJmeterTask('runFeatureZvitPdfBp', 'feature-zvit-pdf-bp', specificParams)
+scenarios.each { scenario ->
+    def scenarioName = scenario.name
+    def specificParams = scenario.extraArgs ?: []
+    def camelCaseName = scenarioName.split('-').collect { it.capitalize() }.join('')
+    def taskName = "run${camelCaseName}"
 
-
+    registerJmeterTask(taskName, scenarioName, specificParams)
+}

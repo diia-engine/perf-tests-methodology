@@ -24,6 +24,20 @@ tasks.register('jmxCreateKeycloakOfficers', Exec) {
     args(getJmxArguments('create-keycloak-users.jmx'))
 }
 
+tasks.register('groovyGenerateOfficerMockUsers', JavaExec) {
+    group = groupName
+    description = 'Generate mock-users'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'generators.users.MockUsersOfficerGenerator'
+}
+
+tasks.register('groovyGenerateExecutionPlan', JavaExec) {
+    group = groupName
+    description = 'Generate execution-plan.csv'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'generators.data.NestedEntityDataGenerator'
+}
+
 List<String> getJmxArguments(String jmxFileName) {
     def testDataDir = getProperty('testDataDir')
     def outputDir = getOutputDir()

@@ -15,7 +15,7 @@
     "description": "Route URL для mock-service (наприклад: https://sign-widget-mock-namespace.apps.krrt-two.ncr.gov.ua)"
   },
   {
-    "name": "RECORDS_COUNT",
+    "name": "THREADS",
     "defaultValue": "100",
     "description": "Кількість записів для генерації"
   }

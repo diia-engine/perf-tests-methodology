@@ -1,9 +1,9 @@
-def scenarioName = 'nested-entity'
+def scenarioName = 'feature-nested-entity-test-process'
 
 pipeline {
     agent any
 
-    // Params has been specified in pipelines/nested-entity/params.json file
+    // Params has been specified in pipelines/feature-nested-entity-test-process/params.json file
 
     environment {
         CM_NAME = 'sign-widget-mock-users-archive'
@@ -23,7 +23,7 @@ pipeline {
 
                     validateParam(params.KUBE_URL)
                     validateParam(params.NAMESPACE)
-                    validateParam(params.RECORDS_COUNT)
+                    validateParam(params.THREADS)
 
                     echo "Cleaning up old results..."
                     sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCleanup"
@@ -34,8 +34,8 @@ pipeline {
         stage('Generate mock users') {
             steps {
                 script {
-                    echo "Generating mock users with recordsCount=${params.RECORDS_COUNT}..."
-                    sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.RECORDS_COUNT}"
+                    echo "Generating mock users with recordsCount=${params.THREADS}..."
+                    sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.THREADS}"
                 }
             }
         }
@@ -70,8 +70,8 @@ pipeline {
         stage('Generate Execution Plan') {
             steps {
                 script {
-                    echo "Generating execution plan for ${params.RECORDS_COUNT} users..."
-                    sh "./gradlew groovyGenerateExecutionPlan -Pperf.recordsCount=${params.RECORDS_COUNT}"
+                    echo "Generating execution plan for ${params.THREADS} users..."
+                    sh "./gradlew groovyGenerateExecutionPlan -Pperf.recordsCount=${params.THREADS}"
                 }
             }
         }
@@ -79,8 +79,13 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
+                    def threadsCount = params.THREADS as Integer
+                    def rampUp = (threadsCount < 20 ? 10 : (threadsCount * 0.2) as Integer).toString()
                     echo "Running Main performance test..."
-                    sh "./gradlew runFeatureNestedEntityTestProcess"
+                    sh "./gradlew runFeatureNestedEntityTestProcess \
+                                -PAPPLICATION=$scenarioName \
+                                -PTHREADS=${params.THREADS} \
+                                -PRAMP_UP=$rampUp"
                 }
             }
 
@@ -114,7 +119,7 @@ def getConfig() {
             .split('\n')
             .findAll { it && !it.startsWith('#') }
             .each {
-                def (k,v) = it.split('=',2)
+                def (k, v) = it.split('=', 2)
                 props[k.trim()] = v.trim()
             }
     return props

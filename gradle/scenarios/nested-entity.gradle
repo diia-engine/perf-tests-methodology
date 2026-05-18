@@ -5,20 +5,6 @@ def jmeterExecFile = getProperty('jmeterExecFile')
 def outputDir = project.file("$testDataDir/${scenarioName}/out")
 def htmlDir = project.file("$outputDir/html")
 
-tasks.register('groovyGenerateOfficerMockUsers', JavaExec) {
-    group = scenarioName
-    description = 'Generate mock-users'
-    classpath = sourceSets.main.runtimeClasspath
-    mainClass = 'generators.users.MockUsersOfficerGenerator'
-}
-
-tasks.register('groovyGenerateExecutionPlan', JavaExec) {
-    group = scenarioName
-    description = 'Generate execution-plan.csv'
-    classpath = sourceSets.main.runtimeClasspath
-    mainClass = 'generators.data.NestedEntityDataGenerator'
-}
-
 tasks.register("runFeatureNestedEntityTestProcess", Exec) {
     group = scenarioName
     description = "Main Test"
