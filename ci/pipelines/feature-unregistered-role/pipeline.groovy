@@ -1,3 +1,5 @@
+def scenarioName = 'feature-unregistered-role'
+
 pipeline {
     agent any
 
@@ -21,7 +23,7 @@ pipeline {
                     validateParam(params.THREADS)
 
                     echo "Cleaning up old results..."
-                    sh "SCENARIO_NAME=feature-unregistered ./gradlew jmxCleanup"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCleanup"
                 }
             }
         }
@@ -38,8 +40,13 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
+                    def threadsCount = params.THREADS as Integer
+                    def rampUp = (threadsCount < 20 ? 10 : (threadsCount * 0.2) as Integer).toString()
                     echo "Running Main performance test..."
-                    sh "./gradlew runFeatureUnregisteredRole"
+                    sh "./gradlew runFeatureUnregisteredRole \
+                                -PAPPLICATION=$scenarioName \
+                                -PTHREADS=${params.THREADS} \
+                                -PRAMP_UP=$rampUp"
                 }
             }
 
