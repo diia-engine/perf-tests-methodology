@@ -57,11 +57,11 @@ pipeline {
                             allowMissing         : true,
                             alwaysLinkToLastBuild: true,
                             keepAll              : true,
-                            reportDir            : "${env.TEST_DATA_DIR}/feature-unregistered/out/html",
+                            reportDir            : "${env.TEST_DATA_DIR}/$scenarioName/out/html",
                             reportFiles          : 'index.html',
                             reportName           : 'HTML Report'
                     ])
-                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/feature-unregistered/out/*.*", allowEmptyArchive: true
+                    archiveArtifacts artifacts: "${env.TEST_DATA_DIR}/$scenarioName/out/*.*", allowEmptyArchive: true
                 }
             }
         }
