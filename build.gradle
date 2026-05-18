@@ -35,7 +35,8 @@ dependencies {
     add('jenkinsScriptsImplementation', 'org.jenkins-ci.plugins:job-dsl-core:1.87')
 }
 
-def scenariosPath = getProperty('scenariosPath')
+def scenariosPath = 'gradle/scenarios'
+def specificParams
 
 apply from: "$scenariosPath/common.gradle"
 apply from: "$scenariosPath/nested-entity.gradle"
@@ -43,4 +44,11 @@ apply from: "$scenariosPath/feature-unregistered.gradle"
 apply from: "$scenariosPath/reference-iban-update-process.gradle"
 apply from: "$scenariosPath/feature-test-read-all-grid.gradle"
 apply from: "$scenariosPath/feature-multiple-file-saving.gradle"
+
+specificParams = [
+        "-JAPPLICATION=${project.findProperty('APPLICATION') ?: 'feature-zvit-pdf-bp'}",
+        "-JBP_ID=feature-zvit-pdf-bp"
+]
+registerJmeterTask('runFeatureZvitPdfBp', 'feature-zvit-pdf-bp', specificParams)
+
 
