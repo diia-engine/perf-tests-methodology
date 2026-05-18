@@ -35,11 +35,9 @@ dependencies {
     add('jenkinsScriptsImplementation', 'org.jenkins-ci.plugins:job-dsl-core:1.87')
 }
 
-def scenariosPath = 'gradle/scenarios'
+apply from: "gradle/scenarios/common.gradle"
 
-apply from: "$scenariosPath/common.gradle"
-
-def scenarios = [
+[
         [
                 name: 'feature-nested-entity-test-process'
         ],
@@ -61,9 +59,7 @@ def scenarios = [
         [
                 name: 'feature-zvit-pdf-bp'
         ]
-]
-
-scenarios.each { scenario ->
+].each { scenario ->
     def scenarioName = scenario.name
     def specificParams = scenario.extraArgs ?: []
     def baseSpecificParams = [
