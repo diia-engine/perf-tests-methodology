@@ -38,7 +38,6 @@ dependencies {
 def scenariosPath = 'gradle/scenarios'
 
 apply from: "$scenariosPath/common.gradle"
-apply from: "$scenariosPath/reference-iban-update-process.gradle"
 
 def scenarios = [
         [
@@ -46,6 +45,9 @@ def scenarios = [
         ],
         [
                 name: 'feature-unregistered-role'
+        ],
+        [
+                name: 'reference-iban-update-process'
         ],
         [
                 name: 'feature-test-read-all-grid',
