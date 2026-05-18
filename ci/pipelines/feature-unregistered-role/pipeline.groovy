@@ -3,7 +3,7 @@ def scenarioName = 'feature-unregistered-role'
 pipeline {
     agent any
 
-    // Params has been specified in pipelines/nested-entity/params.json file
+    // Params has been specified in pipelines/feature-unregistered-role/params.json file
 
     stages {
         stage('Init') {
