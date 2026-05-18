@@ -48,7 +48,10 @@ def scenarios = [
                 name: 'feature-unregistered-role'
         ],
         [
-                name: 'feature-test-read-all-grid'
+                name: 'feature-test-read-all-grid',
+                extraArgs: [
+                        "-JRECORDS_COUNT=${project.findProperty('RECORDS_COUNT') ?: '500'}",
+                ]
         ],
         [
                 name: 'feature-multiple-file-saving'
