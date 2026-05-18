@@ -1,9 +1,9 @@
-def scenarioName = 'feature-multiple-file-saving'
+def scenarioName = 'feature-zvit-pdf-bp'
 
 pipeline {
     agent any
 
-    // Params has been specified in pipelines/feature-multiple-file-saving/params.json file
+    // Params has been specified in pipelines/feature-zvit-pdf-bp/params.json file
 
     environment {
         CM_NAME = 'sign-widget-mock-users-archive'
@@ -74,7 +74,7 @@ pipeline {
                     def threadsCount = params.THREADS as Integer
                     def rampUp = (threadsCount < 20 ? 10 : (threadsCount * 0.2) as Integer).toString()
                     echo "Running Main performance test..."
-                    sh "./gradlew runFeatureMultipleFileSaving \
+                    sh "./gradlew runFeatureZvitPdfBp \
                                 -PAPPLICATION=$scenarioName \
                                 -PTHREADS=${params.THREADS} \
                                 -PRAMP_UP=$rampUp"
