@@ -38,6 +38,13 @@ tasks.register('groovyGenerateExecutionPlan', JavaExec) {
     mainClass = 'generators.data.NestedEntityDataGenerator'
 }
 
+tasks.register('groovyGenerateCitizenMockUsers', JavaExec) {
+    group = groupName
+    description = 'Generate mock-users'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'generators.users.MockUsersCitizenGenerator'
+}
+
 List<String> getJmxArguments(String jmxFileName) {
     def testDataDir = getProperty('testDataDir')
     def outputDir = getOutputDir()

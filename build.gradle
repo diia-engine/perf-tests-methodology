@@ -38,7 +38,6 @@ dependencies {
 def scenariosPath = 'gradle/scenarios'
 
 apply from: "$scenariosPath/common.gradle"
-//apply from: "$scenariosPath/nested-entity.gradle"
 apply from: "$scenariosPath/feature-unregistered.gradle"
 apply from: "$scenariosPath/reference-iban-update-process.gradle"
 
