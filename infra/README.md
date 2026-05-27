@@ -1,3 +1,3 @@
 # test-perf
-
-run ./start.sh with sudo
+1. Build jmeter image
+2. Run ./start.sh

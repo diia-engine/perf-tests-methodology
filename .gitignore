@@ -48,3 +48,7 @@ html-report/
 # OKD files
 .sa_token
 .okd_kubeconfig
+
+kube_token
+kube_ca_cert
+github_ssh_key

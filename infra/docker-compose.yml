@@ -9,7 +9,7 @@ services:
     volumes:
       - ./traefik/traefik.yaml:/etc/traefik/traefik.yaml:ro
       - ./traefik/dynamic.yaml:/etc/traefik/dynamic.yaml:ro
-      - ./traefik/acme.json:/etc/traefik/acme.json
+    #  - ./traefik/acme.json:/etc/traefik/acme.json
     command:
       - "--configFile=/etc/traefik/traefik.yaml"
     ports:
@@ -73,6 +73,14 @@ services:
     userns_mode: "keep-id"
     depends_on:
       - jenkins
+  
+  jmeter_agent_slave:
+    image: jmeter_agent_5.6.3:local
+    command: jmeter -Dserver_port=1099 -Dserver.rmi.localport=1099 -Dserver.rmi.ssl.disable=true -s
+    environment:
+      - JVM_ARGS=-Xms2g -Xmx2g
+    profiles:
+      - jmeter-slave
 
   # --- InfluxDB ---
   influxdb:
