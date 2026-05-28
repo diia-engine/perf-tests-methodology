@@ -15,10 +15,12 @@ services:
     ports:
       - "8080:8080"
     restart: unless-stopped
+    networks:
+      - perf-testing
 
   # --- Jenkins ---
   jenkins:
-    image: docker.io/jenkins/jenkins:2.561
+    image: docker.io/jenkins/jenkins:2.566
     container_name: jenkins
     volumes:
       - ./jenkins/jenkins_home:/var/jenkins_home
@@ -58,12 +60,15 @@ services:
       - JAVA_OPTS=-Djava.net.preferIPv4Stack=true -Dhudson.model.DirectoryBrowserSupport.CSP= -Djenkins.install.runSetupWizard=false -Duser.timezone=Europe/Kyiv
     restart: unless-stopped
     userns_mode: "keep-id"
+    networks:
+      - perf-testing
 
   # --- JMeter ---
   jmeter_agent:
     image: jmeter_agent_5.6.3:local
     container_name: jmeter_agent
     volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
       - ./jmeter/jmeter_workspace:/home/jmeter_agent/jmeter_workspace
       - ./jmeter/jmeter_agent.sh:/home/jmeter_agent/jmeter_agent.sh:ro
     env_file:
@@ -73,6 +78,8 @@ services:
     userns_mode: "keep-id"
     depends_on:
       - jenkins
+    networks:
+      - perf-testing
   
   jmeter_agent_slave:
     image: jmeter_agent_5.6.3:local
@@ -81,6 +88,8 @@ services:
       - JVM_ARGS=-Xms2g -Xmx2g
     profiles:
       - jmeter-slave
+    networks:
+      - perf-testing
 
   # --- InfluxDB ---
   influxdb:
@@ -92,6 +101,8 @@ services:
       - ./influxdb/.env_influxdb
     restart: unless-stopped
     userns_mode: "keep-id"
+    networks:
+      - perf-testing
 
   # --- Grafana ---
   grafana:
@@ -107,3 +118,10 @@ services:
     userns_mode: "keep-id"
     depends_on:
       - influxdb
+    networks:
+      - perf-testing
+
+networks:
+  perf-testing:
+    driver: bridge
+    

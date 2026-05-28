@@ -12,6 +12,7 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
             file(credentialsId: 'kube-ca-cert', variable: 'CA_CERT')
     ]) {
 
+        // Login to the cluster using credentials
         sh """
             oc login \
               --token="\$TOKEN" \
@@ -20,21 +21,9 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
               >/dev/null
         """
 
-        // Save old hashes
-        def oldHashesRaw = sh(
-                script: """
-                oc get pods -l app=${SERVICE} -n ${namespace} \
-                  -o jsonpath='{.items[*].metadata.labels.pod-template-hash}'
-            """,
-                returnStdout: true
-        ).trim()
-
-        def oldHashes = oldHashesRaw ? oldHashesRaw.tokenize(' ').unique() : []
-
-        echo "Old hashes: ${oldHashes}"
-
         echo "Applying ConfigMap ${CM_NAME}..."
 
+        // Generate and apply the ConfigMap without downtime
         sh """
             oc create configmap ${CM_NAME} \
               --from-file=mock-users.tar.gz=./infra/deploy-templates/mock-users.tar.gz \
@@ -43,57 +32,16 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
         """
 
         echo "Restarting rollout..."
+        // Trigger the deployment restart to pick up the new ConfigMap
         sh "oc rollout restart deployment/${SERVICE} -n ${namespace}"
 
-        // Waiting for new ReplicaSet
-        retry(60) {
-            sleep 5
-
-            def hashesRaw = sh(
-                    script: """
-                    oc get pods -l app=${SERVICE} -n ${namespace} \
-                      -o jsonpath='{.items[*].metadata.labels.pod-template-hash}'
-                """,
-                    returnStdout: true
-            ).trim()
-
-            def hashes = hashesRaw ? hashesRaw.tokenize(' ') : []
-
-            if (hashes.isEmpty()) {
-                echo("No pods yet")
-            }
-
-            def unique = hashes.unique()
-            echo "Current hashes: ${unique}"
-
-            def current = unique.first()
-
-            if (unique.size() != 1 || oldHashes.contains(current)) {
-                echo("Rollout not finished yet")
-            }
-        }
-
-        // Waiting Ready state
-        retry(30) {
-            sleep 5
-
-            def readyRaw = sh(
-                    script: """
-                    oc get pods -l app=${SERVICE} -n ${namespace} \
-                      -o jsonpath='{.items[*].status.conditions[?(@.type=="Ready")].status}'
-                """,
-                    returnStdout: true
-            ).trim()
-
-            def ready = readyRaw ? readyRaw.tokenize(' ') : []
-
-            if (ready.isEmpty() || ready.any { it != 'True' }) {
-                echo("Pods not ready yet")
-            }
-        }
+        echo "Waiting for rollout to finish..."
+        // Block the pipeline until the new pods are fully ready and old pods are terminated
+        sh "oc rollout status deployment/${SERVICE} -n ${namespace} --timeout=5m"
 
         echo "Verifying via route: ${mockServiceRouteUrl}"
 
+        // Perform a functional check against the external route
         retry(30) {
             sleep 5
 
