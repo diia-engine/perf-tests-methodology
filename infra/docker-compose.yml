@@ -1,7 +1,6 @@
 name: perf-testing
 
 services:
-
   # --- Traefik (rootless friendly) ---
   traefik:
     image: docker.io/traefik:v3.3
@@ -20,7 +19,7 @@ services:
 
   # --- Jenkins ---
   jenkins:
-    image: docker.io/jenkins/jenkins:2.566
+    image: docker.io/jenkins/jenkins:2.568
     container_name: jenkins
     volumes:
       - ./jenkins/jenkins_home:/var/jenkins_home
@@ -45,15 +44,15 @@ services:
             exit 1
           fi
         done
-        
+
         echo "Converting CA Cert to Base64"
         base64 -w 0 /tmp/kube_ca_cert > /tmp/kube_ca_cert.b64
-        
+
         echo "Checking Jenkins initialization"
         if [ ! -f /var/jenkins_home/.initialized ]; then
           /var/jenkins_home/jenkins_setup.sh && touch /var/jenkins_home/.initialized
         fi
-        
+
         echo "=== Starting Jenkins ==="
         exec /usr/bin/tini -- /usr/local/bin/jenkins.sh
     environment:
@@ -80,7 +79,7 @@ services:
       - jenkins
     networks:
       - perf-testing
-  
+
   jmeter_agent_slave:
     image: jmeter_agent_5.6.3:local
     command: jmeter -Dserver_port=1099 -Dserver.rmi.localport=1099 -Dserver.rmi.ssl.disable=true -s
@@ -124,4 +123,3 @@ services:
 networks:
   perf-testing:
     driver: bridge
-    

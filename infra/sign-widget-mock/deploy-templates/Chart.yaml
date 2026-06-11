@@ -1,0 +1,7 @@
+apiVersion: v2
+description: Chart for deployng web client
+maintainers:
+- name: dmytro_zinchenko1@epam.com
+  email: dmytro_zinchenko1@epam.com
+name: sign-widget-mock
+version: 0.0.1

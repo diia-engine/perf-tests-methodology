@@ -1,0 +1,17 @@
+{{- if eq .Values.global.deploymentMode "development" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Chart.Name }}
+  labels:
+  {{- include "sign-widget-mock.metaLabels" . | nindent 4 }}
+spec:
+  ports:
+    - name: ui
+      protocol: TCP
+      port: {{ .Values.service.port }}
+      targetPort: {{ .Values.service.port }}
+  type: "{{ .Values.service.type }}"
+  selector:
+    app: {{ .Chart.Name }}
+{{- end }}

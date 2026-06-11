@@ -26,7 +26,7 @@ def execute(String kubeUrl, String namespace, String mockServiceRouteUrl) {
         // Generate and apply the ConfigMap without downtime
         sh """
             oc create configmap ${CM_NAME} \
-              --from-file=mock-users.tar.gz=./infra/deploy-templates/mock-users.tar.gz \
+              --from-file=mock-users.tar.gz=./infra/setup_okd/mock-users.tar.gz \
               -n ${namespace} \
               --dry-run=client -o yaml | oc apply -f -
         """

@@ -1,0 +1,21 @@
+{{- if eq .Values.global.deploymentMode "development" }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  annotations:
+    {{ template "admin-routes.whitelist.annotation" . }}
+  name: {{ .Chart.Name }}
+  labels:
+  {{- include "sign-widget-mock.metaLabels" . | nindent 4 }}
+spec:
+  host: {{ .Values.fullnameOverride }}.{{ .Values.dnsWildcard }}
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: {{ .Chart.Name }}
+    weight: 100
+status:
+  ingress: []
+{{- end }}

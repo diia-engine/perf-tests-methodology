@@ -1,0 +1,5 @@
+src/serviceWorker.ts
+src/registerServiceWorker.js
+src/vendor/
+public/
+.eslintrc.js

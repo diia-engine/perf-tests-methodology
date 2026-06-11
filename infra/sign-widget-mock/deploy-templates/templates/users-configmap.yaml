@@ -1,0 +1,16 @@
+{{- if eq .Values.global.deploymentMode "development" }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}-users
+  labels:
+  {{- include "sign-widget-mock.metaLabels" . | nindent 4 }}
+data:
+  users.js: |-
+{{- range $users := .Values.mockUsers }}
+    var MOCK_USERS = {{ toPrettyJson $users | indent 4 | trim }}
+{{- end -}};
+  isolation-predefined-users.yml: |-
+    predefined-users:
+{{ toYaml .Values.mockUsers.users | indent 6 }}
+{{- end }}

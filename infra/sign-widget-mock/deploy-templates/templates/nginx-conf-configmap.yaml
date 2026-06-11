@@ -1,0 +1,32 @@
+{{- if eq .Values.global.deploymentMode "development" }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}-nginx-config
+  labels:
+  {{- include "sign-widget-mock.metaLabels" . | nindent 4 }}
+data:
+  nginx.conf: |
+    worker_processes {{ .Values.nginx.workers }};
+
+    events {
+        worker_connections {{ .Values.nginx.connections }};
+    }
+
+    http {
+        client_header_buffer_size 256k;
+
+        server {
+            listen {{ .Values.nginx.port }};
+            include /etc/nginx/mime.types;
+
+            location / {
+                {{- (include "sign-widget-mock.nginx.indexSettings" .) | nindent 16 }}
+            }
+
+            {{- (include "sign-widget-mock.nginx.disableCacheSettings" .) | nindent 12 }}
+
+            error_page 404 =200 {{ .Values.nginx.index }};
+        }
+    }
+{{- end }}
