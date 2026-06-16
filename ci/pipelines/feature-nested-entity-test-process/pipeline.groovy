@@ -1,7 +1,12 @@
 def scenarioName = 'feature-nested-entity-test-process'
 
 pipeline {
-    agent any
+    agent {
+        node {
+            label 'jmeter_agent_master'
+            customWorkspace '/workspace' 
+        }
+    }
 
     // Params has been specified in pipelines/feature-nested-entity-test-process/params.json file
 
