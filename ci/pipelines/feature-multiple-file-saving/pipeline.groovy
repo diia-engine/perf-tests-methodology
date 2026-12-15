@@ -1,7 +1,12 @@
 def scenarioName = 'feature-multiple-file-saving'
 
 pipeline {
-    agent any
+    agent {
+        node {
+            label 'jmeter_agent_master'
+            customWorkspace "/workspace/${scenarioName}"
+        }
+    }
 
     // Params has been specified in pipelines/feature-multiple-file-saving/params.json file
 
@@ -27,7 +32,7 @@ pipeline {
                     validateParam(params.THREADS)
 
                     echo "Cleaning up old results..."
-                    sh "SCENARIO_NAME=${scenarioName} ./gradlew jmxCleanup"
+                    sh "SCENARIO_NAME=${scenarioName} ./gradlew --no-daemon jmxCleanup"
                 }
             }
         }
@@ -36,7 +41,7 @@ pipeline {
             steps {
                 script {
                     echo "Generating mock users with recordsCount=${params.THREADS}..."
-                    sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.THREADS}"
+                    sh "./gradlew --no-daemon groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.THREADS}"
                 }
             }
         }
@@ -54,7 +59,7 @@ pipeline {
             steps {
                 script {
                     echo "Deleting Keycloak users..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxDeleteKeycloakOfficers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxDeleteKeycloakOfficers"
                 }
             }
         }
@@ -63,7 +68,7 @@ pipeline {
             steps {
                 script {
                     echo "Creating Keycloak users..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCreateKeycloakOfficers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxCreateKeycloakOfficers"
                 }
             }
         }
@@ -71,18 +76,28 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
-                    def threadsCount = params.THREADS as Integer
-                    def rampUp = (threadsCount < 20 ? 10 : (threadsCount * 0.2) as Integer).toString()
-                    echo "Running Main performance test..."
-                    sh "./gradlew runFeatureMultipleFileSaving \
+                    def jmeterSlaves = load "ci/pipelines/JmeterSlaves.groovy"
+                    def slavesCount = (params.SLAVES_COUNT ?: '0') as Integer
+                    def slaveHosts = jmeterSlaves.startAndDiscover(slavesCount)
+                    def threadsPerNode = jmeterSlaves.computeThreadsPerNode(params.THREADS as Integer, slavesCount)
+                    def rampUp = (threadsPerNode < 20 ? 10 : (threadsPerNode * 0.2) as Integer).toString()
+                    def slaveArg = slaveHosts ? "-PSLAVE_HOSTS=${slaveHosts}" : ""
+                    echo "Running Main performance test (threadsPerNode=${threadsPerNode}, slaves=${slavesCount})..."
+                    sh "./gradlew --no-daemon runFeatureMultipleFileSaving \
                                 -PAPPLICATION=$scenarioName \
-                                -PTHREADS=${params.THREADS} \
-                                -PRAMP_UP=$rampUp"
+                                -PTHREADS=${threadsPerNode} \
+                                -PRAMP_UP=$rampUp \
+                                ${slaveArg}"
                 }
             }
 
             post {
                 always {
+                    script {
+                        if (((params.SLAVES_COUNT ?: '0') as Integer) > 0) {
+                            load("ci/pipelines/JmeterSlaves.groovy").stop()
+                        }
+                    }
                     echo "Artifact collection and graph generation..."
                     publishHTML([
                             allowMissing         : true,

@@ -118,7 +118,12 @@
           <stringProp name="cacheKey">true</stringProp>
           <stringProp name="script">import java.util.concurrent.ConcurrentLinkedQueue
 props.put(&quot;usersQueue&quot;, new ConcurrentLinkedQueue&lt;String&gt;())
-vars.put(&quot;keepFetching&quot;, &quot;true&quot;)
+if (props.get(&quot;SKIP_DELETE_USERS&quot;) == &quot;true&quot;) {
+    vars.put(&quot;keepFetching&quot;, &quot;false&quot;)
+    log.info(&quot;Skipping Keycloak citizen cleanup on slave (handled on master).&quot;)
+} else {
+    vars.put(&quot;keepFetching&quot;, &quot;true&quot;)
+}
 SampleResult.setIgnore()</stringProp>
         </JSR223Sampler>
         <hashTree/>
@@ -332,7 +337,7 @@ SampleResult.setIgnore()</stringProp>
         <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Keycloak users" enabled="true">
           <stringProp name="delimiter">,</stringProp>
           <stringProp name="fileEncoding">UTF-8</stringProp>
-          <stringProp name="filename">${testDataDir}/mock-users.csv</stringProp>
+          <stringProp name="filename">${__groovy(def d = vars.get('testDataDir'); def ip = System.getProperty('java.rmi.server.hostname') ?: org.apache.jmeter.util.JMeterUtils.getLocalHostIP(); def f = new File(d + '/shards/' + ip + '/mock-users.csv'); return f.exists() ? f.absolutePath : d + '/mock-users.csv')}</stringProp>
           <boolProp name="ignoreFirstLine">true</boolProp>
           <boolProp name="quotedData">false</boolProp>
           <boolProp name="recycle">false</boolProp>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>АТ "ІІТ" web-віджет підпису користувача ЦСК</title>
+
+  <script src="%PUBLIC_URL%/users.js"></script>
+	<script type="text/javascript" src="js/lib/Blob.min.js?v=20220209_v2"></script>
+	<script type="text/javascript" src="js/lib/FileSaver.js?v=20220209_v2"></script>
+	<script type="text/javascript" src="js/lib/jquery.js?v=20220209_v2"></script>
+	<script type="text/javascript" src="js/lib/jquery.blockUI.js?v=20220209_v2"></script>
+	<script type="text/javascript" src="js/lib/jszip.min.js?v=20220209_v2"></script>
+	<!-- <script type="text/javascript" src="js/app.js?v=20220209_v2"></script> -->
+	<script type="text/javascript">
+		var LIBRARY_SETTINGS = {
+	"language": "uk",
+	"encoding": "utf-8",
+	"httpProxyServiceURL": "Server/ProxyHandler.php",
+	"directAccess": true,
+	"CAs": "Data/CAs.json?v=9",
+	"CACertificates": "Data/CACertificates.p7b?v=9",
+	"allowedKeyMediaTypes": [
+		"е.ключ BIFIT iToken",
+		"криптомод. ІІТ Гряда-61",
+		"е.ключ ІІТ Алмаз-1К",
+		"е.ключ ІІТ Алмаз-1К (Bluetooth)",
+		"е.ключ ІІТ Кристал-1",
+		"криптомод. ІІТ Гряда-301",
+		"ID-карта громадянина (БЕН)",
+		"е.ключ ІІТ Алмаз-1К (PKCS#11)",
+		"е.ключ ІІТ Кристал-1 (PKCS#11)",
+		"е.ключ чи смарт-карта Avest (PKCS#11)",
+		"е.ключ Ефіт Key (PKCS#11)",
+		"е.ключ чи смарт-карта Автор (PKCS#11)",
+		"е.ключ чи смарт-карта Автор 338 (PKCS#11)",
+		"смарт-карта Техноконс. TEllipse3 (PKCS#11)",
+		"смарт-карта Техноконс. TEllipse",
+		"см.-карта чи е.ключ Техноконс. TEllipse2/3/4"
+	],
+	"mssServiceURL": null,
+	"passwordRequirements": null,
+    "supportAdvancedCertificates": true,
+	"KSPs": [
+		{
+			"name": "ІІТ - хмарний підпис (тестування)",
+			"ksp": 4,
+			"address": "192.168.30.10",
+			"port": "8088"
+		},
+		{
+			"name": "ІІТ - хмарний підпис (2)",
+			"ksp": 4,
+			"address": "https://sserver2.iit.com.ua",
+			"port": "443",
+			"clientIdType": 1
+		},
+		{
+			"name": "DepositSign - хмарний підпис",
+			"ksp": 4,
+			"address": "https://depositsign.com/api/v1/informjust/sign-server",
+			"port": "",
+			"directAccess": true
+		},
+		{
+			"name": "Приватбанк - хмарний підпис \"SmartID\"",
+			"ksp": 6,
+			"address": "https://acsk.privatbank.ua/cloud/api/back/",
+			"port": "",
+			"directAccess": true,
+			"clientIdPrefix": "IIT_",
+			"confirmationURL": "https://www.privat24.ua/rd/kep",
+			"mobileAppName": "Приват24"
+		},
+		{
+			"name": "Фоззі Груп - хмарний підпис",
+			"ksp": 4,
+			"address": "https://skey.fozzy.ua",
+			"port": "443",
+			"directAccess": true
+		},
+		{
+			"name": "Фоззі Груп - хмарний підпис (тестування)",
+			"ksp": 4,
+			"address": "https://skey-test.fozzy.ua",
+			"port": "443",
+			"directAccess": true
+		},
+		{
+			"name": "Хмарний підпис АТ «АЛЬФА-БАНК»",
+			"ksp": 4,
+			"address": "https://microservice.alfabank.kiev.ua/sign-server/",
+			"port": "",
+			"directAccess": true,
+			"pollingInterval": 5
+		},
+		{
+			"name": "E-Life - хмарний підпис (тестування)",
+			"ksp": 4,
+			"address": "https://cabinet.e-life.com.ua/api/EDG/Sign",
+			"port": "",
+			"directAccess": true
+		},
+		{
+			"name": "Сервер підпису \"КНЕДП Дія\" (тестування)",
+			"ksp": 4,
+			"address": "https://ssign.diia.gov.ua",
+			"port": "443",
+			"directAccess": true
+		},
+		{
+			"name": "Вчасно - хмарний підпис (тестування)",
+			"ksp": 4,
+			"address": "https://cs.vchasno.stg.evo/ss/",
+			"port": "",
+			"directAccess": true
+		},
+		{
+			"name": "Вчасно - хмарний підпис",
+			"ksp": 4,
+			"address": "https://cs.vchasno.ua/ss/",
+			"port": "",
+			"directAccess": true
+		},
+		{
+			"name": "АТ \"Укртранснафта\" - хмарний підпис (тестування)",
+			"ksp": 4,
+			"address": "https://kepserver.ukrtransnafta.com",
+			"port": "444",
+			"directAccess": false,
+			"clientIdType": 1
+		},
+		{
+			"name": "ТОВ «ЦСК «Україна» - хмарний підпис CloudKey",
+			"ksp": 6,
+			"address": "https://sid.uakey.com.ua/smartid/iit/",
+			"port": "",
+			"directAccess": true,
+			"clientIdPrefix": "IIT_",
+			"confirmationURL": "https://sid.uakey.com.ua/kep",
+			"mobileAppName": "CloudKey"
+		}
+	]
+};
+		var LOCALIZATION = null;
+	</script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  </body>
+</html>

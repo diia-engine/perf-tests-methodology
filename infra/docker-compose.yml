@@ -1,7 +1,6 @@
 name: perf-testing
 
 services:
-
   # --- Traefik (rootless friendly) ---
   traefik:
     image: docker.io/traefik:v3.3
@@ -9,16 +8,18 @@ services:
     volumes:
       - ./traefik/traefik.yaml:/etc/traefik/traefik.yaml:ro
       - ./traefik/dynamic.yaml:/etc/traefik/dynamic.yaml:ro
-      - ./traefik/acme.json:/etc/traefik/acme.json
+    #  - ./traefik/acme.json:/etc/traefik/acme.json
     command:
       - "--configFile=/etc/traefik/traefik.yaml"
     ports:
       - "8080:8080"
     restart: unless-stopped
+    networks:
+      - perf-testing
 
   # --- Jenkins ---
   jenkins:
-    image: docker.io/jenkins/jenkins:2.561
+    image: docker.io/jenkins/jenkins:2.568
     container_name: jenkins
     volumes:
       - ./jenkins/jenkins_home:/var/jenkins_home
@@ -43,36 +44,60 @@ services:
             exit 1
           fi
         done
-        
+
         echo "Converting CA Cert to Base64"
         base64 -w 0 /tmp/kube_ca_cert > /tmp/kube_ca_cert.b64
-        
+
         echo "Checking Jenkins initialization"
         if [ ! -f /var/jenkins_home/.initialized ]; then
           /var/jenkins_home/jenkins_setup.sh && touch /var/jenkins_home/.initialized
         fi
-        
+
         echo "=== Starting Jenkins ==="
         exec /usr/bin/tini -- /usr/local/bin/jenkins.sh
     environment:
       - JAVA_OPTS=-Djava.net.preferIPv4Stack=true -Dhudson.model.DirectoryBrowserSupport.CSP= -Djenkins.install.runSetupWizard=false -Duser.timezone=Europe/Kyiv
     restart: unless-stopped
     userns_mode: "keep-id"
+    networks:
+      - perf-testing
 
   # --- JMeter ---
   jmeter_agent:
     image: jmeter_agent_5.6.3:local
     container_name: jmeter_agent
     volumes:
-      - ./jmeter/jmeter_workspace:/home/jmeter_agent/jmeter_workspace
+      - ${CONTAINER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
+      - ./docker-compose.yml:/opt/perf-infra/docker-compose.yml:ro
+      - jmeter_workspace:/home/jmeter_agent/jmeter_workspace
+      - jenkins_custom_workspace:/workspace
       - ./jmeter/jmeter_agent.sh:/home/jmeter_agent/jmeter_agent.sh:ro
     env_file:
       - ./jmeter/.env_jmeter_agent
+    environment:
+      - JVM_ARGS=${JMETER_MASTER_JVM_ARGS:--Xms2g -Xmx4g}
     entrypoint: ["/bin/bash", "-c", "/home/jmeter_agent/jmeter_agent.sh"]
     restart: unless-stopped
     userns_mode: "keep-id"
     depends_on:
       - jenkins
+    networks:
+      - perf-testing
+
+  jmeter_agent_slave:
+    image: jmeter_agent_5.6.3:local
+    volumes:
+      - jmeter_workspace:/home/jmeter_agent/jmeter_workspace
+      - jenkins_custom_workspace:/workspace
+    environment:
+      - JVM_ARGS=${JMETER_SLAVE_JVM_ARGS:--Xms2g -Xmx2g}
+    entrypoint: ["/bin/bash", "/home/jmeter_agent/jmeter_slave.sh"]
+    profiles:
+      - jmeter-slave
+    restart: "no"
+    userns_mode: "keep-id"
+    networks:
+      - perf-testing
 
   # --- InfluxDB ---
   influxdb:
@@ -84,6 +109,8 @@ services:
       - ./influxdb/.env_influxdb
     restart: unless-stopped
     userns_mode: "keep-id"
+    networks:
+      - perf-testing
 
   # --- Grafana ---
   grafana:
@@ -99,3 +126,13 @@ services:
     userns_mode: "keep-id"
     depends_on:
       - influxdb
+    networks:
+      - perf-testing
+
+networks:
+  perf-testing:
+    driver: bridge
+
+volumes:
+  jmeter_workspace:
+  jenkins_custom_workspace:

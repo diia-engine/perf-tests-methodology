@@ -1,7 +1,12 @@
 def scenarioName = 'feature-unregistered-role'
 
 pipeline {
-    agent any
+    agent {
+        node {
+            label 'jmeter_agent_master'
+            customWorkspace "/workspace/${scenarioName}"
+        }
+    }
 
     // Params has been specified in pipelines/feature-unregistered-role/params.json file
 
@@ -23,7 +28,7 @@ pipeline {
                     validateParam(params.THREADS)
 
                     echo "Cleaning up old results..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCleanup"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxCleanup"
                 }
             }
         }
@@ -32,7 +37,23 @@ pipeline {
             steps {
                 script {
                     echo "Generating mock users with recordsCount=${params.THREADS}..."
-                    sh "./gradlew groovyGenerateCitizenMockUsers -Pperf.recordsCount=${params.THREADS}"
+                    sh "./gradlew --no-daemon groovyGenerateCitizenMockUsers -Pperf.recordsCount=${params.THREADS}"
+                }
+            }
+        }
+
+        stage('Delete Keycloak Users') {
+            when {
+                expression { ((params.SLAVES_COUNT ?: '0') as Integer) > 0 }
+            }
+            steps {
+                script {
+                    echo "Deleting Keycloak citizen users on master before distributed run..."
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxDeleteKeycloakCitizens \
+                                -PKEYCLOAK_URL=${params.KEYCLOAK_URL} \
+                                -PCITIZEN_REALM=${params.CITIZEN_REALM} \
+                                -PCLIENT_ID=${params.CLIENT_ID} \
+                                -PCLIENT_SECRET=${params.CLIENT_SECRET}"
                 }
             }
         }
@@ -40,18 +61,32 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
-                    def threadsCount = params.THREADS as Integer
-                    def rampUp = (threadsCount < 20 ? 10 : (threadsCount * 0.2) as Integer).toString()
-                    echo "Running Main performance test..."
-                    sh "./gradlew runFeatureUnregisteredRole \
+                    def jmeterSlaves = load "ci/pipelines/JmeterSlaves.groovy"
+                    def slavesCount = (params.SLAVES_COUNT ?: '0') as Integer
+                    def slaveHosts = jmeterSlaves.startAndDiscover(slavesCount)
+                    def threadsPerNode = jmeterSlaves.computeThreadsPerNode(params.THREADS as Integer, slavesCount)
+                    def rampUp = (threadsPerNode < 20 ? 10 : (threadsPerNode * 0.2) as Integer).toString()
+                    def slaveArg = slaveHosts ? "-PSLAVE_HOSTS=${slaveHosts} -PSKIP_DELETE_USERS=true" : ""
+                    echo "Running Main performance test (threadsPerNode=${threadsPerNode}, slaves=${slavesCount})..."
+                    sh "./gradlew --no-daemon runFeatureUnregisteredRole \
                                 -PAPPLICATION=$scenarioName \
-                                -PTHREADS=${params.THREADS} \
-                                -PRAMP_UP=$rampUp"
+                                -PKEYCLOAK_URL=${params.KEYCLOAK_URL} \
+                                -PCITIZEN_REALM=${params.CITIZEN_REALM} \
+                                -PCLIENT_ID=${params.CLIENT_ID} \
+                                -PCLIENT_SECRET=${params.CLIENT_SECRET} \
+                                -PTHREADS=${threadsPerNode} \
+                                -PRAMP_UP=$rampUp \
+                                ${slaveArg}"
                 }
             }
 
             post {
                 always {
+                    script {
+                        if (((params.SLAVES_COUNT ?: '0') as Integer) > 0) {
+                            load("ci/pipelines/JmeterSlaves.groovy").stop()
+                        }
+                    }
                     echo "Artifact collection and graph generation..."
                     publishHTML([
                             allowMissing         : true,
