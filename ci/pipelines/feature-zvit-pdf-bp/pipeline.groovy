@@ -1,7 +1,12 @@
 def scenarioName = 'feature-zvit-pdf-bp'
 
 pipeline {
-    agent any
+    agent {
+        node {
+            label 'jmeter_agent_master'
+            customWorkspace "/workspace/${scenarioName}"
+        }
+    }
 
     // Params has been specified in pipelines/feature-zvit-pdf-bp/params.json file
 
@@ -27,7 +32,7 @@ pipeline {
                     validateParam(params.THREADS)
 
                     echo "Cleaning up old results..."
-                    sh "SCENARIO_NAME=${scenarioName} ./gradlew jmxCleanup"
+                    sh "SCENARIO_NAME=${scenarioName} ./gradlew --no-daemon jmxCleanup"
                 }
             }
         }
@@ -36,7 +41,7 @@ pipeline {
             steps {
                 script {
                     echo "Generating mock users with recordsCount=${params.THREADS}..."
-                    sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.THREADS}"
+                    sh "./gradlew --no-daemon groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.THREADS}"
                 }
             }
         }
@@ -54,7 +59,7 @@ pipeline {
             steps {
                 script {
                     echo "Deleting Keycloak users..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxDeleteKeycloakOfficers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxDeleteKeycloakOfficers"
                 }
             }
         }
@@ -63,7 +68,7 @@ pipeline {
             steps {
                 script {
                     echo "Creating Keycloak users..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCreateKeycloakOfficers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxCreateKeycloakOfficers"
                 }
             }
         }
@@ -78,7 +83,7 @@ pipeline {
                     def rampUp = (threadsPerNode < 20 ? 10 : (threadsPerNode * 0.2) as Integer).toString()
                     def slaveArg = slaveHosts ? "-PSLAVE_HOSTS=${slaveHosts}" : ""
                     echo "Running Main performance test (threadsPerNode=${threadsPerNode}, slaves=${slavesCount})..."
-                    sh "./gradlew runFeatureZvitPdfBp \
+                    sh "./gradlew --no-daemon runFeatureZvitPdfBp \
                                 -PAPPLICATION=$scenarioName \
                                 -PTHREADS=${threadsPerNode} \
                                 -PRAMP_UP=$rampUp \

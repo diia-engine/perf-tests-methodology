@@ -6,8 +6,9 @@ tasks.register('jmxCleanup', Delete) {
     description = 'Remove old logs and HTML reports before new start'
     def outputDir = getOutputDir()
     def htmlDir = project.file("$outputDir/html")
-    delete outputDir, htmlDir
-    println("Deleted dirs: \n$outputDir\n$htmlDir")
+    def shardsDir = project.file("${getProperty('testDataDir')}/shards")
+    delete outputDir, htmlDir, shardsDir
+    println("Deleted dirs: \n$outputDir\n$htmlDir\n$shardsDir")
 }
 
 tasks.register('jmxDeleteKeycloakOfficers', Exec) {
@@ -15,6 +16,29 @@ tasks.register('jmxDeleteKeycloakOfficers', Exec) {
     description = 'Delete Keycloak officer users'
     executable = jmeterExecFile
     args(getJmxArguments('delete-keycloak-users.jmx'))
+}
+
+tasks.register('jmxDeleteKeycloakCitizens', Exec) {
+    group = groupName
+    description = 'Delete Keycloak citizen users'
+    executable = jmeterExecFile
+    def extraDeleteArgs = [
+            "-JUSER_PREFIX=${project.findProperty('USER_PREFIX') ?: 'perf-test-citizen-'}"
+    ]
+    ['KEYCLOAK_URL', 'CITIZEN_REALM', 'CLIENT_ID', 'CLIENT_SECRET'].each { propName ->
+        def val = project.findProperty(propName)?.toString()?.trim()
+        if (val) {
+            extraDeleteArgs.add("-J${propName}=${val}")
+            if (propName == 'CITIZEN_REALM') {
+                extraDeleteArgs.add("-JREALM=${val}")
+            } else if (propName == 'CLIENT_ID') {
+                extraDeleteArgs.add("-JLOGIN=${val}")
+            } else if (propName == 'CLIENT_SECRET') {
+                extraDeleteArgs.add("-JPASSWORD=${val}")
+            }
+        }
+    }
+    args(getJmxArguments('delete-keycloak-users.jmx') + extraDeleteArgs)
 }
 
 tasks.register('jmxCreateKeycloakOfficers', Exec) {
@@ -45,13 +69,20 @@ tasks.register('groovyGenerateCitizenMockUsers', JavaExec) {
     mainClass = 'generators.users.MockUsersCitizenGenerator'
 }
 
+tasks.register('groovySplitDataForSlaves', JavaExec) {
+    group = groupName
+    description = 'Split CSV test data into per-slave shards when SLAVE_HOSTS is set'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'generators.data.SlaveCsvShardSplitter'
+}
+
 List<String> getJmxArguments(String jmxFileName) {
-    def testDataDir = getProperty('testDataDir')
+    def testDataDirAbs = project.file(getProperty('testDataDir')).absolutePath
     def outputDir = getOutputDir()
-    def scenarioName = System.getenv('SCENARIO_NAME')
+    def scenarioName = System.getenv('SCENARIO_NAME') ?: project.findProperty('APPLICATION')?.toString()?.trim() ?: 'default'
     return [
             '-n', '-t', project.file("jmeter/jmx/$jmxFileName").absolutePath,
-            "-JTEST_DATA_DIR=$testDataDir",
+            "-JTEST_DATA_DIR=$testDataDirAbs",
             "-JAPPLICATION=$scenarioName",
             "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
             "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
@@ -60,14 +91,31 @@ List<String> getJmxArguments(String jmxFileName) {
 
 File getOutputDir() {
     def testDataDir = getProperty('testDataDir')
-    def scenarioName = System.getenv('SCENARIO_NAME')
+    def scenarioName = System.getenv('SCENARIO_NAME') ?: project.findProperty('APPLICATION')?.toString()?.trim() ?: 'default'
     return project.file("$testDataDir/${scenarioName}/out")
+}
+
+String getLocalNonLoopbackIp() {
+    try {
+        for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+            if (!ni.isUp() || ni.isLoopback()) continue
+            for (InetAddress addr : Collections.list(ni.getInetAddresses())) {
+                if (addr instanceof Inet4Address && !addr.isLoopbackAddress()) {
+                    return addr.getHostAddress()
+                }
+            }
+        }
+        return InetAddress.localHost.hostAddress
+    } catch (Exception ignored) {
+        return '127.0.0.1'
+    }
 }
 
 ext {
     registerJmeterTask = { String taskName, String scenarioName, List<String> extraArgs = [] ->
 
         def testDataDir = project.getProperty('testDataDir')
+        def testDataDirAbs = project.file(testDataDir).absolutePath
         def jmxFilePath = project.getProperty('jmxFilePath')
 
         def outputDir = project.file("$testDataDir/${scenarioName}/out")
@@ -76,6 +124,7 @@ ext {
         project.tasks.register(taskName, Exec) {
             group = "Performance Tests"
             description = "Run JMeter test for $scenarioName"
+            dependsOn 'groovySplitDataForSlaves'
 
             doFirst {
                 mkdir outputDir.absolutePath
@@ -85,7 +134,6 @@ ext {
             executable = jmeterExecFile
 
             def slaveHosts = project.findProperty('SLAVE_HOSTS')?.toString()?.trim()
-            def masterIp = project.findProperty('MASTER_IP')?.toString()?.trim() ?: InetAddress.localHost.hostAddress
             def applicationName = project.findProperty('APPLICATION')?.toString()?.trim() ?: scenarioName
             def threads = project.findProperty('THREADS') ?: '1'
             def rampUp = project.findProperty('RAMP_UP') ?: '1'
@@ -96,7 +144,7 @@ ext {
                     '-n', '-t', project.file("$jmxFilePath/${scenarioName}.jmx").absolutePath,
                     '-l', new File(outputDir, "results.csv").absolutePath,
                     '-e', '-o', htmlDir.absolutePath,
-                    "-JTEST_DATA_DIR=${testDataDir}",
+                    "-JTEST_DATA_DIR=${testDataDirAbs}",
                     "-JTHREADS=${threads}",
                     "-JRAMP_UP=${rampUp}",
                     "-JERROR_LOG_PATH=${errorLogPath}",
@@ -107,12 +155,13 @@ ext {
             baseArgs.addAll(extraArgs)
 
             if (slaveHosts) {
+                def masterIp = project.findProperty('MASTER_IP')?.toString()?.trim() ?: getLocalNonLoopbackIp()
                 baseArgs.addAll([
                         '-R', slaveHosts,
                         '-Dserver.rmi.ssl.disable=true',
                         '-Dmode=StrippedBatch',
                         "-Djava.rmi.server.hostname=${masterIp}",
-                        "-GTEST_DATA_DIR=${testDataDir}",
+                        "-GTEST_DATA_DIR=${testDataDirAbs}",
                         "-GTHREADS=${threads}",
                         "-GRAMP_UP=${rampUp}",
                         "-GERROR_LOG_PATH=${errorLogPath}",
@@ -120,7 +169,7 @@ ext {
                         "-GAPPLICATION=${applicationName}"
                 ])
                 extraArgs.each { arg ->
-                    if (arg.startsWith('-J')) {
+                    if (arg.startsWith('-J') && !arg.startsWith('-JAPPLICATION=')) {
                         baseArgs.add('-G' + arg.substring(2))
                     }
                 }

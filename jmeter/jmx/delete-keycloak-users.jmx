@@ -44,7 +44,12 @@
           </elementProp>
           <elementProp name="officer_realm" elementType="Argument">
             <stringProp name="Argument.name">officer_realm</stringProp>
-            <stringProp name="Argument.value">${__P(OFFICER_REALM,ck-198-officer-portal)}</stringProp>
+            <stringProp name="Argument.value">${__P(REALM,${__P(OFFICER_REALM,ck-198-officer-portal)})}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="user_prefix" elementType="Argument">
+            <stringProp name="Argument.name">user_prefix</stringProp>
+            <stringProp name="Argument.value">${__P(USER_PREFIX,perf-test-officer-)}</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
           <elementProp name="application" elementType="Argument">
@@ -117,7 +122,7 @@ vars.put(&quot;keepFetching&quot;, &quot;true&quot;)</stringProp>
               <collectionProp name="Arguments.arguments">
                 <elementProp name="search" elementType="HTTPArgument">
                   <boolProp name="HTTPArgument.always_encode">false</boolProp>
-                  <stringProp name="Argument.value">perf-test-officer-</stringProp>
+                  <stringProp name="Argument.value">${user_prefix}</stringProp>
                   <stringProp name="Argument.metadata">=</stringProp>
                   <boolProp name="HTTPArgument.use_equals">true</boolProp>
                   <stringProp name="Argument.name">search</stringProp>

@@ -1,3 +1,3 @@
 #!/bin/bash
 
-podman compose down
+podman compose --profile jmeter-slave down

@@ -72,8 +72,8 @@
       <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV - Users Data" enabled="true">
         <stringProp name="delimiter">,</stringProp>
         <stringProp name="fileEncoding"></stringProp>
-        <stringProp name="filename">${testDataDir}/mock-users.csv</stringProp>
-        <boolProp name="ignoreFirstLine">false</boolProp>
+        <stringProp name="filename">${__groovy(def d = vars.get('testDataDir'); def ip = System.getProperty('java.rmi.server.hostname') ?: org.apache.jmeter.util.JMeterUtils.getLocalHostIP(); def f = new File(d + '/shards/' + ip + '/mock-users.csv'); return f.exists() ? f.absolutePath : d + '/mock-users.csv')}</stringProp>
+        <boolProp name="ignoreFirstLine">true</boolProp>
         <boolProp name="quotedData">false</boolProp>
         <boolProp name="recycle">false</boolProp>
         <stringProp name="shareMode">shareMode.all</stringProp>

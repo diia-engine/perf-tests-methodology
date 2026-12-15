@@ -89,13 +89,12 @@ services:
     volumes:
       - jmeter_workspace:/home/jmeter_agent/jmeter_workspace
       - jenkins_custom_workspace:/workspace
-      - ./jmeter/jmeter_slave.sh:/home/jmeter_agent/jmeter_slave.sh:ro
     environment:
       - JVM_ARGS=${JMETER_SLAVE_JVM_ARGS:--Xms2g -Xmx2g}
     entrypoint: ["/bin/bash", "/home/jmeter_agent/jmeter_slave.sh"]
     profiles:
       - jmeter-slave
-    restart: unless-stopped
+    restart: "no"
     userns_mode: "keep-id"
     networks:
       - perf-testing

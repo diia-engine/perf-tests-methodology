@@ -8,6 +8,8 @@ def startAndDiscover(int slavesCount) {
     sh """
         set -e
         docker compose -f /opt/perf-infra/docker-compose.yml -p perf-testing --profile jmeter-slave \
+            rm -sf jmeter_agent_slave || true
+        docker compose -f /opt/perf-infra/docker-compose.yml -p perf-testing --profile jmeter-slave \
             up -d --no-deps --scale jmeter_agent_slave=${slavesCount} jmeter_agent_slave
     """
 

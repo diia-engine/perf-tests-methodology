@@ -41,7 +41,10 @@ apply from: "gradle/scenarios/common.gradle"
                 name: 'feature-nested-entity-test-process'
         ],
         [
-                name: 'feature-unregistered-role'
+                name: 'feature-unregistered-role',
+                extraArgs: ['KEYCLOAK_URL', 'CITIZEN_REALM', 'CLIENT_ID', 'CLIENT_SECRET', 'SKIP_DELETE_USERS']
+                        .findAll { project.findProperty(it)?.toString()?.trim() }
+                        .collect { "-J${it}=${project.findProperty(it).toString().trim()}".toString() }
         ],
         [
                 name: 'reference-iban-update-process'

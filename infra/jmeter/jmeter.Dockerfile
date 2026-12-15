@@ -36,7 +36,10 @@ COPY cmdrunner-2.3.jar /home/jmeter_agent/apache-jmeter-5.6.3/lib/
 RUN java -Djava.awt.headless=true -jar apache-jmeter-5.6.3/lib/cmdrunner-2.3.jar \
     --tool org.jmeterplugins.repository.PluginManagerCMD install jpgc-standard,jpgc-casutg,jpgc-dummy
 
-RUN mkdir -p .ssh && ssh-keyscan github.com >> .ssh/known_hosts
-RUN chown -R jmeter_agent:jmeter_agent /home/jmeter_agent/
+COPY jmeter_slave.sh /home/jmeter_agent/jmeter_slave.sh
+RUN chmod +x /home/jmeter_agent/jmeter_slave.sh
+
+RUN mkdir -p .ssh /workspace /home/jmeter_agent/jmeter_workspace && ssh-keyscan github.com >> .ssh/known_hosts
+RUN chown -R jmeter_agent:jmeter_agent /home/jmeter_agent/ /workspace
 
 USER jmeter_agent

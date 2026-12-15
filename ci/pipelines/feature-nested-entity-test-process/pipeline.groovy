@@ -4,7 +4,7 @@ pipeline {
     agent {
         node {
             label 'jmeter_agent_master'
-            customWorkspace '/workspace' 
+            customWorkspace "/workspace/${scenarioName}"
         }
     }
 
@@ -31,7 +31,7 @@ pipeline {
                     validateParam(params.THREADS)
 
                     echo "Cleaning up old results..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCleanup"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxCleanup"
                 }
             }
         }
@@ -40,7 +40,7 @@ pipeline {
             steps {
                 script {
                     echo "Generating mock users with recordsCount=${params.THREADS}..."
-                    sh "./gradlew groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.THREADS}"
+                    sh "./gradlew --no-daemon groovyGenerateOfficerMockUsers -Pperf.recordsCount=${params.THREADS}"
                 }
             }
         }
@@ -58,7 +58,7 @@ pipeline {
             steps {
                 script {
                     echo "Deleting Keycloak users..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxDeleteKeycloakOfficers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxDeleteKeycloakOfficers"
                 }
             }
         }
@@ -67,7 +67,7 @@ pipeline {
             steps {
                 script {
                     echo "Creating Keycloak users..."
-                    sh "SCENARIO_NAME=$scenarioName ./gradlew jmxCreateKeycloakOfficers"
+                    sh "SCENARIO_NAME=$scenarioName ./gradlew --no-daemon jmxCreateKeycloakOfficers"
                 }
             }
         }
@@ -76,7 +76,7 @@ pipeline {
             steps {
                 script {
                     echo "Generating execution plan for ${params.THREADS} users..."
-                    sh "./gradlew groovyGenerateExecutionPlan -Pperf.recordsCount=${params.THREADS}"
+                    sh "./gradlew --no-daemon groovyGenerateExecutionPlan -Pperf.recordsCount=${params.THREADS}"
                 }
             }
         }
@@ -91,7 +91,7 @@ pipeline {
                     def rampUp = (threadsPerNode < 20 ? 10 : (threadsPerNode * 0.2) as Integer).toString()
                     def slaveArg = slaveHosts ? "-PSLAVE_HOSTS=${slaveHosts}" : ""
                     echo "Running Main performance test (threadsPerNode=${threadsPerNode}, slaves=${slavesCount})..."
-                    sh "./gradlew runFeatureNestedEntityTestProcess \
+                    sh "./gradlew --no-daemon runFeatureNestedEntityTestProcess \
                                 -PAPPLICATION=$scenarioName \
                                 -PTHREADS=${threadsPerNode} \
                                 -PRAMP_UP=$rampUp \
