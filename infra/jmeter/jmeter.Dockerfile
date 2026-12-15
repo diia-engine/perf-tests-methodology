@@ -1,6 +1,20 @@
 FROM docker.io/eclipse-temurin:21-jdk-jammy
 
-RUN apt-get update && apt-get install -y git curl unzip nano tar && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y git curl unzip nano tar ca-certificates && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Install Docker CLI and Compose v2 plugin for dynamic slave scaling via mounted container socket
+RUN ARCH=$(dpkg --print-architecture) && \
+    case "$ARCH" in \
+      amd64) DOCKER_ARCH="x86_64" ;; \
+      arm64) DOCKER_ARCH="aarch64" ;; \
+      *) echo "Unsupported arch: $ARCH" && exit 1 ;; \
+    esac && \
+    curl -fsSL "https://download.docker.com/linux/static/stable/${DOCKER_ARCH}/docker-27.5.1.tgz" | \
+    tar -xz --strip-components=1 -C /usr/local/bin docker/docker && \
+    mkdir -p /usr/local/lib/docker/cli-plugins && \
+    curl -fsSL "https://github.com/docker/compose/releases/download/v2.32.4/docker-compose-linux-${DOCKER_ARCH}" \
+      -o /usr/local/lib/docker/cli-plugins/docker-compose && \
+    chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
 
 RUN curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable-4.12/openshift-client-linux.tar.gz && \
     tar -xvzf openshift-client-linux.tar.gz -C /usr/local/bin/ oc && \

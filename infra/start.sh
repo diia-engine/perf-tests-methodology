@@ -23,9 +23,20 @@ chmod +x jenkins_setup.sh
 cd "$ROOT_DIR/jmeter"
 [ -f .env_jmeter_agent ] || cp .env_jmeter_agent_example .env_jmeter_agent
 mkdir -p jmeter_workspace
-chmod +x jmeter_agent.sh
+chmod +x jmeter_agent.sh jmeter_slave.sh
 
 cd "$ROOT_DIR"
+
+# Auto-detect container socket (Podman rootless/rootful or Docker) for dynamic slave scaling
+if [ -z "${CONTAINER_SOCK:-}" ]; then
+  if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -S "${XDG_RUNTIME_DIR}/podman/podman.sock" ]; then
+    export CONTAINER_SOCK="${XDG_RUNTIME_DIR}/podman/podman.sock"
+  elif [ -S /run/podman/podman.sock ]; then
+    export CONTAINER_SOCK="/run/podman/podman.sock"
+  elif [ -S /var/run/docker.sock ]; then
+    export CONTAINER_SOCK="/var/run/docker.sock"
+  fi
+fi
 
 podman build -f jmeter/jmeter.Dockerfile -t jmeter_agent_5.6.3:local jmeter
 

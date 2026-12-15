@@ -84,18 +84,48 @@ ext {
 
             executable = jmeterExecFile
 
+            def slaveHosts = project.findProperty('SLAVE_HOSTS')?.toString()?.trim()
+            def masterIp = project.findProperty('MASTER_IP')?.toString()?.trim() ?: InetAddress.localHost.hostAddress
+            def applicationName = project.findProperty('APPLICATION')?.toString()?.trim() ?: scenarioName
+            def threads = project.findProperty('THREADS') ?: '1'
+            def rampUp = project.findProperty('RAMP_UP') ?: '1'
+            def errorLogPath = new File(outputDir, 'errors.xml').absolutePath
+            def buildId = System.getenv('BUILD_NUMBER') ?: 'local'
+
             def baseArgs = [
                     '-n', '-t', project.file("$jmxFilePath/${scenarioName}.jmx").absolutePath,
                     '-l', new File(outputDir, "results.csv").absolutePath,
                     '-e', '-o', htmlDir.absolutePath,
                     "-JTEST_DATA_DIR=${testDataDir}",
-                    "-JTHREADS=${project.findProperty('THREADS') ?: '1'}",
-                    "-JRAMP_UP=${project.findProperty('RAMP_UP') ?: '1'}",
-                    "-JERROR_LOG_PATH=${new File(outputDir, 'errors.xml').absolutePath}",
-                    "-JBUILD_ID=${System.getenv('BUILD_NUMBER') ?: 'local'}"
+                    "-JTHREADS=${threads}",
+                    "-JRAMP_UP=${rampUp}",
+                    "-JERROR_LOG_PATH=${errorLogPath}",
+                    "-JBUILD_ID=${buildId}",
+                    "-JAPPLICATION=${applicationName}"
             ]
 
             baseArgs.addAll(extraArgs)
+
+            if (slaveHosts) {
+                baseArgs.addAll([
+                        '-R', slaveHosts,
+                        '-Dserver.rmi.ssl.disable=true',
+                        '-Dmode=StrippedBatch',
+                        "-Djava.rmi.server.hostname=${masterIp}",
+                        "-GTEST_DATA_DIR=${testDataDir}",
+                        "-GTHREADS=${threads}",
+                        "-GRAMP_UP=${rampUp}",
+                        "-GERROR_LOG_PATH=${errorLogPath}",
+                        "-GBUILD_ID=${buildId}",
+                        "-GAPPLICATION=${applicationName}"
+                ])
+                extraArgs.each { arg ->
+                    if (arg.startsWith('-J')) {
+                        baseArgs.add('-G' + arg.substring(2))
+                    }
+                }
+            }
+
             args = baseArgs
         }
     }

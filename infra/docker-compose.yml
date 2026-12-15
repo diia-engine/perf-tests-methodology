@@ -67,11 +67,15 @@ services:
     image: jmeter_agent_5.6.3:local
     container_name: jmeter_agent
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./jmeter/jmeter_workspace:/home/jmeter_agent/jmeter_workspace
+      - ${CONTAINER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
+      - ./docker-compose.yml:/opt/perf-infra/docker-compose.yml:ro
+      - jmeter_workspace:/home/jmeter_agent/jmeter_workspace
+      - jenkins_custom_workspace:/workspace
       - ./jmeter/jmeter_agent.sh:/home/jmeter_agent/jmeter_agent.sh:ro
     env_file:
       - ./jmeter/.env_jmeter_agent
+    environment:
+      - JVM_ARGS=${JMETER_MASTER_JVM_ARGS:--Xms2g -Xmx4g}
     entrypoint: ["/bin/bash", "-c", "/home/jmeter_agent/jmeter_agent.sh"]
     restart: unless-stopped
     userns_mode: "keep-id"
@@ -82,11 +86,17 @@ services:
 
   jmeter_agent_slave:
     image: jmeter_agent_5.6.3:local
-    command: jmeter -Dserver_port=1099 -Dserver.rmi.localport=1099 -Dserver.rmi.ssl.disable=true -s
+    volumes:
+      - jmeter_workspace:/home/jmeter_agent/jmeter_workspace
+      - jenkins_custom_workspace:/workspace
+      - ./jmeter/jmeter_slave.sh:/home/jmeter_agent/jmeter_slave.sh:ro
     environment:
-      - JVM_ARGS=-Xms2g -Xmx2g
+      - JVM_ARGS=${JMETER_SLAVE_JVM_ARGS:--Xms2g -Xmx2g}
+    entrypoint: ["/bin/bash", "/home/jmeter_agent/jmeter_slave.sh"]
     profiles:
       - jmeter-slave
+    restart: unless-stopped
+    userns_mode: "keep-id"
     networks:
       - perf-testing
 
@@ -123,3 +133,7 @@ services:
 networks:
   perf-testing:
     driver: bridge
+
+volumes:
+  jmeter_workspace:
+  jenkins_custom_workspace:

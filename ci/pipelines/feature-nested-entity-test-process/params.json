@@ -18,5 +18,10 @@
     "name": "THREADS",
     "defaultValue": "100",
     "description": "Кількість записів для генерації"
+  },
+  {
+    "name": "SLAVES_COUNT",
+    "defaultValue": "0",
+    "description": "Кількість JMeter-слейвів (0 = локально на jmeter_agent, >=1 = Master-Slave режим)"
   }
 ]

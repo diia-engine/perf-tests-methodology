@@ -70,15 +70,28 @@ pipeline {
         stage('Run Main Performance Test') {
             steps {
                 script {
-                    def threadsCount = params.RECORDS_COUNT as Integer
-                    def rampUp = (threadsCount < 20 ? 10 : (threadsCount * 0.2) as Integer).toString()
-                    echo "Running Main performance test..."
-                    sh "./gradlew runReferenceIbanUpdateProcess -PAPPLICATION=$scenarioName -PTHREADS=${params.RECORDS_COUNT} -PRAMP_UP=$rampUp"
+                    def jmeterSlaves = load "ci/pipelines/JmeterSlaves.groovy"
+                    def slavesCount = (params.SLAVES_COUNT ?: '0') as Integer
+                    def slaveHosts = jmeterSlaves.startAndDiscover(slavesCount)
+                    def threadsPerNode = jmeterSlaves.computeThreadsPerNode(params.RECORDS_COUNT as Integer, slavesCount)
+                    def rampUp = (threadsPerNode < 20 ? 10 : (threadsPerNode * 0.2) as Integer).toString()
+                    def slaveArg = slaveHosts ? "-PSLAVE_HOSTS=${slaveHosts}" : ""
+                    echo "Running Main performance test (threadsPerNode=${threadsPerNode}, slaves=${slavesCount})..."
+                    sh "./gradlew runReferenceIbanUpdateProcess \
+                                -PAPPLICATION=$scenarioName \
+                                -PTHREADS=${threadsPerNode} \
+                                -PRAMP_UP=$rampUp \
+                                ${slaveArg}"
                 }
             }
 
             post {
                 always {
+                    script {
+                        if (((params.SLAVES_COUNT ?: '0') as Integer) > 0) {
+                            load("ci/pipelines/JmeterSlaves.groovy").stop()
+                        }
+                    }
                     echo "Artifact collection and graph generation..."
                     publishHTML([
                             allowMissing         : true,
